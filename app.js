@@ -403,23 +403,258 @@
     }
   ];
 
-  const SPARK_VS_DATA = [
-    { k: '京东全新价 (RMB)', thor: '¥43,999（含微服 ¥48,399）', opp: '约 ¥45,000–¥52,000', bar: [88, 100], verdict: '同价甚至更优', vClass: 'win' },
-    { k: '核心架构与算力', thor: 'SM120 (GB300 同代) · 2,070 TFLOPS FP4 + MIG', opp: 'GB10 · 1,000 TOPS FP4', bar: [100, 48], verdict: '算力翻倍 2.07×', vClass: 'crush' },
-    { k: '专用硬件加速器', thor: '独立 PVA v3 + OFA 光流 + 双路 NVENC/NVDEC + VIC', opp: '无独立 PVA / OFA 视觉加速单元', bar: [100, 25], verdict: '全套专用硬件管线', vClass: 'crush' },
-    { k: 'Qwen 4 35B A3B', thor: 'Prefill 6,299 · 单流 277.1 · 12并发 502.5 TPS', opp: 'Prefill ~2,850 · 解码 ~95 TPS（X 博主 MAI）', bar: [100, 45], verdict: 'Prefill 快 2.2× / 解码 2.9×', vClass: 'crush' },
-    { k: 'Qwen 3.8 Flash Next', thor: 'Prefill 2,500 · 单流 161.1 · 8并发 315.6 TPS', opp: 'Prefill ~1,200 · 解码 ~98 TPS', bar: [100, 48], verdict: 'Prefill 快 2.1× / 视觉理解', vClass: 'crush' },
-    { k: 'MiniMax H3 视频', thor: '5s 64.9s / 10s 130.4s（硬件管线一键出片）', opp: '无开箱视频工作流 · 需自行适配编译', bar: [100, 20], verdict: '视频生成开箱即用', vClass: 'win' },
-    { k: '扩展与功耗', thor: '可扩 2×(256G)/4×(512G) · 40W–130W', opp: '单机 128G 封顶 · ~170W', bar: [76, 100], verdict: '可扩容更省电', vClass: 'win' }
+  const sparkState = { point: 'price', model: 'qwen4' };
+  const m5uState   = { point: 'price', model: 'ds' };
+
+  const SPARK_POINTS = [
+    { id: 'price', num: '01 / 价格优势', title: '价格更划算', sub: '¥43,999 起 · 比京东全新 Spark 更香' },
+    { id: 'perf',  num: '02 / 算力翻倍', title: '性能直接翻倍', sub: 'SM120 2,070 TFLOPS vs 1,000 TOPS' },
+    { id: 'accel', num: '03 / 硬件独占', title: '独享专用加速单元', sub: 'PVA v3 + OFA 光流 + 双路编解码' },
+    { id: 'speed', num: '04 / 实测速度', title: '实测模型部署更快', sub: 'Qwen 4 · Qwen 3.8 Flash Next · MiniMax H3' }
   ];
 
-  const M5U_VS_DATA = [
-    { k: '512G 全新价 (RMB)', thor: '¥180,396（4台集群 + 微服）', opp: '¥172,999 起（顶配 ¥229,249）', bar: [95, 100], verdict: '同预算四机集群', vClass: 'win' },
-    { k: '算力与精度', thor: '8,280 TFLOPS (FP4) · 原生 FP8+MXFP4', opp: '80 核 GPU（无硬件 FP4）· 1.2 TB/s', bar: [100, 32], verdict: '矩阵算力完胜', vClass: 'crush' },
-    { k: 'DeepSeek V4.1 TP4', thor: 'Prefill 12,965 · TTFT 21.7ms · 220.3 TPS', opp: 'Prefill ~1,600 · TTFT ~650ms · ~55 TPS', bar: [100, 12], verdict: 'Prefill 快 8.1×', vClass: 'crush' },
-    { k: 'GLM 5.3 Flash TP4', thor: 'Prefill 6,162（1M 3,082）· 115.8 TPS', opp: 'Prefill ~1,500 · ~52 TPS', bar: [100, 24], verdict: 'Prefill 快 4.1×', vClass: 'crush' },
-    { k: '团队并发与生态', thor: '8并发 420.7 / 16并发 353.1 · 76 款 CUDA', opp: '单人桌面为主 · 视频/语音生态缺适配', bar: [100, 20], verdict: '团队并发完胜', vClass: 'crush' }
+  const M5U_POINTS = [
+    { id: 'price', num: '01 / 同预算', title: '同预算四机集群', sub: '¥180,396 全套 vs ¥172,999 起' },
+    { id: 'perf',  num: '02 / 矩阵算力', title: 'FP4 算力绝对领先', sub: '8,280 TFLOPS · 原生 FP8+MXFP4' },
+    { id: 'speed', num: '03 / 实测碾压', title: '32K Prefill 快 8.1×', sub: 'DeepSeek V4.1 TP4 · GLM 5.3 TP4' },
+    { id: 'team',  num: '04 / 并发与生态', title: '团队并发与 CUDA', sub: '16 路并发 · 76 款全模态开箱即用' }
   ];
+
+  function renderSparkStage() {
+    document.getElementById('sparkNavGrid').innerHTML = SPARK_POINTS.map(p => `
+      <button class="pk-nav-card ${sparkState.point === p.id ? 'active' : ''}" data-pt="${p.id}">
+        <span class="pk-nav-num">${p.num}</span>
+        <div class="pk-nav-title">${p.title}</div>
+        <div class="pk-nav-sub">${p.sub}</div>
+      </button>
+    `).join('');
+
+    document.querySelectorAll('#sparkNavGrid .pk-nav-card').forEach(b => {
+      b.addEventListener('click', () => { sparkState.point = b.dataset.pt; renderSparkStage(); });
+    });
+
+    const stage = document.getElementById('sparkStage');
+    if (sparkState.point === 'price') {
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div class="stage-title">01 / 价格更划算：128GB 同级算力，到手门槛更低</div>
+          <span class="stage-badge">省数千元 · 可平滑扩容</span>
+        </div>
+        <div class="stage-bars">
+          <div class="sbar-item">
+            <div class="sbar-top"><span class="sbar-name">1× 雷神索尔 T5000（单台算力舱）</span><span class="sbar-val num">¥43,999 <small style="font-size:13px;color:var(--ink-2)">(含微服 ¥48,399)</small></span></div>
+            <div class="sbar-track"><div class="sbar-fill thor" style="width:84%"></div></div>
+            <div class="sbar-note">后续可随时加购成 2 台 (¥92,398) 或 4 台集群 (¥180,396)，前期投资不浪费</div>
+          </div>
+          <div class="sbar-item">
+            <div class="sbar-top"><span class="sbar-name">1× NVIDIA DGX Spark (128GB 京东全新现货)</span><span class="sbar-val opp num">¥45,000 – ¥52,000</span></div>
+            <div class="sbar-track"><div class="sbar-fill spark" style="width:100%"></div></div>
+            <div class="sbar-note">纯开发机形态，无微服私有云底座，单机 128G 封顶</div>
+          </div>
+        </div>
+      `;
+    } else if (sparkState.point === 'perf') {
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div class="stage-title">02 / 性能直接翻倍：SM120 架构（继承自 GB300）对决 GB10</div>
+          <span class="stage-badge">FP4 算力 2.07×</span>
+        </div>
+        <div class="stage-bars">
+          <div class="sbar-item">
+            <div class="sbar-top"><span class="sbar-name">1× 雷神索尔 T5000（SM120 · 第五代 Tensor Core）</span><span class="sbar-val num">2,070 TFLOPS (Sparse FP4)</span></div>
+            <div class="sbar-track"><div class="sbar-fill thor" style="width:100%"></div></div>
+            <div class="sbar-note">继承 GB300 同代 Blackwell SM120 计算单元 + 支持 MIG 硬件实例切分</div>
+          </div>
+          <div class="sbar-item">
+            <div class="sbar-top"><span class="sbar-name">1× NVIDIA DGX Spark（GB10 桌面芯片）</span><span class="sbar-val opp num">1,000 TOPS (Sparse FP4)</span></div>
+            <div class="sbar-track"><div class="sbar-fill spark" style="width:48%"></div></div>
+            <div class="sbar-note">同为 128GB 统一内存，但 FP4 计算吞吐仅为 Thor T5000 的一半</div>
+          </div>
+        </div>
+      `;
+    } else if (sparkState.point === 'accel') {
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div class="stage-title">03 / 独享专用硬件加速单元：不止会算文本，更是全模态引擎</div>
+          <span class="stage-badge">DGX Spark 缺失视觉/光流专核</span>
+        </div>
+        <div class="accel-grid">
+          <div class="accel-col thor-col">
+            <div class="accel-col-title">1× 雷神索尔 T5000 (SM120)<span>全套独立加速管线</span></div>
+            <div class="accel-chips">
+              <div class="accel-chip">SM120 GPU + MIG 切分<span>2,070 TFLOPS</span></div>
+              <div class="accel-chip">PVA v3 可编程视觉加速器<span>✓ 独立硬件</span></div>
+              <div class="accel-chip">OFA 光流加速器<span>✓ 实时运动估计</span></div>
+              <div class="accel-chip">双路 NVENC + 双路 NVDEC<span>✓ 10×4K60 硬解</span></div>
+              <div class="accel-chip">VIC 视频图像合成器<span>✓ 零 CPU 缩放合成</span></div>
+            </div>
+          </div>
+          <div class="accel-col">
+            <div class="accel-col-title">1× NVIDIA DGX Spark (GB10)<span>纯文本开发机定位</span></div>
+            <div class="accel-chips">
+              <div class="accel-chip" style="border-left-color:var(--spark-top)">GB10 GPU 核心<span>1,000 TOPS</span></div>
+              <div class="accel-chip missing">PVA 可编程视觉加速器<span>✕ 缺失</span></div>
+              <div class="accel-chip missing">OFA 硬件光流加速器<span>✕ 缺失</span></div>
+              <div class="accel-chip missing">双路多流视频硬编解码集群<span>✕ 受限</span></div>
+              <div class="accel-chip missing">76 款全模态应用商店一键装<span>✕ 需手动配环境</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const models = {
+        qwen4: { label: 'Qwen 4 35B A3B', metric: 'Prefill 预填充速度 (TPS)', thorV: '6,299 TPS', thorW: 100, sparkV: '~2,850 TPS', sparkW: 45, ratio: 'Prefill 快 2.2× · 解码 277.1 vs ~95 TPS', note: 'Thor 12 并发高达 502.5 TPS，23K/64K 长文稳超 6,000 TPS' },
+        qwen38: { label: 'Qwen 3.8 Flash Next', metric: 'Prefill 预填充速度 (TPS)', thorV: '2,500 TPS', thorW: 100, sparkV: '~1,200 TPS', sparkW: 48, ratio: 'Prefill 快 2.1× · 8并发 315.6 TPS', note: 'Thor 单流峰值 161.1 TPS，TTFT 0.124s，支持图文视觉理解' },
+        minimax: { label: 'MiniMax H3 视频生成', metric: '5秒 640×384 视频出片（越快越好）', thorV: '64.9 秒（开箱一键）', thorW: 100, sparkV: '无开箱工作流（需手动编译）', sparkW: 25, ratio: '视频管线开箱即用', note: 'Thor 依托硬件视频管线与懒猫商店一键部署，10s 视频仅 130.4 秒' }
+      };
+      const cur = models[sparkState.model];
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div class="stage-title">04 / 实测模型部署速度对比（点击切换模型）</div>
+          <span class="stage-badge">${cur.ratio}</span>
+        </div>
+        <div class="stage-model-tabs">
+          <button class="stage-mtab ${sparkState.model === 'qwen4' ? 'active' : ''}" data-m="qwen4">Qwen 4 35B A3B</button>
+          <button class="stage-mtab ${sparkState.model === 'qwen38' ? 'active' : ''}" data-m="qwen38">Qwen 3.8 Flash Next</button>
+          <button class="stage-mtab ${sparkState.model === 'minimax' ? 'active' : ''}" data-m="minimax">MiniMax H3 视频</button>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:10px">${cur.metric}</div>
+        <div class="stage-vcols">
+          <div class="stage-vcol">
+            <div class="col-val num" style="font-size:18px">${cur.thorV}</div>
+            <div class="stage-vbar thor" style="height:${cur.thorW}%"></div>
+          </div>
+          <div class="stage-vcol">
+            <div class="col-val muted num" style="font-size:15px">${cur.sparkV}</div>
+            <div class="stage-vbar spark" style="height:${cur.sparkW}%"></div>
+          </div>
+        </div>
+        <div class="stage-vlabels">
+          <span style="color:var(--blue)">1× 雷神索尔 T5000</span>
+          <span style="color:var(--ink-2)">1× DGX Spark（X 博主 MAI 参考）</span>
+        </div>
+        <div class="sbar-note" style="margin-top:14px">${cur.note}</div>
+      `;
+      stage.querySelectorAll('.stage-mtab').forEach(b => {
+        b.addEventListener('click', () => { sparkState.model = b.dataset.m; renderSparkStage(); });
+      });
+    }
+  }
+
+  function renderM5uStage() {
+    document.getElementById('m5uNavGrid').innerHTML = M5U_POINTS.map(p => `
+      <button class="pk-nav-card ${m5uState.point === p.id ? 'active' : ''}" data-pt="${p.id}">
+        <span class="pk-nav-num">${p.num}</span>
+        <div class="pk-nav-title">${p.title}</div>
+        <div class="pk-nav-sub">${p.sub}</div>
+      </button>
+    `).join('');
+
+    document.querySelectorAll('#m5uNavGrid .pk-nav-card').forEach(b => {
+      b.addEventListener('click', () => { m5uState.point = b.dataset.pt; renderM5uStage(); });
+    });
+
+    const stage = document.getElementById('m5uStage');
+    if (m5uState.point === 'price') {
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div class="stage-title">01 / 同为 512GB 预算：四机算力集群 vs 单台工作站</div>
+          <span class="stage-badge">同价位买 4 台集群 + 微服</span>
+        </div>
+        <div class="stage-bars">
+          <div class="sbar-item">
+            <div class="sbar-top"><span class="sbar-name">4× 雷神索尔 T5000 集群 + 1× 懒猫微服（512GB 全套交付）</span><span class="sbar-val num">¥180,396</span></div>
+            <div class="sbar-track"><div class="sbar-fill thor" style="width:92%"></div></div>
+            <div class="sbar-note">可拆可合：既能 4 台 TP4 跑 1M 满血模型，也能拆成 4 套独立 128G 算力节点</div>
+          </div>
+          <div class="sbar-item">
+            <div class="sbar-top"><span class="sbar-name">1× Apple Mac Studio M5 Ultra (512GB + 1TB SSD 官网)</span><span class="sbar-val opp num">¥172,999 起 <small style="font-size:12px">(16TB ¥229,249)</small></span></div>
+            <div class="sbar-track"><div class="sbar-fill spark" style="width:100%"></div></div>
+            <div class="sbar-note">单机一次买断，无法拆分，加选硬盘最高飙至近 23 万元</div>
+          </div>
+        </div>
+      `;
+    } else if (m5uState.point === 'perf') {
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div class="stage-title">02 / 矩阵算力与低精度硬件：原生 FP8 + MXFP4 专精</div>
+          <span class="stage-badge">8,280 TFLOPS FP4</span>
+        </div>
+        <div class="stage-bars">
+          <div class="sbar-item">
+            <div class="sbar-top"><span class="sbar-name">4× 雷神索尔 T5000 集群（4× SM120 Tensor Core）</span><span class="sbar-val num">8,280 TFLOPS (FP4)</span></div>
+            <div class="sbar-track"><div class="sbar-fill thor" style="width:100%"></div></div>
+            <div class="sbar-note">硬件级 FP8 + MXFP4 计算加速，长上下文吞吐不掉速</div>
+          </div>
+          <div class="sbar-item">
+            <div class="sbar-top"><span class="sbar-name">1× Apple Mac Studio M5 Ultra（80 核 GPU）</span><span class="sbar-val opp num">无原生硬件 FP4 / MXFP4</span></div>
+            <div class="sbar-track"><div class="sbar-fill spark" style="width:30%"></div></div>
+            <div class="sbar-note">依赖 1.2 TB/s 带宽做软件 4-bit 量化，Prefill 算力吃紧</div>
+          </div>
+        </div>
+      `;
+    } else if (m5uState.point === 'speed') {
+      const m5models = {
+        ds: { label: 'DeepSeek V4.1 Flash TP4', metric: '32K Prefill 预填充速度 (TPS)', thorV: '12,965 TPS', thorW: 100, m5V: '~1,600 TPS', m5W: 12, ratio: 'Prefill 快 8.1× · 首字快 30×', note: 'TTFT 21.7ms vs ~650ms；单流 220.3 TPS vs ~55 TPS（读 32K 代码库 2.5s vs 20.5s）' },
+        glm: { label: 'GLM 5.3 Flash TP4', metric: '32K Prefill 预填充速度 (TPS)', thorV: '6,162 TPS', thorW: 100, m5V: '~1,500 TPS', m5W: 24, ratio: 'Prefill 快 4.1× · 1M 上下文 3,082 TPS', note: 'TTFT 150ms vs ~720ms；16 并发高达 353.1 TPS，约 3.85M KV 缓存池' }
+      };
+      const cur = m5models[m5uState.model];
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div class="stage-title">03 / 旗舰大模型实测对比（点击切换模型）</div>
+          <span class="stage-badge">${cur.ratio}</span>
+        </div>
+        <div class="stage-model-tabs">
+          <button class="stage-mtab ${m5uState.model === 'ds' ? 'active' : ''}" data-m="ds">DeepSeek V4.1 TP4</button>
+          <button class="stage-mtab ${m5uState.model === 'glm' ? 'active' : ''}" data-m="glm">GLM 5.3 Flash TP4</button>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:10px">${cur.metric}</div>
+        <div class="stage-vcols">
+          <div class="stage-vcol">
+            <div class="col-val num" style="font-size:18px">${cur.thorV}</div>
+            <div class="stage-vbar thor" style="height:${cur.thorW}%"></div>
+          </div>
+          <div class="stage-vcol">
+            <div class="col-val muted num" style="font-size:15px">${cur.m5V}</div>
+            <div class="stage-vbar spark" style="height:${cur.m5W}%"></div>
+          </div>
+        </div>
+        <div class="stage-vlabels">
+          <span style="color:var(--blue)">4× 雷神索尔 T5000 集群</span>
+          <span style="color:var(--ink-2)">1× Mac Studio M5 Ultra (llama.cpp)</span>
+        </div>
+        <div class="sbar-note" style="margin-top:14px">${cur.note}</div>
+      `;
+      stage.querySelectorAll('.stage-mtab').forEach(b => {
+        b.addEventListener('click', () => { m5uState.model = b.dataset.m; renderM5uStage(); });
+      });
+    } else {
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div class="stage-title">04 / 研发团队高并发与 76 款全模态 CUDA 生态</div>
+          <span class="stage-badge">8并发 420.7 / 16并发 353.1 TPS</span>
+        </div>
+        <div class="accel-grid">
+          <div class="accel-col thor-col">
+            <div class="accel-col-title">4× 雷神索尔 T5000 集群<span>团队级 AI 引擎</span></div>
+            <div class="accel-chips">
+              <div class="accel-chip">vLLM 连续批处理<span>16 并发不掉速</span></div>
+              <div class="accel-chip">76 款模型商店一键安装<span>开箱即用</span></div>
+              <div class="accel-chip">视频生成 / 2K 生图 / 语音 / OCR<span>原生 CUDA 全栈</span></div>
+            </div>
+          </div>
+          <div class="accel-col">
+            <div class="accel-col-title">1× Mac Studio M5 Ultra<span>个人桌面工作站</span></div>
+            <div class="accel-chips">
+              <div class="accel-chip missing">多用户高并发批处理<span>排队掉速明显</span></div>
+              <div class="accel-chip missing">MiniMax / Pika 等前沿视频模型<span>缺生态适配</span></div>
+              <div class="accel-chip missing">全栈语音克隆 / 百倍 OCR 管线<span>需折腾移植</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
 
   function renderHardware() {
     document.getElementById('bundleGrid').innerHTML = BUNDLE_PRICES.map(b => `
@@ -438,35 +673,8 @@
       </div>
     `).join('');
 
-    const renderVs = (rows) => rows.map(r => `
-      <div class="spec-row">
-        <div class="spec-k">${r.k}</div>
-        <div>
-          <div class="spec-thor num">${r.thor}</div>
-          ${r.bar ? `<div class="spec-bar"><div class="spec-bar-fill-thor" style="width:${r.bar[0]}%"></div></div>` : ''}
-        </div>
-        <div>
-          <div class="spec-mac num">${r.opp}</div>
-          ${r.bar ? `<div class="spec-bar"><div class="spec-bar-fill-opp" style="width:${r.bar[1]}%"></div></div>` : ''}
-        </div>
-        <span class="verdict ${r.vClass}">${r.verdict}</span>
-      </div>
-    `).join('');
-
-    document.getElementById('sparkPkStrip').innerHTML = `
-      <div class="pk-box"><div class="pk-box-lbl">SM120 算力 (FP4 TFLOPS)</div><div class="pk-box-vals num"><span class="pk-v-thor">2,070</span><span class="pk-v-opp">Spark 1,000 (2.07×)</span></div></div>
-      <div class="pk-box"><div class="pk-box-lbl">Qwen 4 35B A3B Prefill</div><div class="pk-box-vals num"><span class="pk-v-thor">6,299 TPS</span><span class="pk-v-opp">Spark ~2,850 (快 2.2×)</span></div></div>
-      <div class="pk-box"><div class="pk-box-lbl">Qwen 3.8 Flash Next</div><div class="pk-box-vals num"><span class="pk-v-thor">2,500 TPS</span><span class="pk-v-opp">Spark ~1,200 (快 2.1×)</span></div></div>
-    `;
-
-    document.getElementById('m5uPkStrip').innerHTML = `
-      <div class="pk-box"><div class="pk-box-lbl">512G 全新官方价 (RMB)</div><div class="pk-box-vals num"><span class="pk-v-thor">¥180,396</span><span class="pk-v-opp">M5 Ultra ¥172,999 起</span></div></div>
-      <div class="pk-box"><div class="pk-box-lbl">DeepSeek V4.1 32K Prefill</div><div class="pk-box-vals num"><span class="pk-v-thor">12,965 TPS</span><span class="pk-v-opp">M5U ~1,600 (快 8.1×)</span></div></div>
-      <div class="pk-box"><div class="pk-box-lbl">DeepSeek V4.1 首字 TTFT</div><div class="pk-box-vals num"><span class="pk-v-thor">21.7 ms</span><span class="pk-v-opp">M5U ~650 ms (快 30×)</span></div></div>
-    `;
-
-    document.getElementById('sparkVsBody').innerHTML = renderVs(SPARK_VS_DATA);
-    document.getElementById('m5uVsBody').innerHTML = renderVs(M5U_VS_DATA);
+    renderSparkStage();
+    renderM5uStage();
   }
 
   // ==================== 详情弹窗 ====================

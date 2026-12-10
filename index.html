@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>懒猫微服 AI 算力舱 · AGX Thor 实测</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-10" />
+  <link rel="stylesheet" href="styles.css?v=20261210-11" />
 </head>
 <body>
   <header class="topbar">
@@ -82,24 +82,16 @@
       <div class="bundle-grid" id="bundleGrid"></div>
     </section>
 
-    <!-- ==================== 页面 4：1× 雷神索尔 T5000 vs 1× DGX Spark ==================== -->
+    <!-- ==================== 页面 4：1× 雷神索尔 T5000 vs 1× DGX Spark（交互式直播舞台） ==================== -->
     <section class="page" id="page-pk-spark">
       <div class="page-head">
-        <div class="kicker">1V1 COMPARISON · SM120 THOR T5000 VS GB10 SPARK</div>
+        <div class="kicker">INTERACTIVE 1V1 STAGE · 点击优势点展开对应对比画面</div>
         <h1>1× 雷神索尔 T5000 vs 1× NVIDIA DGX Spark</h1>
-        <p>SM120 架构（继承自 GB300）+ 独立 PVA v3 / OFA / 双路 NVENC+NVDEC / VIC 专用加速器；对比 <b>Qwen 4 35B</b>、<b>Qwen 3.8 Flash Next</b> 与 <b>MiniMax H3</b>（Spark 数据参考 X 博主 MAI）。</p>
+        <p>点击下方任意一项核心优势，立即呈现动态对比画面（Spark 数据参考 X 博主 MAI）。</p>
       </div>
 
-      <div class="pk-strip" id="sparkPkStrip"></div>
-      <div class="spec-board">
-        <div class="spec-board-head">
-          <div>对比项</div>
-          <div class="win-col">1× 雷神索尔 T5000</div>
-          <div>1× NVIDIA DGX Spark</div>
-          <div style="text-align:right">结论</div>
-        </div>
-        <div id="sparkVsBody"></div>
-      </div>
+      <div class="pk-nav-grid" id="sparkNavGrid"></div>
+      <div class="pk-stage" id="sparkStage"></div>
 
       <div class="footnote">
         <div class="source-group"><span><b>AGX Thor：</b>懒猫微服实测</span></div>
@@ -111,24 +103,16 @@
       </div>
     </section>
 
-    <!-- ==================== 页面 5：4× 雷神索尔 T5000 集群 vs 1× Mac Studio M5 Ultra ==================== -->
+    <!-- ==================== 页面 5：4× 雷神索尔 T5000 集群 vs 1× Mac Studio M5 Ultra（交互式直播舞台） ==================== -->
     <section class="page" id="page-pk-m5u">
       <div class="page-head">
-        <div class="kicker">512GB FLAGSHIP COMPARISON</div>
+        <div class="kicker">INTERACTIVE 512G STAGE · 点击优势点展开对应对比画面</div>
         <h1>4× 雷神索尔 T5000 集群 vs 1× Mac Studio M5 Ultra</h1>
-        <p>同为 512GB 统一内存与 ~17–18 万预算，32K Prefill 快 <b>8.1×</b>、首字快 <b>30×</b>（M5 Ultra 数据参考 llama.cpp）。</p>
+        <p>点击下方任意一项核心优势，立即呈现动态对比画面（M5 Ultra 数据参考 llama.cpp）。</p>
       </div>
 
-      <div class="pk-strip" id="m5uPkStrip"></div>
-      <div class="spec-board">
-        <div class="spec-board-head">
-          <div>对比项</div>
-          <div class="win-col">4× 雷神索尔 T5000 集群 + 微服</div>
-          <div>1× Mac Studio M5 Ultra (512G)</div>
-          <div style="text-align:right">结论</div>
-        </div>
-        <div id="m5uVsBody"></div>
-      </div>
+      <div class="pk-nav-grid" id="m5uNavGrid"></div>
+      <div class="pk-stage" id="m5uStage"></div>
 
       <div class="footnote">
         <div class="source-group"><span><b>AGX Thor×4：</b>懒猫微服实测</span></div>
@@ -148,7 +132,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261210-10"></script>
-  <script src="app.js?v=20261210-10"></script>
+  <script src="data.js?v=20261210-11"></script>
+  <script src="app.js?v=20261210-11"></script>
 </body>
 </html>

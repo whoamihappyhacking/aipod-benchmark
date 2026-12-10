@@ -819,8 +819,288 @@ body {
 
 .modal-x:hover { color: var(--ink); border-color: var(--blue); }
 
+/* ==================== 直播交互式 PK 舞台（点击优势点 → 动画展开对应画面） ==================== */
+.pk-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pk-nav-card {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 8px rgba(11, 18, 32, 0.03);
+}
+
+.pk-nav-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.pk-nav-card.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  border-top-color: var(--amber);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(0, 102, 255, 0.22);
+}
+
+.pk-nav-num {
+  font-family: "SF Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.08em;
+}
+
+.pk-nav-card.active .pk-nav-num { color: var(--amber); }
+
+.pk-nav-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.pk-nav-card.active .pk-nav-title { color: #fff; }
+
+.pk-nav-sub {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.pk-nav-card.active .pk-nav-sub { color: rgba(255, 255, 255, 0.88); }
+
+/* 交互舞台面板 */
+.pk-stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 6px 24px rgba(11, 18, 32, 0.06);
+  animation: stageFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stageFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes barGrowH {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes barGrowV {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stage-title { font-size: 22px; font-weight: 800; color: var(--ink); }
+.stage-badge {
+  background: var(--amber);
+  color: #000;
+  font-family: "SF Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+
+/* 动画横向大比拼条 */
+.stage-bars { display: flex; flex-direction: column; gap: 18px; }
+
+.sbar-item {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+
+.sbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.sbar-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+.sbar-val { font-size: 22px; font-weight: 800; color: var(--blue); }
+.sbar-val.opp { color: var(--ink-2); font-size: 18px; }
+
+.sbar-track {
+  height: 18px;
+  background: var(--surface-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sbar-fill {
+  height: 100%;
+  transform-origin: left center;
+  animation: barGrowH 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sbar-fill.thor  { background: linear-gradient(90deg, var(--blue), var(--blue-bright)); }
+.sbar-fill.spark { background: linear-gradient(90deg, var(--spark-bot), var(--spark-top)); }
+
+.sbar-note { font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
+
+/* 专用加速器模块对照图 */
+.accel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.accel-col {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+
+.accel-col.thor-col {
+  background: rgba(0, 102, 255, 0.04);
+  border-color: var(--blue-border);
+}
+
+.accel-col-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accel-col.thor-col .accel-col-title { color: var(--blue); }
+
+.accel-chips { display: flex; flex-direction: column; gap: 10px; }
+
+.accel-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.accel-chip.missing {
+  border-left-color: var(--line-strong);
+  color: var(--ink-3);
+  background: var(--surface-3);
+  opacity: 0.72;
+}
+
+.accel-chip span {
+  font-family: "SF Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.accel-chip.missing span { color: var(--ink-3); }
+
+/* 舞台内模型切换器 */
+.stage-model-tabs {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.stage-mtab {
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.stage-mtab.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.stage-vcols {
+  height: 210px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+  align-items: end;
+  padding: 28px 40px 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.stage-vcol {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-vbar {
+  width: 100%;
+  max-width: 96px;
+  transform-origin: bottom center;
+  animation: barGrowV 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  border-radius: 2px 2px 0 0;
+}
+
+.stage-vbar.thor  { background: linear-gradient(180deg, var(--blue-bright) 0%, var(--blue) 100%); }
+.stage-vbar.spark { background: linear-gradient(180deg, var(--spark-top) 0%, var(--spark-bot) 100%); }
+
+.stage-vlabels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+  padding: 12px 40px 0;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
 @media (max-width: 900px) {
-  .quant-grid, .hw-tiers, .bundle-grid, .pk-strip { grid-template-columns: 1fr; }
+  .quant-grid, .hw-tiers, .bundle-grid, .pk-strip, .pk-nav-grid, .accel-grid { grid-template-columns: 1fr; }
   .col-charts-3 { grid-template-columns: 1fr; }
   .q-card.wide { grid-column: span 1; }
   .vchart-wrap, .vchart-labels { gap: 8px; }
