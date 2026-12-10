@@ -363,60 +363,75 @@
     `;
   }
 
-  // ==================== 界面 3：硬件规格与直播销售 4 大板块 ====================
+  // ==================== 页面 3/4/5：套餐价格 + 1× Spark PK + 4× M5 Ultra PK ====================
   const BUNDLE_PRICES = [
-    { name: '单台算力舱（不含微服）', price: '¥43,999', desc: '1× AGX Thor T5000 · 128GB 显存 · 2,070 TFLOPS' },
-    { name: '单台算力舱 + 懒猫微服', price: '¥48,399', desc: '1× 算力舱 + 1× 微服 · 开箱即用私有云 AI 超算' },
-    { name: '2 台算力舱 + 1 台微服', price: '¥92,398', desc: 'Thor×2 · 256GB 显存 · 解锁 1M 上下文与双机视频' },
-    { name: '4 台算力舱集群 + 1 台微服', price: '¥180,396', desc: 'Thor×4 TP4 · 512GB 显存 · 团队级 16 路高并发' }
+    {
+      name: '单台算力舱（不含微服）',
+      badge: '1× Thor',
+      price: '¥43,999',
+      vram: '128 GB',
+      tflops: '2,070 TFLOPS',
+      tdp: '40–130 W',
+      desc: '已有懒猫微服用户直接加购，单机畅跑 50+ 主流模型。'
+    },
+    {
+      name: '单台算力舱 + 懒猫微服',
+      badge: '1× 完整套装',
+      price: '¥48,399',
+      vram: '128 GB',
+      tflops: '2,070 TFLOPS',
+      tdp: '40–130 W',
+      desc: '个人极客与工作室一步到位，插电联网即享私有 AI 超算。'
+    },
+    {
+      name: '2 台算力舱 + 1 台微服',
+      badge: '2× 双机协同',
+      price: '¥92,398',
+      vram: '256 GB',
+      tflops: '4,140 TFLOPS',
+      tdp: '双机互联',
+      desc: '解锁 DeepSeek V4.1 / GLM 5.3 1M 上下文与双机视频生成。'
+    },
+    {
+      name: '4 台算力舱集群 + 1 台微服',
+      badge: '4× 集群 TP4',
+      price: '¥180,396',
+      vram: '512 GB',
+      tflops: '8,280 TFLOPS',
+      tdp: '四机 TP4',
+      desc: '研发团队满血引擎，32K Prefill 12,965 TPS，支持 16 路并发。'
+    }
   ];
 
   const SPARK_VS_DATA = [
-    { k: '京东全新价 (RMB)', thor: '单台 ¥43,999（含微服 ¥48,399）', opp: '京东全新 128G 约 ¥45,000–¥52,000', bar: [88, 100], verdict: '同价甚至更优', vClass: 'win' },
-    { k: 'AI 矩阵算力', thor: '2,070 TFLOPS (Sparse FP4)', opp: '1,000 TOPS (Sparse FP4)', bar: [100, 48], verdict: '算力直接翻倍 2.07×', vClass: 'crush' },
-    { k: '统一显存 / 带宽', thor: '128 GB LPDDR5X · 273 GB/s', opp: '128 GB LPDDR5X · 273 GB/s', bar: [100, 100], verdict: '同级高带宽', vClass: 'tie' },
-    { k: 'Qwen 3.6 35B 实测', thor: 'Prefill 4,573 TPS · 解码 139.3 TPS', opp: 'Prefill ~2,150 TPS · 解码 ~92 TPS（X 博主 MAI）', bar: [100, 47], verdict: 'Prefill 快 2.1×', vClass: 'crush' },
-    { k: 'Qwen 3.8 27B 实测', thor: 'Prefill 3,204 TPS · 8并发 725.1 TPS', opp: 'Prefill ~1,550 TPS · 解码 ~120 TPS', bar: [100, 48], verdict: '8并发 725 TPS', vClass: 'crush' },
-    { k: '集群扩容能力', thor: '支持 2 台 (256G) / 4 台 (512G) 弹性组网', opp: '1× 单机 128G 封顶（扩容需另购整套）', verdict: '支持平滑扩容', vClass: 'win' },
-    { k: '开箱生态与功耗', thor: '76 款模型商店一键装 · 40W–130W', opp: '开发机需自配环境 · ~170W', bar: [76, 100], verdict: '开箱即用更省电', vClass: 'win' }
+    { k: '京东全新价 (RMB)', thor: '¥43,999（含微服 ¥48,399）', opp: '约 ¥45,000–¥52,000', bar: [88, 100], verdict: '同价甚至更优', vClass: 'win' },
+    { k: 'FP4 矩阵算力', thor: '2,070 TFLOPS', opp: '1,000 TOPS', bar: [100, 48], verdict: '算力翻倍 2.07×', vClass: 'crush' },
+    { k: 'Qwen 3.6 35B 实测', thor: 'Prefill 4,573 · 解码 139.3 TPS', opp: 'Prefill ~2,150 · 解码 ~92 TPS', bar: [100, 47], verdict: 'Prefill 快 2.1×', vClass: 'crush' },
+    { k: 'Qwen 3.8 27B 实测', thor: 'Prefill 3,204 · 8并发 725.1 TPS', opp: 'Prefill ~1,550 · 解码 ~120 TPS', bar: [100, 48], verdict: '8并发 725 TPS', vClass: 'crush' },
+    { k: '集群扩容与功耗', thor: '可扩 2×/4× · 40W–130W · 76 款一键装', opp: '128G 封顶 · ~170W · 需自配环境', bar: [76, 100], verdict: '可扩容更省电', vClass: 'win' }
   ];
 
   const M5U_VS_DATA = [
-    { k: '全新官方价 (RMB)', thor: '4台集群 + 微服 ¥180,396（全套交付）', opp: '1× M5 Ultra 512G 官网 ¥172,999 起（顶配 ¥229,249）', bar: [95, 100], verdict: '同预算四机集群', vClass: 'win' },
-    { k: '总算力与显存', thor: '512 GB · 8,280 TFLOPS (FP4) · FP8+MXFP4', opp: '512 GB · 80 核 GPU（无硬件 FP4）· 1.2 TB/s', bar: [100, 32], verdict: '矩阵算力绝对领先', vClass: 'crush' },
-    { k: 'DeepSeek V4.1 TP4', thor: '32K Prefill 12,965 TPS · TTFT 21.7ms · 220.3 TPS', opp: 'Prefill ~1,600 TPS · TTFT ~650ms · ~55 TPS（llama.cpp）', bar: [100, 12], verdict: 'Prefill 快 8.1×', vClass: 'crush' },
-    { k: 'GLM 5.3 Flash TP4', thor: '32K Prefill 6,162 TPS（1M 3,082）· 115.8 TPS', opp: 'Prefill ~1,500 TPS · ~52 TPS', bar: [100, 24], verdict: 'Prefill 快 4.1×', vClass: 'crush' },
-    { k: '团队高并发能力', thor: '8 并发 420.7 TPS · 16 并发 353.1 TPS（vLLM）', opp: '偏单人桌面，高并发排队掉速严重', bar: [100, 20], verdict: '团队共享完胜', vClass: 'crush' },
-    { k: '全模态 CUDA 生态', thor: '76 款开箱即用：15s 视频 / 2K 生图 / 语音 / OCR', opp: 'Metal / llama.cpp，视频与语音生态缺适配', verdict: '原生 CUDA 全栈胜', vClass: 'win' }
+    { k: '512G 全新价 (RMB)', thor: '¥180,396（4台集群 + 微服）', opp: '¥172,999 起（顶配 ¥229,249）', bar: [95, 100], verdict: '同预算四机集群', vClass: 'win' },
+    { k: '算力与精度', thor: '8,280 TFLOPS (FP4) · 原生 FP8+MXFP4', opp: '80 核 GPU（无硬件 FP4）· 1.2 TB/s', bar: [100, 32], verdict: '矩阵算力完胜', vClass: 'crush' },
+    { k: 'DeepSeek V4.1 TP4', thor: 'Prefill 12,965 · TTFT 21.7ms · 220.3 TPS', opp: 'Prefill ~1,600 · TTFT ~650ms · ~55 TPS', bar: [100, 12], verdict: 'Prefill 快 8.1×', vClass: 'crush' },
+    { k: 'GLM 5.3 Flash TP4', thor: 'Prefill 6,162（1M 3,082）· 115.8 TPS', opp: 'Prefill ~1,500 · ~52 TPS', bar: [100, 24], verdict: 'Prefill 快 4.1×', vClass: 'crush' },
+    { k: '团队并发与生态', thor: '8并发 420.7 / 16并发 353.1 · 76 款 CUDA', opp: '单人桌面为主 · 视频/语音生态缺适配', bar: [100, 20], verdict: '团队并发完胜', vClass: 'crush' }
   ];
 
   function renderHardware() {
-    document.getElementById('hwTiers').innerHTML = HW_TIERS.map((t, idx) => `
-      <div class="hw-card ${idx === 0 ? 'primary' : ''}">
-        <div class="card-top">
-          <div class="card-title">${t.name}</div>
-          <span class="badge ${idx === 0 ? 'thor' : idx === 1 ? 'thor2' : 'thor4'}">${t.badge}</span>
-        </div>
-        ${t.price ? `
-          <div class="hw-price-box num">
-            <span class="hw-price-main">${t.price}</span>
-            <span class="hw-price-sub">${t.priceSub}</span>
-          </div>
-        ` : ''}
-        <div class="hw-big-grid num">
-          <div><div class="hw-stat-val">${t.vram}</div><div class="hw-stat-lbl">统一显存</div></div>
-          <div><div class="hw-stat-val" style="color:var(--blue)">${t.tflops}</div><div class="hw-stat-lbl">FP4 AI 算力</div></div>
-        </div>
-        <div style="font-size:13px;font-weight:700;color:var(--ink)">${t.models}</div>
-        <div style="font-size:12.5px;color:var(--ink-2)">${t.bestFor}</div>
-        <div style="font-size:11.5px;color:var(--ink-3);margin-top:auto" class="num">POWER · ${t.tdp}</div>
-      </div>
-    `).join('');
-
     document.getElementById('bundleGrid').innerHTML = BUNDLE_PRICES.map(b => `
       <div class="bundle-card">
-        <div class="bundle-name">${b.name}</div>
+        <div class="bundle-head">
+          <div class="bundle-name">${b.name}</div>
+          <span class="badge thor">${b.badge}</span>
+        </div>
         <div class="bundle-price num">${b.price}</div>
+        <div class="bundle-specs num">
+          <div><div class="bundle-spec-val">${b.vram}</div><div class="bundle-spec-lbl">统一显存</div></div>
+          <div><div class="bundle-spec-val" style="color:var(--blue)">${b.tflops}</div><div class="bundle-spec-lbl">FP4 算力</div></div>
+          <div><div class="bundle-spec-val">${b.tdp}</div><div class="bundle-spec-lbl">形态功耗</div></div>
+        </div>
         <div class="bundle-desc">${b.desc}</div>
       </div>
     `).join('');
@@ -437,7 +452,7 @@
     `).join('');
 
     document.getElementById('sparkPkStrip').innerHTML = `
-      <div class="pk-box"><div class="pk-box-lbl">京东全新整机价格 (128G)</div><div class="pk-box-vals num"><span class="pk-v-thor">¥43,999</span><span class="pk-v-opp">Spark ¥45,000–52,000</span></div></div>
+      <div class="pk-box"><div class="pk-box-lbl">京东全新整机价 (128G)</div><div class="pk-box-vals num"><span class="pk-v-thor">¥43,999</span><span class="pk-v-opp">Spark ¥45,000–52,000</span></div></div>
       <div class="pk-box"><div class="pk-box-lbl">FP4 矩阵算力 (TFLOPS)</div><div class="pk-box-vals num"><span class="pk-v-thor">2,070</span><span class="pk-v-opp">Spark 1,000 (差 2.07×)</span></div></div>
       <div class="pk-box"><div class="pk-box-lbl">Qwen 3.6 35B Prefill</div><div class="pk-box-vals num"><span class="pk-v-thor">4,573 TPS</span><span class="pk-v-opp">Spark ~2,150 (快 2.1×)</span></div></div>
     `;

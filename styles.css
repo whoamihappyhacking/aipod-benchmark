@@ -644,27 +644,46 @@ body {
 .hw-stat-val { font-size: 18px; font-weight: 800; color: var(--ink); }
 .hw-stat-lbl { font-size: 11px; color: var(--ink-3); margin-top: 2px; font-weight: 600; }
 
-/* 单独套餐价格总览条 */
+/* 套餐价格卡片（4 档独立大字展示） */
 .bundle-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
 }
 
 .bundle-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--blue);
-  border-radius: var(--radius-sm);
-  padding: 16px;
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 28px 26px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 12px;
+  box-shadow: 0 2px 12px rgba(11, 18, 32, 0.04);
 }
 
-.bundle-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-.bundle-price { font-size: 24px; font-weight: 800; color: var(--blue); line-height: 1.15; }
-.bundle-desc { font-size: 12px; color: var(--ink-3); }
+.bundle-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.bundle-name { font-size: 18px; font-weight: 800; color: var(--ink); }
+.bundle-price { font-size: 36px; font-weight: 800; color: var(--blue); line-height: 1.1; }
+.bundle-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.bundle-spec-val { font-size: 15px; font-weight: 800; color: var(--ink); }
+.bundle-spec-lbl { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.bundle-desc { font-size: 13.5px; color: var(--ink-2); }
 
 /* 专项 1v1 对照表 */
 .spec-board {

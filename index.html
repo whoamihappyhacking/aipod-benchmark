@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>懒猫微服 AI 算力舱 · AGX Thor 实测</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-8" />
+  <link rel="stylesheet" href="styles.css?v=20261210-9" />
 </head>
 <body>
   <header class="topbar">
@@ -20,137 +20,122 @@
       <div class="main-tabs" id="mainTabs">
         <button class="main-tab active" data-page="models">模型实测</button>
         <button class="main-tab" data-page="quant">速度量化</button>
-        <button class="main-tab" data-page="hardware">硬件规格</button>
+        <button class="main-tab" data-page="pricing">套餐价格</button>
+        <button class="main-tab" data-page="pk-spark">1× PK Spark</button>
+        <button class="main-tab" data-page="pk-m5u">4× PK M5 Ultra</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- ==================== 界面 1：模型实测（极客湾风卡片） ==================== -->
+    <!-- ==================== 页面 1：模型实测 ==================== -->
     <section class="page active" id="page-models">
       <div class="page-head">
         <div class="kicker" id="syncKicker">BENCHMARK LAB · THOR VS DGX SPARK VS M5 ULTRA</div>
-        <h1>AGX Thor 实测 · 柱形图同台对标 DGX Spark / M5 Ultra</h1>
-        <p>每行展示 1 款模型，用 <b>3 组竖向柱形图</b> 同台直出 <b>AGX Thor</b>、<b>DGX Spark (GB10)</b>、<b>Mac Studio M5 Ultra</b> 的 Prefill / TTFT / Decode 真实差距。</p>
+        <h1>AGX Thor 实测 · 柱形图直出差距</h1>
+        <p>每行 1 款模型，只看 <b>Prefill</b>、<b>TTFT</b>、<b>Decode</b> 三项核心数据。</p>
         <div class="legend-bar">
           <span class="legend-item"><i class="legend-swatch thor"></i>AGX Thor（1×/2×/4× 实测）</span>
-          <span class="legend-item"><i class="legend-swatch spark"></i>1× NVIDIA DGX Spark（128G 参考）</span>
-          <span class="legend-item"><i class="legend-swatch m5u"></i>1× Apple Mac Studio M5 Ultra（512G 参考）</span>
+          <span class="legend-item"><i class="legend-swatch spark"></i>NVIDIA DGX Spark（参考）</span>
+          <span class="legend-item"><i class="legend-swatch m5u"></i>Apple Mac Studio M5 Ultra（参考）</span>
         </div>
       </div>
 
       <div class="filter-bar">
         <div class="pills" id="filterPills"></div>
-        <input class="search-input" id="searchInput" type="text" placeholder="搜索模型：Qwen / DeepSeek / 视频..." />
+        <input class="search-input" id="searchInput" type="text" placeholder="搜索模型：DeepSeek / Qwen / 视频..." />
       </div>
 
       <div class="cards-grid" id="cardsGrid"></div>
 
       <div class="footnote">
         <div class="source-group">
-          <span><b>AGX Thor 数据：</b>懒猫微服实测</span>
+          <span><b>AGX Thor：</b>懒猫微服实测</span>
         </div>
         <div class="source-group">
-          <span><b>竞品数据来源：</b></span>
-          <a class="source-link" href="https://x.com" target="_blank" rel="noopener noreferrer">DGX Spark · X 博主 MAI 实测参考 ↗</a>
-          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">M5 Ultra · llama.cpp 社区基准 ↗</a>
-          <a class="source-link" href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">DGX Spark 官方规格 ↗</a>
-          <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio 官方规格 ↗</a>
+          <span><b>竞品来源：</b></span>
+          <a class="source-link" href="https://x.com" target="_blank" rel="noopener noreferrer">DGX Spark · X 博主 MAI ↗</a>
+          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">M5 Ultra · llama.cpp ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 界面 2：速度量化 ==================== -->
+    <!-- ==================== 页面 2：速度量化 ==================== -->
     <section class="page" id="page-quant">
       <div class="page-head">
-        <div class="kicker">QUANTIFIED THROUGHPUT · REAL-WORLD TASKS</div>
-        <h1>把算力换算成真实产能：耗时与 24h 日产出</h1>
-        <p>读 32K 代码库几秒、一天生成多少条视频和图片、处理 30 分钟语音要多久，一眼看懂。</p>
+        <div class="kicker">QUANTIFIED THROUGHPUT</div>
+        <h1>速度量化 · 真实任务耗时与 24h 日产能</h1>
+        <p>把算力换算成读代码库秒数、每天出片/出图数、30 分钟语音处理耗时。</p>
       </div>
 
       <div class="quant-grid" id="quantGrid"></div>
+    </section>
+
+    <!-- ==================== 页面 3：套餐价格（只讲版本与价格） ==================== -->
+    <section class="page" id="page-pricing">
+      <div class="page-head">
+        <div class="kicker">CONFIGURATIONS &amp; PRICING</div>
+        <h1>版本配置与官方套餐价格</h1>
+        <p>全系搭载 NVIDIA AGX Thor T5000，单机到四机集群按需选配，透明一口价。</p>
+      </div>
+
+      <div class="bundle-grid" id="bundleGrid"></div>
+    </section>
+
+    <!-- ==================== 页面 4：1× 雷神索尔 T5000 vs 1× DGX Spark ==================== -->
+    <section class="page" id="page-pk-spark">
+      <div class="page-head">
+        <div class="kicker">1V1 COMPARISON · SINGLE NODE</div>
+        <h1>1× 雷神索尔 T5000 vs 1× NVIDIA DGX Spark</h1>
+        <p>同为 128GB 桌面算力，京东全新人民币同价位，算力直接翻倍 <b>2.07×</b>（Spark 数据参考 X 博主 MAI）。</p>
+      </div>
+
+      <div class="pk-strip" id="sparkPkStrip"></div>
+      <div class="spec-board">
+        <div class="spec-board-head">
+          <div>对比项</div>
+          <div class="win-col">1× 雷神索尔 T5000</div>
+          <div>1× NVIDIA DGX Spark</div>
+          <div style="text-align:right">结论</div>
+        </div>
+        <div id="sparkVsBody"></div>
+      </div>
 
       <div class="footnote">
+        <div class="source-group"><span><b>AGX Thor：</b>懒猫微服实测</span></div>
         <div class="source-group">
-          <span><b>AGX Thor 产能换算：</b>基于懒猫微服实测数据按 24h / 30 分钟线性换算</span>
-        </div>
-        <div class="source-group">
-          <span><b>竞品参考来源：</b></span>
-          <a class="source-link" href="https://x.com" target="_blank" rel="noopener noreferrer">DGX Spark · X 博主 MAI 实测参考 ↗</a>
-          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">M5 Ultra · llama.cpp 社区基准 ↗</a>
+          <span><b>参考来源：</b></span>
+          <a class="source-link" href="https://x.com" target="_blank" rel="noopener noreferrer">X 博主 MAI 实测参考 ↗</a>
+          <a class="source-link" href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">NVIDIA DGX Spark 官方规格 ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 界面 3：硬件规格（直播销售 4 大清晰板块） ==================== -->
-    <section class="page" id="page-hardware">
+    <!-- ==================== 页面 5：4× 雷神索尔 T5000 集群 vs 1× Mac Studio M5 Ultra ==================== -->
+    <section class="page" id="page-pk-m5u">
       <div class="page-head">
-        <div class="kicker">HARDWARE &amp; PRICING · LIVE SALES EDITION</div>
-        <h1>懒猫微服 AI 算力舱 · 版本形态、套餐价格与核心对比</h1>
-        <p>单机 / 双机 / 四机集群按需选配，直面对比 <b>1× DGX Spark</b> 与 <b>Mac Studio M5 Ultra (512G)</b>。</p>
+        <div class="kicker">512GB FLAGSHIP COMPARISON</div>
+        <h1>4× 雷神索尔 T5000 集群 vs 1× Mac Studio M5 Ultra</h1>
+        <p>同为 512GB 统一内存与 ~17–18 万预算，32K Prefill 快 <b>8.1×</b>、首字快 <b>30×</b>（M5 Ultra 数据参考 llama.cpp）。</p>
       </div>
 
-      <!-- 板块 1：版本形态 + 套餐价 -->
-      <div class="hw-section">
-        <div class="hw-section-head">
-          <h2 class="hw-section-title">01 / 三大算力版本（单机版 · 双机版 · 集群版）</h2>
-          <span class="hw-section-sub">NVIDIA AGX Thor T5000 · 原生 CUDA · 按业务规模弹性组合</span>
+      <div class="pk-strip" id="m5uPkStrip"></div>
+      <div class="spec-board">
+        <div class="spec-board-head">
+          <div>对比项</div>
+          <div class="win-col">4× 雷神索尔 T5000 集群 + 微服</div>
+          <div>1× Mac Studio M5 Ultra (512G)</div>
+          <div style="text-align:right">结论</div>
         </div>
-        <div class="hw-tiers" id="hwTiers"></div>
-
-        <div class="hw-section-head" style="margin-top:22px">
-          <h2 class="hw-section-title">02 / 官方套餐价格一览</h2>
-          <span class="hw-section-sub">透明报价 · 搭配懒猫微服开箱即用</span>
-        </div>
-        <div class="bundle-grid" id="bundleGrid"></div>
-      </div>
-
-      <!-- 板块 2：1× 雷神索尔 T5000 vs 1× DGX Spark -->
-      <div class="hw-section">
-        <div class="hw-section-head">
-          <h2 class="hw-section-title">03 / 单机对决：1× 雷神索尔 T5000 vs 1× NVIDIA DGX Spark</h2>
-          <span class="hw-section-sub">京东全新人民币价、硬件参数、模型实测全面对比（Spark 数据参考 X 博主 MAI）</span>
-        </div>
-        <div class="pk-strip" id="sparkPkStrip"></div>
-        <div class="spec-board">
-          <div class="spec-board-head">
-            <div>对比维度</div>
-            <div class="win-col">1× 雷神索尔 T5000（AGX Thor）</div>
-            <div>1× NVIDIA DGX Spark (GB10)</div>
-            <div style="text-align:right">优势判定</div>
-          </div>
-          <div id="sparkVsBody"></div>
-        </div>
-      </div>
-
-      <!-- 板块 3：4× 雷神索尔 T5000 集群 vs 1× Mac Studio M5 Ultra -->
-      <div class="hw-section">
-        <div class="hw-section-head">
-          <h2 class="hw-section-title">04 / 512G 旗舰对决：4× 雷神索尔 T5000 集群 vs 1× Mac Studio M5 Ultra</h2>
-          <span class="hw-section-sub">同为 512GB 统一内存与 ~17–18 万预算（M5 Ultra 数据参考 llama.cpp）</span>
-        </div>
-        <div class="pk-strip" id="m5uPkStrip"></div>
-        <div class="spec-board">
-          <div class="spec-board-head">
-            <div>对比维度</div>
-            <div class="win-col">4× 雷神索尔 T5000 集群 + 微服</div>
-            <div>1× Apple Mac Studio M5 Ultra (512G)</div>
-            <div style="text-align:right">优势判定</div>
-          </div>
-          <div id="m5uVsBody"></div>
-        </div>
+        <div id="m5uVsBody"></div>
       </div>
 
       <div class="footnote">
+        <div class="source-group"><span><b>AGX Thor×4：</b>懒猫微服实测</span></div>
         <div class="source-group">
-          <span><b>AGX Thor 实测与报价：</b>懒猫微服实测</span>
-        </div>
-        <div class="source-group">
-          <span><b>竞品参考来源：</b></span>
-          <a class="source-link" href="https://x.com" target="_blank" rel="noopener noreferrer">DGX Spark · X 博主 MAI 实测参考 ↗</a>
-          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">M5 Ultra · llama.cpp 社区基准 ↗</a>
-          <a class="source-link" href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">DGX Spark 官方规格 ↗</a>
-          <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio 官方规格 ↗</a>
+          <span><b>参考来源：</b></span>
+          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">llama.cpp 社区基准 #4167 ↗</a>
+          <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Apple Mac Studio 官方规格 ↗</a>
         </div>
       </div>
     </section>
@@ -163,7 +148,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261210-8"></script>
-  <script src="app.js?v=20261210-8"></script>
+  <script src="data.js?v=20261210-9"></script>
+  <script src="app.js?v=20261210-9"></script>
 </body>
 </html>
