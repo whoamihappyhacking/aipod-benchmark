@@ -6,98 +6,77 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>懒猫微服 AI 算力舱 · AGX Thor T5000 产品介绍</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-14" />
+  <title>懒猫微服 AI 算力舱 · AGX Thor T5000</title>
+  <link rel="stylesheet" href="styles.css?v=20261210-15" />
 </head>
 <body>
-  <!-- 极简顶部导航（快速跳转直播讲解章节） -->
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="#hero" class="brand">
         <span class="brand-dot">猫</span>
         <span>懒猫微服 · AI 算力舱</span>
-        <small>AGX Thor T5000</small>
       </a>
       <nav class="nav-links">
-        <a href="#models-showcase">明星模型</a>
-        <a href="#why-pod">算力分离架构</a>
-        <a href="#pk-spark">1× PK Spark</a>
-        <a href="#pk-m5u">4× PK M5 Ultra</a>
-        <a href="#pricing">套餐报价</a>
+        <a href="#models-showcase">实测榜</a>
+        <a href="#why-pod">双机架构</a>
+        <a href="#pk-spark">PK Spark</a>
+        <a href="#pk-m5u">PK M5 Ultra</a>
+        <a href="#pricing" class="nav-cta">套餐报价</a>
       </nav>
     </div>
   </header>
 
-  <!-- ==================== 1. 首屏：一句话看懂产品价值 + 核心大数字 ==================== -->
+  <!-- 1. 首屏：大字 + 核心数字 -->
   <section class="hero" id="hero">
     <div class="wrap">
-      <div class="hero-tag">NVIDIA Blackwell SM120 · 专项算子优化 · 开箱即用</div>
-      <h1>把企业级 AI 超算装进桌面：<br /><span class="blue">1 台 T5000 = 2 台 DGX Spark</span>，4 台集群碾压 M5 Ultra</h1>
-      <p class="hero-sub">
-        不是裸板开发机，而是<b>算力舱 + 懒猫微服</b>双机协同的完整私有 AI 平台。76 款主流大模型、视频、生图、语音应用点一下卡片直接部署，附带 <b>7 天无理由</b> 与 <b>7×18 小时工程师在线远程协助</b>。
-      </p>
+      <div class="hero-tag">NVIDIA SM120 · 开箱即用 · 7×18h 工程师远程部署</div>
+      <h1>1 台顶 <span class="blue">2 台 DGX Spark</span><br />4 台集群碾压 <span class="blue">M5 Ultra</span></h1>
 
       <div class="hero-kpis">
-        <div class="hk-box">
-          <div class="hk-val num">¥43,999<small>起</small></div>
-          <div class="hk-lbl">单台价格（含微服 ¥48,399）</div>
-          <div class="hk-note">比涨价后的 Spark (¥4.5–5.2万) 更便宜</div>
+        <div class="hk-box hot">
+          <div class="hk-lbl">单台起售价</div>
+          <div class="hk-val num">¥43,999</div>
+          <div class="hk-sub">含微服 ¥48,399</div>
         </div>
         <div class="hk-box">
-          <div class="hk-val num">2,070<small>TFLOPS</small></div>
-          <div class="hk-lbl">单台 FP4 算力（SM120 架构）</div>
-          <div class="hk-note">直接是 DGX Spark (1,000T) 的 2.07 倍</div>
+          <div class="hk-lbl">FP4 AI 算力</div>
+          <div class="hk-val num">2,070 <small>T</small></div>
+          <div class="hk-sub">2.07× DGX Spark</div>
         </div>
         <div class="hk-box">
-          <div class="hk-val num">76<small>款模型</small></div>
-          <div class="hk-lbl">专项算子优化 · 模型广场一键装</div>
-          <div class="hk-note">DeepSeek V4.1 · Qwen 4 · GLM 5.3 · MiniMax</div>
+          <div class="hk-lbl">专项优化模型</div>
+          <div class="hk-val num">76 <small>款</small></div>
+          <div class="hk-sub">模型广场一键装</div>
         </div>
-      </div>
-
-      <div class="hero-actions">
-        <a href="#models-showcase" class="btn-primary">先看明星模型实测</a>
-        <a href="#pricing" class="btn-ghost">直接看 4 档套餐报价 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 2. 明星模型实测 + 真实产出（直观展示能跑什么、有多快） ==================== -->
+  <!-- 2. 真实产能 + 明星模型实测 -->
   <section class="sec sec-white" id="models-showcase">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-kicker">01 / 能跑什么 · 直观实测与真实产能</div>
-        <h2>主流大模型 + 视频 + 图像 + 语音，开箱直接跑</h2>
-        <p id="syncSub">点击模型分类自由切换，所有数据均为懒猫微服实测（对比 X 博主 MAI Spark 数据与 llama.cpp M5 Ultra 数据）。</p>
-      </div>
-
-      <!-- 一眼看懂的 4 个真实产能数字 -->
       <div class="cap-strip">
         <div class="cap-box">
-          <div class="cap-tag">写代码读仓库</div>
+          <div class="cap-tag">读 2 万行代码库</div>
           <div class="cap-num num">2.5 <small>秒</small></div>
-          <div class="cap-desc">DeepSeek V4.1 TP4 读完 32K 代码库（M5 Ultra 约 20.5 秒）</div>
         </div>
         <div class="cap-box">
           <div class="cap-tag">AI 视频日产能</div>
           <div class="cap-num num">2,787 <small>条/天</small></div>
-          <div class="cap-desc">Pika / MiniMax H3 本地无限出片，零云端积分费用</div>
         </div>
         <div class="cap-box">
           <div class="cap-tag">AI 图像日产能</div>
           <div class="cap-num num">26,181 <small>张/天</small></div>
-          <div class="cap-desc">Qwen Image 3.3 秒/张 · MiniMax 2K 旗舰 7.84 秒/张</div>
         </div>
         <div class="cap-box">
           <div class="cap-tag">30 分钟会议转写</div>
           <div class="cap-num num">12.1 <small>秒</small></div>
-          <div class="cap-desc">Whisper Large V3 Turbo 148× 实时（100 种语言）</div>
         </div>
       </div>
 
       <div class="filter-bar">
         <div class="pills" id="filterPills"></div>
-        <input class="search-input" id="searchInput" type="text" placeholder="搜索模型：DeepSeek / Qwen / 视频..." />
+        <input class="search-input" id="searchInput" type="text" placeholder="搜模型..." />
       </div>
 
       <div class="cards-grid" id="cardsGrid"></div>
@@ -105,95 +84,80 @@
     </div>
   </section>
 
-  <!-- ==================== 3. 为什么买「算力舱 + 微服」？（产品架构故事） ==================== -->
+  <!-- 3. 算力舱 + 微服（极简大字双卡） -->
   <section class="sec" id="why-pod">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">02 / 为什么「算力舱 + 微服」比单买裸机强得多？</div>
-        <h2>算力分离架构：算力舱 99% 全力推理，微服管好所有外围生态</h2>
-        <p>把管理平台、AI 网关、Agent 和 NAS 塞在同一台机器里只会互相拖慢；双机分工，才能真正稳跑企业业务。</p>
+        <h2>算力分离 · 各司其职</h2>
       </div>
-
       <div class="arch-2col">
         <div class="arch-panel thor-panel">
-          <div class="arch-badge">算力核心 · 雷神索尔 T5000</div>
-          <h3>只干最重的活：GPU 常年 99% 满载推理</h3>
-          <ul>
-            <li><b>SM120 架构（继承自 GB300）</b>：2,070 TFLOPS FP4 算力 + MIG 硬件实例切分</li>
-            <li><b>独立专用加速单元</b>：PVA v3 视觉 + OFA 光流 + 双路 NVENC/NVDEC + VIC 合成器</li>
-            <li><b>专项算子编译优化</b>：相同模型权重经过底层算子优化，实测速度显著领先裸机</li>
-            <li><b>存储扩展</b>：内置 <b>1TB NVMe 固态</b>，预留 <b>2 个 M.2 槽位</b></li>
-          </ul>
+          <div class="arch-badge">算力舱 · T5000</div>
+          <h3>99% GPU 专攻推理</h3>
+          <div class="arch-tags">
+            <span>SM120 (GB300 同代)</span>
+            <span>专用视觉/光流/编解码</span>
+            <span>专项算子编译优化</span>
+            <span>1TB 固态 · 2×M.2</span>
+          </div>
         </div>
         <div class="arch-panel">
-          <div class="arch-badge dark">生态底座 · 懒猫微服 (LC03)</div>
-          <h3>承担所有控制台：模型广场、AI 网关、Agent、NAS</h3>
-          <ul>
-            <li><b>强悍主机规格</b>：<b>i5-1350H (12 核 16 线程)</b> + <b>16GB DDR5</b> 内存</li>
-            <li><b>7 盘位海量扩展</b>：自带 512G 系统盘 + 2TB 数据盘，额外富余 <b>3× M.2 NVMe + 2× 2.5寸 SATA 3.0</b></li>
-            <li><b>模型广场一键部署</b>：76 款优化模型点一下卡片自动装好，手机/电脑随时远程访问</li>
-            <li><b>7×18 小时工程师护航</b>：7 天无理由 + 技术人员 <b>7×18h 在线远程协助部署</b></li>
-          </ul>
+          <div class="arch-badge gold">懒猫微服 · LC03</div>
+          <h3>模型广场 · 网关 · Agent · NAS</h3>
+          <div class="arch-tags">
+            <span>i5-1350H 12核16线程</span>
+            <span>16G DDR5 · 7 盘位</span>
+            <span>点一下卡片一键部署</span>
+            <span>7天无理由 · 7×18h 协助</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 4. 对决 A：1× 雷神索尔 T5000 vs 1× DGX Spark ==================== -->
+  <!-- 4. 1× PK Spark -->
   <section class="sec sec-white" id="pk-spark">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">03 / 单机对决 · 告别网红溢价</div>
-        <h2>1× 雷神索尔 T5000 vs 1× NVIDIA DGX Spark</h2>
-        <p>Spark 是全面涨价的网红机（京东全新 ¥4.5–5.2 万）；本该贵一倍的 T5000 反倒只要 <b>¥43,999</b>，点击卡片看动态对比。</p>
+        <h2>1× T5000 vs 1× DGX Spark</h2>
       </div>
-
       <div class="pk-nav-grid" id="sparkNavGrid"></div>
       <div class="pk-stage" id="sparkStage"></div>
     </div>
   </section>
 
-  <!-- ==================== 5. 对决 B：4× 雷神索尔 T5000 集群 vs 1× Mac Studio M5 Ultra ==================== -->
+  <!-- 5. 4× PK M5 Ultra -->
   <section class="sec" id="pk-m5u">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">04 / 512GB 旗舰对决 · 单人桌面 vs 企业集群</div>
-        <h2>4× 雷神索尔 T5000 集群 vs 1× Mac Studio M5 Ultra</h2>
-        <p>企业部署满血 512G DeepSeek V4.1：同预算买 <b>4 台 T5000（= 8 台 Spark 算力）</b>，并发与 Prefill 全面碾压 Mac（M5U 数据参考 llama.cpp）。</p>
+        <h2>4× T5000 集群 vs 1× Mac Studio M5 Ultra</h2>
       </div>
-
       <div class="pk-nav-grid" id="m5uNavGrid"></div>
       <div class="pk-stage" id="m5uStage"></div>
     </div>
   </section>
 
-  <!-- ==================== 6. 官方套餐报价 ==================== -->
+  <!-- 6. 套餐报价 -->
   <section class="sec sec-white" id="pricing">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">05 / 官方套餐报价 · 直播下单指南</div>
-        <h2>4 档清晰配置，支持 7 天无理由 + 7×18h 工程师远程协助</h2>
-        <p>个人推荐 <b>¥48,399 含微服套装</b> 开箱即用；企业团队推荐 <b>¥180,396 四台集群</b> 一步到位满血 512G。</p>
+        <h2>官方套餐价 · 7 天无理由 · 7×18h 远程协助</h2>
       </div>
-
       <div class="bundle-grid" id="bundleGrid"></div>
 
       <div class="footnote">
+        <div class="source-group"><span><b>AGX Thor：</b>懒猫微服实测</span></div>
         <div class="source-group">
-          <span><b>AGX Thor T5000：</b>懒猫微服实测与官方报价</span>
-        </div>
-        <div class="source-group">
-          <span><b>竞品数据来源：</b></span>
-          <a class="source-link" href="https://x.com" target="_blank" rel="noopener noreferrer">DGX Spark · X 博主 MAI 实测参考 ↗</a>
-          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">M5 Ultra · llama.cpp 社区基准 ↗</a>
-          <a class="source-link" href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">DGX Spark 官方规格 ↗</a>
-          <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio 官方规格 ↗</a>
+          <span><b>竞品参考：</b></span>
+          <a class="source-link" href="https://x.com" target="_blank" rel="noopener noreferrer">Spark · X 博主 MAI ↗</a>
+          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">M5U · llama.cpp ↗</a>
+          <a class="source-link" href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">DGX Spark ↗</a>
+          <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 模型详情弹窗 -->
   <div class="modal-bg" id="modalBg">
     <div class="modal-card">
       <button class="modal-x" id="modalClose">×</button>
@@ -201,7 +165,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261210-14"></script>
-  <script src="app.js?v=20261210-14"></script>
+  <script src="data.js?v=20261210-15"></script>
+  <script src="app.js?v=20261210-15"></script>
 </body>
 </html>
