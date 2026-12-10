@@ -382,6 +382,39 @@ def build_non_llm_entry(m: dict, hw_entry: dict) -> dict:
     }
 
 
+def brand_tier(name: str) -> int:
+    """Higher score = higher popularity / recognition."""
+    n = name.lower()
+    if any(k in n for k in ("deepseek", "qwen", "glm")):
+        return 300
+    if any(k in n for k in ("minimax", "pika", "whisper", "gemma", "nemotron", "unlimited-ocr", "bge-", "sensevoice", "paraformer", "cosyvoice", "kokoro", "indextts", "sophon")):
+        return 200
+    if any(k in n for k in ("flint", "hy4", "inkling", "lingsante", "minicpm", "cohere", "mineru", "pp-ocr", "pp-doc")):
+        return 120
+    return 50
+
+
+def sort_key(entry: dict):
+    """Sort by: group priority (in featured/all) -> brand popularity -> speed/performance."""
+    group_order = {"llm": 0, "video": 1, "image": 2, "audio": 3, "ocr_rag": 4}
+    bt = brand_tier(entry["name"])
+    if entry["group"] == "llm":
+        p = entry["llm"]["prefill"]["thorNum"]
+        d = entry["llm"]["decode"]["thorNum"]
+        perf = p + d * 25.0
+    else:
+        # Extract numeric speed/latency hint for non-LLM sorting
+        m_val = entry["metrics3"][0]["val"] if entry.get("metrics3") else ""
+        num_m = re.search(r"([\d,.]+)", m_val)
+        val = float(num_m.group(1).replace(",", "")) if num_m else 0.0
+        # For time-based metrics (smaller = faster), invert; for TPS/cards, higher = faster
+        if any(u in m_val for u in ("秒", "ms", "分钟")):
+            perf = 10000.0 / max(val, 0.1)
+        else:
+            perf = val
+    return (group_order.get(entry["group"], 9), -bt, -perf)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", help="Local JSON file path instead of fetching URL")
@@ -409,6 +442,8 @@ def main():
             entries.append(build_llm_entry(m, hw_entry))
         else:
             entries.append(build_non_llm_entry(m, hw_entry))
+
+    entries.sort(key=sort_key)
 
     counts = {
         "featured": sum(1 for e in entries if e["featured"]),
