@@ -372,22 +372,22 @@
   ];
 
   const SPARK_VS_DATA = [
-    { k: '官方价格', thor: '单台 ¥43,999（含微服 ¥48,399）', opp: '$4,699–$6,950 USD（国内含税约 ¥3.4万–¥5万）', verdict: '含微服一步到位', vClass: 'win' },
-    { k: 'AI 矩阵算力', thor: '2,070 TFLOPS (Sparse FP4)', opp: '1,000 TOPS (Sparse FP4)', verdict: '算力直接翻倍 (2.07×)', vClass: 'crush' },
-    { k: '统一显存 / 带宽', thor: '128 GB LPDDR5X · 273 GB/s', opp: '128 GB LPDDR5X · 273 GB/s', verdict: '同级高带宽', vClass: 'tie' },
-    { k: 'Qwen 3.6 35B 实测', thor: 'Prefill 4,573 TPS · 解码 139.3 TPS · 8并发 360.7', opp: 'Prefill ~2,150 TPS · 解码 ~92 TPS（X 博主 MAI 参考）', verdict: 'Prefill 快 2.1×', vClass: 'crush' },
-    { k: 'Qwen 3.8 27B 实测', thor: 'Prefill 3,204 TPS · 解码 202.6 TPS · 8并发 725.1', opp: 'Prefill ~1,550 TPS · 解码 ~120 TPS', verdict: '8并发 725 TPS', vClass: 'crush' },
-    { k: '集群扩容能力', thor: '支持 2 台 (256G) / 4 台 (512G) 弹性组网', opp: '单机 128G 封顶，无法跑 200G+ 满血模型', verdict: '支持平滑扩容', vClass: 'win' },
-    { k: '开箱生态与功耗', thor: '76 款模型商店一键装 · 40W–130W 低功耗', opp: '纯开发机需自行配环境 · ~170W', verdict: '开箱即用更省电', vClass: 'win' }
+    { k: '京东全新价 (RMB)', thor: '单台 ¥43,999（含微服 ¥48,399）', opp: '京东全新 128G 约 ¥45,000–¥52,000', bar: [88, 100], verdict: '同价甚至更优', vClass: 'win' },
+    { k: 'AI 矩阵算力', thor: '2,070 TFLOPS (Sparse FP4)', opp: '1,000 TOPS (Sparse FP4)', bar: [100, 48], verdict: '算力直接翻倍 2.07×', vClass: 'crush' },
+    { k: '统一显存 / 带宽', thor: '128 GB LPDDR5X · 273 GB/s', opp: '128 GB LPDDR5X · 273 GB/s', bar: [100, 100], verdict: '同级高带宽', vClass: 'tie' },
+    { k: 'Qwen 3.6 35B 实测', thor: 'Prefill 4,573 TPS · 解码 139.3 TPS', opp: 'Prefill ~2,150 TPS · 解码 ~92 TPS（X 博主 MAI）', bar: [100, 47], verdict: 'Prefill 快 2.1×', vClass: 'crush' },
+    { k: 'Qwen 3.8 27B 实测', thor: 'Prefill 3,204 TPS · 8并发 725.1 TPS', opp: 'Prefill ~1,550 TPS · 解码 ~120 TPS', bar: [100, 48], verdict: '8并发 725 TPS', vClass: 'crush' },
+    { k: '集群扩容能力', thor: '支持 2 台 (256G) / 4 台 (512G) 弹性组网', opp: '1× 单机 128G 封顶（扩容需另购整套）', verdict: '支持平滑扩容', vClass: 'win' },
+    { k: '开箱生态与功耗', thor: '76 款模型商店一键装 · 40W–130W', opp: '开发机需自配环境 · ~170W', bar: [76, 100], verdict: '开箱即用更省电', vClass: 'win' }
   ];
 
   const M5U_VS_DATA = [
-    { k: '512G 预算对比', thor: '4台集群 + 微服 ¥180,396（全套交付）', opp: '1× M5 Ultra 512G（1TB）官网 ¥172,999 起（顶配 ¥229,249）', verdict: '同预算多机集群', vClass: 'win' },
-    { k: '总算力与显存', thor: '512 GB · 8,280 TFLOPS (FP4) · 原生 FP8+MXFP4', opp: '512 GB · 80 核 GPU（无硬件 FP4/MXFP4）· 1.2 TB/s', verdict: 'Thor×4 矩阵算力完胜', vClass: 'crush' },
-    { k: 'DeepSeek V4.1 TP4', thor: '32K Prefill 12,965 TPS · TTFT 21.7ms · 220.3 TPS', opp: 'Prefill ~1,600 TPS · TTFT ~650ms · ~55 TPS（llama.cpp）', verdict: 'Prefill 快 8.1× / 首字快 30×', vClass: 'crush' },
-    { k: 'GLM 5.3 Flash TP4', thor: '32K Prefill 6,162 TPS（1M 仍达 3,082）· 115.8 TPS', opp: 'Prefill ~1,500 TPS · ~52 TPS', verdict: 'Prefill 快 4.1×', vClass: 'crush' },
-    { k: '团队高并发能力', thor: '8 并发 420.7 TPS · 16 并发 353.1 TPS（vLLM）', opp: '以单人桌面为主，高并发排队掉速严重', verdict: '研发团队多人共享', vClass: 'crush' },
-    { k: '全模态 CUDA 生态', thor: '76 款开箱即用：15s 视频 / 2K 生图 / 语音 / 百页 OCR', opp: 'Metal / llama.cpp 为主，前沿视频与语音生态缺适配', verdict: '原生 CUDA 全栈胜', vClass: 'win' }
+    { k: '全新官方价 (RMB)', thor: '4台集群 + 微服 ¥180,396（全套交付）', opp: '1× M5 Ultra 512G 官网 ¥172,999 起（顶配 ¥229,249）', bar: [95, 100], verdict: '同预算四机集群', vClass: 'win' },
+    { k: '总算力与显存', thor: '512 GB · 8,280 TFLOPS (FP4) · FP8+MXFP4', opp: '512 GB · 80 核 GPU（无硬件 FP4）· 1.2 TB/s', bar: [100, 32], verdict: '矩阵算力绝对领先', vClass: 'crush' },
+    { k: 'DeepSeek V4.1 TP4', thor: '32K Prefill 12,965 TPS · TTFT 21.7ms · 220.3 TPS', opp: 'Prefill ~1,600 TPS · TTFT ~650ms · ~55 TPS（llama.cpp）', bar: [100, 12], verdict: 'Prefill 快 8.1×', vClass: 'crush' },
+    { k: 'GLM 5.3 Flash TP4', thor: '32K Prefill 6,162 TPS（1M 3,082）· 115.8 TPS', opp: 'Prefill ~1,500 TPS · ~52 TPS', bar: [100, 24], verdict: 'Prefill 快 4.1×', vClass: 'crush' },
+    { k: '团队高并发能力', thor: '8 并发 420.7 TPS · 16 并发 353.1 TPS（vLLM）', opp: '偏单人桌面，高并发排队掉速严重', bar: [100, 20], verdict: '团队共享完胜', vClass: 'crush' },
+    { k: '全模态 CUDA 生态', thor: '76 款开箱即用：15s 视频 / 2K 生图 / 语音 / OCR', opp: 'Metal / llama.cpp，视频与语音生态缺适配', verdict: '原生 CUDA 全栈胜', vClass: 'win' }
   ];
 
   function renderHardware() {
@@ -424,11 +424,29 @@
     const renderVs = (rows) => rows.map(r => `
       <div class="spec-row">
         <div class="spec-k">${r.k}</div>
-        <div class="spec-thor num">${r.thor}</div>
-        <div class="spec-mac num">${r.opp}</div>
+        <div>
+          <div class="spec-thor num">${r.thor}</div>
+          ${r.bar ? `<div class="spec-bar"><div class="spec-bar-fill-thor" style="width:${r.bar[0]}%"></div></div>` : ''}
+        </div>
+        <div>
+          <div class="spec-mac num">${r.opp}</div>
+          ${r.bar ? `<div class="spec-bar"><div class="spec-bar-fill-opp" style="width:${r.bar[1]}%"></div></div>` : ''}
+        </div>
         <span class="verdict ${r.vClass}">${r.verdict}</span>
       </div>
     `).join('');
+
+    document.getElementById('sparkPkStrip').innerHTML = `
+      <div class="pk-box"><div class="pk-box-lbl">京东全新整机价格 (128G)</div><div class="pk-box-vals num"><span class="pk-v-thor">¥43,999</span><span class="pk-v-opp">Spark ¥45,000–52,000</span></div></div>
+      <div class="pk-box"><div class="pk-box-lbl">FP4 矩阵算力 (TFLOPS)</div><div class="pk-box-vals num"><span class="pk-v-thor">2,070</span><span class="pk-v-opp">Spark 1,000 (差 2.07×)</span></div></div>
+      <div class="pk-box"><div class="pk-box-lbl">Qwen 3.6 35B Prefill</div><div class="pk-box-vals num"><span class="pk-v-thor">4,573 TPS</span><span class="pk-v-opp">Spark ~2,150 (快 2.1×)</span></div></div>
+    `;
+
+    document.getElementById('m5uPkStrip').innerHTML = `
+      <div class="pk-box"><div class="pk-box-lbl">512G 全新官方价 (RMB)</div><div class="pk-box-vals num"><span class="pk-v-thor">¥180,396</span><span class="pk-v-opp">M5 Ultra ¥172,999 起</span></div></div>
+      <div class="pk-box"><div class="pk-box-lbl">DeepSeek V4.1 32K Prefill</div><div class="pk-box-vals num"><span class="pk-v-thor">12,965 TPS</span><span class="pk-v-opp">M5U ~1,600 (快 8.1×)</span></div></div>
+      <div class="pk-box"><div class="pk-box-lbl">DeepSeek V4.1 首字 TTFT</div><div class="pk-box-vals num"><span class="pk-v-thor">21.7 ms</span><span class="pk-v-opp">M5U ~650 ms (快 30×)</span></div></div>
+    `;
 
     document.getElementById('sparkVsBody').innerHTML = renderVs(SPARK_VS_DATA);
     document.getElementById('m5uVsBody').innerHTML = renderVs(M5U_VS_DATA);
