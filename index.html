@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>懒猫微服 AI 算力舱 · AGX Thor 实测</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-1" />
+  <link rel="stylesheet" href="styles.css?v=20261210-2" />
 </head>
 <body>
   <header class="topbar">
@@ -29,13 +29,13 @@
     <!-- ==================== 界面 1：模型实测（极客湾风卡片） ==================== -->
     <section class="page active" id="page-models">
       <div class="page-head">
-        <div class="kicker" id="syncKicker">BENCHMARK LAB · THOR VS M5 ULTRA VS M4 MAX</div>
-        <h1>AGX Thor 实测 · 柱形图同台对标 M5 Ultra / M4 Max</h1>
-        <p>每张大语言模型卡片均用 <b>3 组竖向柱形图</b>，同台直出 <b>Thor</b>、<b>M5 Ultra</b>、<b>M4 Max</b> 的 Prefill / TTFT / Decode 真实差距。</p>
+        <div class="kicker" id="syncKicker">BENCHMARK LAB · THOR VS DGX SPARK VS M5 ULTRA</div>
+        <h1>AGX Thor 实测 · 柱形图同台对标 DGX Spark / M5 Ultra</h1>
+        <p>每行展示 1 款模型，用 <b>3 组竖向柱形图</b> 同台直出 <b>AGX Thor</b>、<b>DGX Spark (GB10)</b>、<b>Mac Studio M5 Ultra</b> 的 Prefill / TTFT / Decode 真实差距。</p>
         <div class="legend-bar">
           <span class="legend-item"><i class="legend-swatch thor"></i>AGX Thor（主角 · 懒猫微服实测）</span>
-          <span class="legend-item"><i class="legend-swatch m5u"></i>Mac Studio M5 Ultra（参考）</span>
-          <span class="legend-item"><i class="legend-swatch m4m"></i>Mac Studio M4 Max（参考）</span>
+          <span class="legend-item"><i class="legend-swatch spark"></i>NVIDIA DGX Spark（GB10 参考）</span>
+          <span class="legend-item"><i class="legend-swatch m5u"></i>Apple Mac Studio M5 Ultra（参考）</span>
         </div>
       </div>
 
@@ -51,10 +51,11 @@
           <span><b>AGX Thor 数据：</b>懒猫微服实测</span>
         </div>
         <div class="source-group">
-          <span><b>Mac Studio 参考来源：</b></span>
-          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">llama.cpp Apple Silicon 社区基准 #4167 ↗</a>
+          <span><b>竞品参考来源：</b></span>
+          <a class="source-link" href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">NVIDIA DGX Spark 官方规格 ↗</a>
+          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">llama.cpp 社区基准 #4167 ↗</a>
           <a class="source-link" href="https://github.com/ml-explore/mlx-lm" target="_blank" rel="noopener noreferrer">Apple MLX-LM ↗</a>
-          <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Apple Mac Studio 官方规格 ↗</a>
+          <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio 官方规格 ↗</a>
         </div>
       </div>
     </section>
@@ -84,9 +85,9 @@
     <!-- ==================== 界面 3：硬件规格（极客湾胜负对照表） ==================== -->
     <section class="page" id="page-hardware">
       <div class="page-head">
-        <div class="kicker">HARDWARE ARCHITECTURE · THOR VS MAC STUDIO</div>
-        <h1>为什么 AGX Thor 的 Prefill 能碾压 Mac Studio</h1>
-        <p>原生 NVIDIA Blackwell FP4 Tensor Core 矩阵算力，专为大模型长上下文预填充与高并发而生。</p>
+        <div class="kicker">HARDWARE ARCHITECTURE · THOR VS DGX SPARK VS M5 ULTRA</div>
+        <h1>为什么 AGX Thor 能全面对标 DGX Spark 与 M5 Ultra</h1>
+        <p>单机 2,070 TFLOPS FP4 算力（Spark 的 2.07×），且支持 Thor×2 / Thor×4 线性扩展，兼顾原生 CUDA 全模态生态。</p>
       </div>
 
       <div class="hw-tiers" id="hwTiers"></div>
@@ -95,7 +96,8 @@
         <div class="spec-board-head">
           <div>核心维度</div>
           <div class="win-col">懒猫微服 AI 算力舱（AGX Thor）</div>
-          <div>Apple Mac Studio（M4 Max / M5 Ultra）</div>
+          <div>NVIDIA DGX Spark (GB10)</div>
+          <div>Apple Mac Studio M5 Ultra</div>
           <div style="text-align:right">实测判定</div>
         </div>
         <div id="hwSpecBody"></div>
@@ -106,9 +108,10 @@
           <span><b>AGX Thor 实测：</b>懒猫微服实测</span>
         </div>
         <div class="source-group">
-          <span><b>Mac Studio 硬件与性能参考来源：</b></span>
+          <span><b>竞品参考来源：</b></span>
+          <a class="source-link" href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">NVIDIA DGX Spark 官方规格 ↗</a>
           <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Apple Mac Studio 官方技术规格 ↗</a>
-          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">llama.cpp Apple Silicon 社区基准 #4167 ↗</a>
+          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">llama.cpp 社区基准 #4167 ↗</a>
           <a class="source-link" href="https://github.com/ml-explore/mlx-lm" target="_blank" rel="noopener noreferrer">Apple MLX-LM ↗</a>
         </div>
       </div>
@@ -122,7 +125,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261210-1"></script>
-  <script src="app.js?v=20261210-1"></script>
+  <script src="data.js?v=20261210-2"></script>
+  <script src="app.js?v=20261210-2"></script>
 </body>
 </html>

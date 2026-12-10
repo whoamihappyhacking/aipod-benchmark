@@ -57,10 +57,10 @@
   }
 
   function renderColPanel({ title, dir, data, hw, isFocus, subText }) {
-    const maxV = Math.max(data.thorNum, data.m5uNum, data.m4mNum);
-    const hThor = Math.max(6, (data.thorNum / maxV) * 100).toFixed(1);
-    const hM5u  = Math.max(6, (data.m5uNum  / maxV) * 100).toFixed(1);
-    const hM4m  = Math.max(6, (data.m4mNum  / maxV) * 100).toFixed(1);
+    const maxV = Math.max(data.thorNum, data.sparkNum, data.m5uNum);
+    const hThor  = Math.max(6, (data.thorNum  / maxV) * 100).toFixed(1);
+    const hSpark = Math.max(6, (data.sparkNum / maxV) * 100).toFixed(1);
+    const hM5u   = Math.max(6, (data.m5uNum   / maxV) * 100).toFixed(1);
 
     return `
       <div class="col-panel ${isFocus ? 'prefill-focus' : ''}">
@@ -74,18 +74,18 @@
             <div class="col-bar thor" style="height:${hThor}%"></div>
           </div>
           <div class="col-item">
-            <span class="col-val muted num">${fmtMetric(data.m5u)}</span>
-            <div class="col-bar m5u" style="height:${hM5u}%"></div>
+            <span class="col-val muted num">${fmtMetric(data.spark)}</span>
+            <div class="col-bar spark" style="height:${hSpark}%"></div>
           </div>
           <div class="col-item">
-            <span class="col-val dim num">${fmtMetric(data.m4m)}</span>
-            <div class="col-bar m4m" style="height:${hM4m}%"></div>
+            <span class="col-val dim num">${fmtMetric(data.m5u)}</span>
+            <div class="col-bar m5u" style="height:${hM5u}%"></div>
           </div>
         </div>
         <div class="col-labels">
           <span class="col-lbl thor">${hw}</span>
+          <span class="col-lbl">DGX Spark</span>
           <span class="col-lbl">M5 Ultra</span>
-          <span class="col-lbl">M4 Max</span>
         </div>
         <div class="col-sub">
           <span>${subText || (data.unit ? `单位: ${data.unit}` : '三机同台对比')}</span>
@@ -192,9 +192,8 @@
         <div class="vchart-wrap">
           ${QUANT_CODE_REPO.map(r => {
             const hPct = Math.max(5, (r.sec / maxSec) * 100).toFixed(1);
-            const isM5u = r.name.includes('M5 Ultra');
-            const barCls = !r.isMac ? '' : isM5u ? 'm5u' : 'm4m';
-            const valCls = !r.isMac ? '' : isM5u ? 'm5u' : 'm4m';
+            const barCls = r.isM5u ? 'm5u' : r.isSpark ? 'spark' : '';
+            const valCls = r.isM5u ? 'm5u' : r.isSpark ? 'spark' : '';
             return `
               <div class="vchart-col">
                 <div class="vchart-val num ${valCls}">${r.sec}<span class="u">秒</span></div>
@@ -315,56 +314,51 @@
   const SPEC_BOARD_DATA = [
     {
       k: '32K 长文 Prefill',
-      thor: '单机 6,299 / 四机 12,965 TPS（2.5 秒读完代码库）',
-      mac: 'M4 Max ~500 / M5 Ultra ~1,600 TPS',
-      bar: [100, 12],
-      verdict: 'Thor 领先 8.1×',
+      thor: '单机 6,299 / 四机 12,965 TPS（2.5s 读代码库）',
+      spark: '~2,300 TPS（受限于单机 1,000 TOPS）',
+      m5u: '~1,600 TPS（80 核 GPU Neural Accelerator）',
+      verdict: 'Thor 领先 5.6–8.1×',
       vClass: 'crush'
     },
     {
-      k: '多并发吞吐（团队）',
-      thor: '8 并发 725 TPS · 16 并发 353.1 TPS（vLLM 批处理）',
-      mac: 'MLX / llama.cpp 以单流为主，高并发排队掉速',
-      bar: [100, 22],
-      verdict: 'Thor 压倒性胜出',
+      k: 'AI 矩阵算力',
+      thor: '单机 2,070 TFLOPS (FP4) · 四机 8,280',
+      spark: '1,000 TOPS (Sparse FP4)',
+      m5u: '80 核 GPU（无原生 FP4 Tensor Core）',
+      verdict: 'Thor 单机即 2× Spark',
       vClass: 'crush'
     },
     {
-      k: 'AI 矩阵算力核心',
-      thor: '2,070 TFLOPS (FP4) · 四机高达 8,280 TFLOPS',
-      mac: 'M4 Max 无硬件 FP4 / M5 Ultra 80 核 GPU Neural Accelerator',
-      bar: [100, 32],
-      verdict: 'FP4 Tensor Core',
+      k: '多并发吞吐',
+      thor: '8 并发 725 TPS · 16 并发 353.1 TPS',
+      spark: '支持 vLLM 批处理（受限单机 128G）',
+      m5u: 'MLX 以单流为主，高并发掉速',
+      verdict: '团队并发 Thor 完胜',
       vClass: 'crush'
     },
     {
-      k: '全栈多模态生态',
-      thor: '原生 CUDA · 视频/2K生图/全双工语音/OCR 58 款开箱即用',
-      mac: 'Metal / MLX（文本 LLM 强，前沿视频与语音生态缺适配）',
-      verdict: '原生 CUDA 完胜',
-      vClass: 'crush'
-    },
-    {
-      k: '集群弹性扩展',
-      thor: '单机 128G → 双机 256G → 四机 512G（TP4 张量并行）',
-      mac: '单机封顶（M4 Max 128G / M5 Ultra 512G 一次买断极贵）',
+      k: '统一显存与扩展',
+      thor: '128G → 双机 256G → 四机 512G（TP4）',
+      spark: '单机 128G 封顶',
+      m5u: '单机最高 512G（1.2 TB/s 带宽）',
       verdict: 'Thor 弹性扩展',
       vClass: 'win'
     },
     {
-      k: '整机满载功耗',
-      thor: '单机 40W – 130W（静音桌面 / 机架友好）',
-      mac: 'M4 Max ~140W / M5 Ultra ~270W',
-      bar: [48, 100],
-      verdict: 'Thor 更低功耗',
+      k: '全栈生态',
+      thor: '原生 CUDA · 76 款开箱即用（含视频/语音/OCR）',
+      spark: '原生 CUDA（桌面开发机定位）',
+      m5u: 'Metal / MLX（前沿视频/语音缺适配）',
+      verdict: '原生 CUDA 完胜',
       vClass: 'win'
     },
     {
-      k: '单机内存带宽',
-      thor: '单机 273 GB/s（多机聚合 1.09 TB/s）',
-      mac: 'M4 Max 546 GB/s / M5 Ultra 1.2 TB/s',
-      verdict: 'M5 Ultra 带宽强',
-      vClass: 'tie'
+      k: '整机满载功耗',
+      thor: '单机 40W – 130W（静音桌面/机架）',
+      spark: '约 170W',
+      m5u: '约 270W',
+      verdict: 'Thor 更低功耗',
+      vClass: 'win'
     }
   ];
 
@@ -388,14 +382,9 @@
     document.getElementById('hwSpecBody').innerHTML = SPEC_BOARD_DATA.map(r => `
       <div class="spec-row">
         <div class="spec-k">${r.k}</div>
-        <div>
-          <div class="spec-thor num">${r.thor}</div>
-          ${r.bar ? `<div class="spec-bar-mini"><div class="fill-thor" style="width:${r.bar[0]}%"></div></div>` : ''}
-        </div>
-        <div>
-          <div class="spec-mac num">${r.mac}</div>
-          ${r.bar ? `<div class="spec-bar-mini"><div class="fill-mac" style="width:${r.bar[1]}%"></div></div>` : ''}
-        </div>
+        <div class="spec-thor num">${r.thor}</div>
+        <div class="spec-mac num">${r.spark}</div>
+        <div class="spec-mac num">${r.m5u}</div>
         <span class="verdict ${r.vClass}">${r.verdict}</span>
       </div>
     `).join('');

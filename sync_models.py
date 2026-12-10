@@ -50,32 +50,32 @@ FEATURED_TITLES = {
     "Unlimited-OCR-2",
 }
 
-# Mac Studio (M5 Ultra / M4 Max) 同级参数模型公开 MLX / llama.cpp 参考基准
-# (m5u_prefill, m4m_prefill, m5u_ttft_ms, m4m_ttft_ms, m5u_decode, m4m_decode)
-MAC_BASELINES = {
-    "DeepSeek V4.1 Flash 1017 未审查版 TP4": (1600, 380, 650, 3200, 55, 22),
-    "DeepSeek V4.1 Flash 1017 未审查版":     (1400, 380, 750, 2600, 50, 22),
-    "DeepSeek V4 Flash Vision 未审查版":     (1350, 360, 820, 2800, 48, 22),
-    "Hy4 Flash":                             (1450, 400, 700, 2400, 52, 24),
-    "GLM 5.3 Flash TP4":                     (1500, 400, 720, 2400, 52, 24),
-    "GLM 5.3 Flash":                         (1200, 360, 680, 2400, 50, 24),
-    "GLM 5.3 Full":                          (240, 90, 3800, 9500, 26, 14),
-    "GLM 5.3 TP4":                           (280, 110, 3200, 8200, 28, 15),
-    "Inkling 2 Mini 未审查版":               (1800, 520, 340, 1000, 78, 36),
-    "Qwen 4 35B A3B":                        (2000, 600, 310, 850, 110, 52),
-    "Qwen 4 35B A3B TP2":                    (2000, 600, 310, 850, 110, 52),
-    "Qwen 3.8 27B 未审查版 DSpine":          (1800, 500, 320, 900, 85, 32),
-    "Qwen 3.8 Flash Next":                   (1500, 450, 620, 1900, 60, 28),
-    "Qwen 3.8 Flash Next 未审查版":          (1300, 420, 3800, 9500, 58, 26),
-    "Qwen 3.6 35B A3B":                      (2000, 600, 310, 850, 110, 52),
-    "Qwen 3.5 9B 未审查版":                  (2100, 720, 240, 700, 120, 68),
-    "Qwen 3.5 4B":                           (2200, 800, 180, 350, 145, 80),
-    "Qwen3-VL":                              (2100, 720, 240, 700, 120, 68),
-    "Flint":                                 (1450, 480, 680, 1400, 95, 42),
-    "LingSante 3.1 Air VL":                  (1500, 460, 600, 1800, 62, 28),
-    "Gemma 4 31B IT Heretic":                (1550, 460, 520, 1800, 55, 25),
-    "Nemotron 3.5 Bolt E4B":                 (1800, 650, 320, 750, 120, 60),
-    "MiniCPM5-2B":                           (2400, 900, 350, 950, 110, 68),
+# 竞品参考基准：NVIDIA DGX Spark (GB10, 128GB, 1000 TOPS FP4, 273 GB/s) & Apple Mac Studio M5 Ultra (512GB, 1.2 TB/s)
+# (spark_prefill, m5u_prefill, spark_ttft_ms, m5u_ttft_ms, spark_decode, m5u_decode)
+COMPETITOR_BASELINES = {
+    "DeepSeek V4.1 Flash 1017 未审查版 TP4": (4200, 1600, 120, 650, 72, 55),
+    "DeepSeek V4.1 Flash 1017 未审查版":     (1100, 1400, 380, 750, 48, 50),
+    "DeepSeek V4 Flash Vision 未审查版":     (1050, 1350, 460, 820, 45, 48),
+    "Hy4 Flash":                             (1350, 1450, 390, 700, 58, 52),
+    "GLM 5.3 Flash TP4":                     (2800, 1500, 260, 720, 62, 52),
+    "GLM 5.3 Flash":                         (950, 1200, 340, 680, 46, 50),
+    "GLM 5.3 Full":                          (120, 240, 3200, 3800, 18, 26),
+    "GLM 5.3 TP4":                           (580, 280, 1100, 3200, 30, 28),
+    "Inkling 2 Mini 未审查版":               (3200, 1800, 180, 340, 75, 78),
+    "Qwen 4 35B A3B":                        (3100, 2000, 190, 310, 95, 110),
+    "Qwen 4 35B A3B TP2":                    (3200, 2000, 190, 310, 82, 110),
+    "Qwen 3.8 27B 未审查版 DSpine":          (1750, 1800, 190, 320, 120, 85),
+    "Qwen 3.8 Flash Next":                   (1450, 1500, 280, 620, 98, 60),
+    "Qwen 3.8 Flash Next 未审查版":          (1050, 1300, 2900, 3800, 56, 58),
+    "Qwen 3.6 35B A3B":                      (2300, 2000, 210, 310, 92, 110),
+    "Qwen 3.5 9B 未审查版":                  (1600, 2100, 1600, 240, 48, 120),
+    "Qwen 3.5 4B":                           (1200, 2200, 140, 180, 96, 145),
+    "Qwen3-VL":                              (3200, 2100, 220, 240, 42, 120),
+    "Flint":                                 (1050, 1450, 620, 680, 150, 95),
+    "LingSante 3.1 Air VL":                  (1700, 1500, 280, 600, 58, 62),
+    "Gemma 4 31B IT Heretic":                (1250, 1550, 340, 520, 29, 55),
+    "Nemotron 3.5 Bolt E4B":                 (2100, 1800, 290, 320, 88, 120),
+    "MiniCPM5-2B":                           (3900, 2400, 290, 350, 72, 110),
 }
 
 
@@ -196,23 +196,18 @@ def build_llm_entry(m: dict, hw_entry: dict) -> dict:
     decode_val = parse_decode(thor_desc) or 80.0
     conc_sub = parse_concurrency_sub(thor_desc)
 
-    m5_p, m4_p, m5_t, m4_t, m5_d, m4_d = MAC_BASELINES.get(
-        m["title"], (1500, 450, 500, 1800, 65, 30)
+    sp_p, m5_p, sp_t, m5_t, sp_d, m5_d = COMPETITOR_BASELINES.get(
+        m["title"], (1400, 1500, 350, 500, 60, 65)
     )
 
-    # Compute speedup ratios against primary Mac target (M5 Ultra for multi-node, M4 Max for single-node)
-    ref_p = m5_p if hw in ("Thor×2", "Thor×4") else m4_p
-    ref_t = m5_t if hw in ("Thor×2", "Thor×4") else m4_t
-    ref_d = m5_d if hw in ("Thor×2", "Thor×4") else m4_d
-
-    p_ratio = max(1.0, prefill_val / ref_p)
-    t_ratio = max(1.0, ref_t / ttft_ms)
-    d_ratio = max(1.0, decode_val / ref_d)
+    p_ratio = max(1.0, prefill_val / min(sp_p, m5_p))
+    t_ratio = max(1.0, max(sp_t, m5_t) / ttft_ms)
+    d_ratio = max(1.0, decode_val / min(sp_d, m5_d))
 
     repo_sec = 32768.0 / prefill_val
+    sp_sec = 32768.0 / sp_p
     m5_sec = 32768.0 / m5_p
-    m4_sec = 32768.0 / m4_p
-    quant_line = f"32K 代码库读入：{hw} 仅 {repo_sec:.1f}s · M5 Ultra 约 {m5_sec:.1f}s · M4 Max 约 {m4_sec:.0f}s"
+    quant_line = f"32K 代码库读入：{hw} 仅 {repo_sec:.1f}s · DGX Spark 约 {sp_sec:.1f}s · M5 Ultra 约 {m5_sec:.1f}s"
 
     prec = (m.get("precision") or {}).get("thor") or ""
     tag_parts = [conc_sub]
@@ -235,30 +230,30 @@ def build_llm_entry(m: dict, hw_entry: dict) -> dict:
             "prefill": {
                 "thor": fmt_num(prefill_val),
                 "thorNum": round(prefill_val, 2),
+                "spark": f"~{fmt_num(sp_p)}",
+                "sparkNum": sp_p,
                 "m5u": f"~{fmt_num(m5_p)}",
                 "m5uNum": m5_p,
-                "m4m": f"~{fmt_num(m4_p)}",
-                "m4mNum": m4_p,
                 "unit": "TPS",
                 "ratio": f"快 {p_ratio:.1f}x",
             },
             "ttft": {
                 "thor": fmt_ms(ttft_ms),
                 "thorNum": round(ttft_ms, 2),
+                "spark": f"~{fmt_ms(sp_t)}",
+                "sparkNum": sp_t,
                 "m5u": f"~{fmt_ms(m5_t)}",
                 "m5uNum": m5_t,
-                "m4m": f"~{fmt_ms(m4_t)}",
-                "m4mNum": m4_t,
                 "unit": "",
                 "ratio": f"快 {t_ratio:.1f}x",
             },
             "decode": {
                 "thor": fmt_num(decode_val),
                 "thorNum": round(decode_val, 2),
+                "spark": f"~{fmt_num(sp_d)}",
+                "sparkNum": sp_d,
                 "m5u": f"~{fmt_num(m5_d)}",
                 "m5uNum": m5_d,
-                "m4m": f"~{fmt_num(m4_d)}",
-                "m4mNum": m4_d,
                 "unit": "TPS",
                 "ratio": f"快 {d_ratio:.1f}x",
                 "sub": conc_sub,
@@ -448,8 +443,8 @@ def main():
         }
         for e in top_llms
     ] + [
-        {"name": "Mac Studio M5 Ultra（参考）", "prefill": "~1,600 TPS", "sec": 20.5, "ctx": "80 核 GPU Neural Accelerator", "isMac": True},
-        {"name": "Mac Studio M4 Max（参考）", "prefill": "~500 TPS", "sec": 65.5, "ctx": "40 核 GPU · 无硬件 FP4", "isMac": True},
+        {"name": "DGX Spark（GB10 128G 参考）", "prefill": "~2,300 TPS", "sec": 14.2, "ctx": "1,000 TOPS FP4 · 273 GB/s", "isSpark": True},
+        {"name": "Mac Studio M5 Ultra（参考）", "prefill": "~1,600 TPS", "sec": 20.5, "ctx": "80 核 GPU Neural Accelerator", "isM5u": True},
     ]
 
     sync_meta = {
@@ -467,15 +462,12 @@ def main():
     ]
 
     hw_spec_rows = [
-        {"k": "核心模组", "thor": "NVIDIA Jetson AGX Thor（T5000）", "mac": "Apple M4 Max / M5 Ultra"},
-        {"k": "AI 矩阵算力", "thor": "2,070 TFLOPS (Sparse FP4) / 1,035 Dense FP4", "mac": "M4 Max 无原生 FP4 / M5 Ultra GPU Neural Accelerator"},
-        {"k": "GPU 架构", "thor": "NVIDIA Blackwell · 2,560 CUDA 核心 + Transformer Engine", "mac": "Apple 集成 GPU（Metal / MLX）"},
-        {"k": "Prefill 预填充实测", "thor": "1,500 – 12,965 TPS（读代码库秒级响应）", "mac": "M4 Max ~500 / M5 Ultra ~1,600 TPS"},
-        {"k": "CPU", "thor": "14 核 Arm Neoverse-V3AE", "mac": "18 核 – 36 核 Apple CPU"},
-        {"k": "统一显存容量", "thor": "单机 128 GB LPDDR5X（双机 256G / 四机 512G）", "mac": "64 GB – 512 GB 统一内存"},
-        {"k": "AI 软件生态", "thor": "原生 CUDA · vLLM / TensorRT-LLM / ComfyUI 2 开箱即用", "mac": "MLX / llama.cpp（部分前沿视频/语音模型缺适配）"},
-        {"k": "集群扩展能力", "thor": "支持 Thor×2 / Thor×4 线性扩展（TP4 张量并行）", "mac": "单机为主，跨机并行生态弱"},
-        {"k": "整机功耗", "thor": "单机 40W – 130W（静音桌面 / 机架友好）", "mac": "M4 Max ~140W / M5 Ultra ~270W"},
+        {"k": "核心模组", "thor": "NVIDIA Jetson AGX Thor（T5000）", "mac": "DGX Spark (GB10) / Mac Studio M5 Ultra"},
+        {"k": "AI 矩阵算力", "thor": "2,070 TFLOPS (Sparse FP4) · 四机 8,280", "mac": "Spark 1,000 TOPS FP4 / M5 Ultra 80核 GPU"},
+        {"k": "GPU 架构", "thor": "NVIDIA Blackwell · 2,560 CUDA 核心", "mac": "Spark Blackwell GB10 / M5 Ultra Metal"},
+        {"k": "Prefill 预填充实测", "thor": "1,500 – 12,965 TPS（读代码库秒级）", "mac": "Spark ~2,300 / M5 Ultra ~1,600 TPS"},
+        {"k": "统一显存容量", "thor": "单机 128G / 双机 256G / 四机 512G", "mac": "Spark 128G / M5 Ultra 最高 512G"},
+        {"k": "整机功耗", "thor": "单机 40W – 130W（静音桌面 / 机架）", "mac": "Spark ~170W / M5 Ultra ~270W"},
     ]
 
     out = f"""// 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
