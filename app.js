@@ -393,133 +393,105 @@
   document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') e.target.classList.remove('open'); });
   document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderCards(); });
 
-  let activeQa = 'q1';
-
   function renderQA() {
     const qaData = [
       {
-        id: 'q1',
         num: 'Q1',
-        title: '不会配环境 / 不会 Linux？',
-        html: `
-          <div class="dual-path">
-            <div class="path-box">
-              <span class="path-role-tag">普通用户 · 不用学 Linux</span>
-              <div class="path-headline">选模型 ＋ 选软件 ＝ 直接用</div>
-              <div class="path-eq">
-                <div class="eq-node"><div class="eq-node-title">Qwen 4 等模型</div></div>
-                <span class="eq-op">＋</span>
-                <div class="eq-node"><div class="eq-node-title">Codex / 小龙虾</div></div>
-                <span class="eq-op">＝</span>
-                <div class="eq-node result"><div class="eq-node-title">直接用</div></div>
-              </div>
-            </div>
-
-            <div class="path-box dev">
-              <span class="path-role-tag">开发者 · 完全开放</span>
-              <div class="path-headline">懂 Linux？给完整开发机</div>
-              <div class="path-eq">
-                <div class="eq-node"><div class="eq-node-title">SSH 直连</div></div>
-                <span class="eq-op">→</span>
-                <div class="eq-node"><div class="eq-node-title">2,070T 算力</div></div>
-                <span class="eq-op">＝</span>
-                <div class="eq-node result"><div class="eq-node-title">自由开发</div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="qa-trust-bar">
-            <span>不用移植模型 · 零配置</span>
-            <span>7 天无理由 ＋ 7×18h 工程师远程协助</span>
-          </div>
-        `
+        title: '不会配环境 / 不会 Linux 怎么办？',
+        rows: [
+          {
+            tag: '普通用户',
+            tagCls: '',
+            title: '不用学 Linux · 不用移植模型 · <b>选好软件直接用</b>',
+            sub: '你只需要知道要用什么模型（如 Qwen 4）、接什么软件（Codex / 小龙虾），开机即用'
+          },
+          {
+            tag: '开发者',
+            tagCls: 'dark',
+            title: '懂 Linux？<b>给完整开发机环境</b>',
+            sub: 'SSH 直连，2,070T FP4 算力全部开放，自由部署、编译、二次开发'
+          }
+        ],
+        barLeft: '零配置开箱即用',
+        barRight: '7 天无理由 ＋ 7×18h 工程师远程协助'
       },
       {
-        id: 'q2',
         num: 'Q2',
-        title: '为什么建议「算力舱 + 微服」？',
-        html: `
-          <div class="dual-path">
-            <div class="path-box warn">
-              <span class="path-role-tag">只买 1 台裸算力机</span>
-              <div class="path-headline">全部挤在一起抢资源</div>
-              <div class="path-eq">
-                <div class="eq-node"><div class="eq-node-title">99% GPU 推理</div></div>
-                <span class="eq-op">＋</span>
-                <div class="eq-node"><div class="eq-node-title">网关 / Agent / NAS</div></div>
-                <span class="eq-op">＝</span>
-                <div class="eq-node result"><div class="eq-node-title">互相拖慢</div></div>
-              </div>
-            </div>
-
-            <div class="path-box">
-              <span class="path-role-tag">算力舱 ＋ 懒猫微服</span>
-              <div class="path-headline">双机分工 · 互不干扰</div>
-              <div class="split-stack">
-                <div class="split-bar gpu">算力舱 T5000<span>99% GPU 专攻推理</span></div>
-                <div class="split-bar nas">微服 1350H · 7盘位<span>模型广场 · 网关 · Agent · NAS</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="qa-trust-bar">
-            <span>只加 ¥4,400</span>
-            <span>换全套 AI 控制台 ＋ 7 盘位私有云</span>
-          </div>
-        `
+        title: '为什么建议「算力舱 + 懒猫微服」一起买？',
+        rows: [
+          {
+            tag: '只买裸算力机',
+            tagCls: 'warn',
+            title: '99% GPU 推理 ＋ 网关 / Agent / NAS 全挤在一起抢资源',
+            sub: '模型满载跑大模型时，外围智能体和存储服务容易互相拖慢'
+          },
+          {
+            tag: '算力舱 ＋ 微服',
+            tagCls: '',
+            title: '<b>双机物理分工</b>：算力舱专攻推理 · 微服专管应用与存储',
+            sub: '算力舱 T5000 跑满 GPU；微服（1350H · 7 盘位）稳稳承载模型广场、AI 网关、Agent、私有云'
+          }
+        ],
+        barLeft: '只加 ¥4,400',
+        barRight: '换全套 AI 控制台 ＋ 7 盘位私有云'
       },
       {
-        id: 'q3',
         num: 'Q3',
-        title: '买硬件 vs 充云端 API 哪个划算？',
-        html: `
-          <div class="dual-path">
-            <div class="path-box warn">
-              <span class="path-role-tag">充云端 API / 积分</span>
-              <div class="path-headline">年年交费 · 数据还要上传</div>
-              <div class="path-eq">
-                <div class="eq-node"><div class="eq-node-title">按 Token 计费</div></div>
-                <span class="eq-op">＋</span>
-                <div class="eq-node"><div class="eq-node-title">视频按条扣积分</div></div>
-                <span class="eq-op">＝</span>
-                <div class="eq-node result"><div class="eq-node-title">无底洞账单</div></div>
-              </div>
-            </div>
-
-            <div class="path-box">
-              <span class="path-role-tag">买断算力舱 ＋ 微服</span>
-              <div class="path-headline">24h 无限跑 · 数据不出内网</div>
-              <div class="split-stack">
-                <div class="split-bar gpu">每天 2,787 条视频 / 26,181 张图<span>0 积分成本</span></div>
-                <div class="split-bar nas">源码 · 合同 · 客户资料<span>100% 本地私有</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="qa-trust-bar">
-            <span>一次投入用多年</span>
-            <span>数据物理隔离 · 团队无限调用</span>
-          </div>
-        `
+        title: '本地买硬件 vs 充云端 API 有什么区别？',
+        rows: [
+          {
+            tag: '1 · 能力边界',
+            tagCls: '',
+            title: '能做云端做不了的事：可跑<b>未审查模型（拒答率仅 3%）</b>',
+            sub: '云端 API 严格审查动辄拒答；本地部署未审查版大模型，专业、敏感、复杂场景全都能聊'
+          },
+          {
+            tag: '2 · 生成速度',
+            tagCls: '',
+            title: '本地实测 <b>100–200+ TPS</b>，比很多线上 API（~80 TPS）更快',
+            sub: '云端一到高峰期就限流排队、算力缩水；本地独享满血算力，随时响应不卡顿'
+          },
+          {
+            tag: '3 · 模型智力',
+            tagCls: 'dark',
+            title: '<b>100% 透明固定</b>，绝不在背后偷偷给你降智',
+            sub: '云端（如 GPT）人多时可能动态缩水降智；本地权重与量化部署好就永久锁定，未来只会换更强模型'
+          },
+          {
+            tag: '4 · 资产保值',
+            tagCls: 'warn',
+            title: '<b>NVIDIA 旗舰硬件</b>不用了还能卖掉回血，API 用完即归零',
+            sub: '充云端 API 花完就没了；本地买断英伟达算力硬件，24 小时无限跑，日后还能二手变现'
+          }
+        ],
+        barLeft: '一次买断用多年 · 数据 100% 不出内网',
+        barRight: '硬件可保值回血 · 团队无限调用'
       }
     ];
 
-    document.getElementById('qaTabs').innerHTML = qaData.map(q => `
-      <button class="qa-tab ${activeQa === q.id ? 'active' : ''}" data-qa="${q.id}" type="button">
-        <span class="qa-num">${q.num}</span>
-        <div class="qa-title">${q.title}</div>
-      </button>
+    document.getElementById('qaStack').innerHTML = qaData.map(q => `
+      <div class="qa-item">
+        <div class="qa-q-head">
+          <span class="qa-num">${q.num}</span>
+          <div class="qa-title">${q.title}</div>
+        </div>
+        <div class="qa-rows">
+          ${q.rows.map(r => `
+            <div class="qa-row">
+              <div class="qa-tag ${r.tagCls}">${r.tag}</div>
+              <div class="qa-row-main">
+                <div class="qa-row-title">${r.title}</div>
+                <div class="qa-row-sub">${r.sub}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="qa-trust-bar">
+          <span>${q.barLeft}</span>
+          <span>${q.barRight}</span>
+        </div>
+      </div>
     `).join('');
-
-    const cur = qaData.find(x => x.id === activeQa) || qaData[0];
-    document.getElementById('qaStage').innerHTML = cur.html;
-
-    document.querySelectorAll('#qaTabs .qa-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeQa = btn.dataset.qa;
-        renderQA();
-      });
-    });
   }
 
   // ==================== 直播悬浮摄像头 ====================
