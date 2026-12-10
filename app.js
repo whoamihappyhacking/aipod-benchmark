@@ -393,9 +393,73 @@
   document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') e.target.classList.remove('open'); });
   document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderCards(); });
 
+  function renderQA() {
+    const qaData = [
+      {
+        id: 'q1',
+        num: 'Q1',
+        title: '买回去不会配环境、不会用 Linux 怎么办？',
+        open: true,
+        html: `
+          <div class="flow-compare">
+            <div class="flow-lane">
+              <span class="flow-lane-tag">普通算力裸机（如 Spark）</span>
+              <div class="flow-steps">
+                <div class="flow-step"><div class="flow-step-ico">📦</div><div class="flow-step-txt">买回裸机</div></div>
+                <span class="flow-next">→</span>
+                <div class="flow-step"><div class="flow-step-ico">⚙️</div><div class="flow-step-txt">装驱动 / CUDA</div></div>
+                <span class="flow-next">→</span>
+                <div class="flow-step"><div class="flow-step-ico">🐍</div><div class="flow-step-txt">配 Python 环境</div></div>
+                <span class="flow-next">→</span>
+                <div class="flow-step fail"><div class="flow-step-ico">❌</div><div class="flow-step-txt">编译报错折腾 3 天</div></div>
+              </div>
+            </div>
+
+            <div class="flow-lane win">
+              <span class="flow-lane-tag">懒猫算力舱 + 微服（3 步开箱即用）</span>
+              <div class="flow-steps">
+                <div class="flow-step"><div class="flow-step-ico">🔌</div><div class="flow-step-txt">1. 插电联网</div></div>
+                <span class="flow-next">→</span>
+                <div class="flow-step"><div class="flow-step-ico">🖱️</div><div class="flow-step-txt">2. 模型广场点一下卡片</div></div>
+                <span class="flow-next">→</span>
+                <div class="flow-step done"><div class="flow-step-ico">🚀</div><div class="flow-step-txt">3. 直接开始用</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-trust-bar">
+            <span>像手机装 App 一样简单</span>
+            <span>7 天无理由 ＋ 7×18h 工程师在线帮部署</span>
+          </div>
+        `
+      }
+    ];
+
+    const list = document.getElementById('qaList');
+    list.innerHTML = qaData.map(q => `
+      <div class="qa-item ${q.open ? 'open' : ''}" data-qa="${q.id}">
+        <button class="qa-q" type="button">
+          <div class="qa-q-left">
+            <span class="qa-num">${q.num}</span>
+            <span class="qa-title">${q.title}</span>
+          </div>
+          <span class="qa-arrow">▾</span>
+        </button>
+        <div class="qa-body">${q.html}</div>
+      </div>
+    `).join('');
+
+    list.querySelectorAll('.qa-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.qa-item').classList.toggle('open');
+      });
+    });
+  }
+
   renderFilterPills();
   renderCards();
   renderSparkStage();
   renderM5uStage();
   renderPricing();
+  renderQA();
 })();
