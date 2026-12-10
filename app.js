@@ -695,7 +695,7 @@
     }
     try {
       camStream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
+        video: { width: { ideal: 1920 }, height: { ideal: 1080 }, facingMode: 'user' },
         audio: false
       });
       camVideo.srcObject = camStream;
@@ -718,13 +718,83 @@
     camToggleBtn.textContent = '开启主播镜头';
   }
 
+  let camMirror = true;
+  let camSizeIdx = 0;
+  const camSizes = [
+    { cls: '', nextLabel: '放大' },
+    { cls: 'size-lg', nextLabel: '超大' },
+    { cls: 'size-xl', nextLabel: '全屏' },
+    { cls: 'size-full', nextLabel: '还原' }
+  ];
+  const camZoomSteps = [1, 1.5, 2, 3];
+  let camZoomIdx = 0;
+  let camPanX = 0, camPanY = 0;
+
+  function applyCamTransform() {
+    const z = camZoomSteps[camZoomIdx];
+    const sx = camMirror ? -z : z;
+    camVideo.style.transform = `translate(${camPanX}px, ${camPanY}px) scale(${sx}, ${z})`;
+    camVideo.style.cursor = z > 1 ? 'grab' : 'default';
+  }
+  applyCamTransform();
+
+  function clampCamDock() {
+    if (!camDock.style.left) return;
+    const left = parseFloat(camDock.style.left) || 0;
+    const top = parseFloat(camDock.style.top) || 0;
+    camDock.style.left = Math.max(8, Math.min(window.innerWidth - camDock.offsetWidth - 8, left)) + 'px';
+    camDock.style.top = Math.max(8, Math.min(window.innerHeight - camDock.offsetHeight - 8, top)) + 'px';
+  }
+
   camToggleBtn.addEventListener('click', () => (camStream ? stopCam() : startCam()));
   document.getElementById('camCloseBtn').addEventListener('click', stopCam);
-  document.getElementById('camMirrorBtn').addEventListener('click', () => camVideo.classList.toggle('mirror'));
-  document.getElementById('camSizeBtn').addEventListener('click', (e) => {
-    const big = camDock.classList.toggle('large');
-    e.target.textContent = big ? '标准' : '放大';
+  document.getElementById('camMirrorBtn').addEventListener('click', () => {
+    camMirror = !camMirror;
+    applyCamTransform();
   });
+  document.getElementById('camSizeBtn').addEventListener('click', (e) => {
+    camDock.classList.remove('size-lg', 'size-xl', 'size-full');
+    camSizeIdx = (camSizeIdx + 1) % camSizes.length;
+    const cur = camSizes[camSizeIdx];
+    if (cur.cls) camDock.classList.add(cur.cls);
+    e.target.textContent = cur.nextLabel;
+    requestAnimationFrame(clampCamDock);
+  });
+  document.getElementById('camZoomBtn').addEventListener('click', (e) => {
+    camZoomIdx = (camZoomIdx + 1) % camZoomSteps.length;
+    const z = camZoomSteps[camZoomIdx];
+    if (z === 1) { camPanX = 0; camPanY = 0; }
+    e.target.textContent = z + 'x';
+    applyCamTransform();
+  });
+
+  // 画面放大时可拖拽画面局部平移（看展品细节）
+  (function enableVideoPan() {
+    let panning = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    camVideo.addEventListener('mousedown', (e) => {
+      if (camZoomSteps[camZoomIdx] <= 1) return;
+      panning = true;
+      sx = e.clientX;
+      sy = e.clientY;
+      ox = camPanX;
+      oy = camPanY;
+      camVideo.style.cursor = 'grabbing';
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!panning) return;
+      const z = camZoomSteps[camZoomIdx];
+      const maxX = (camVideo.clientWidth * (z - 1)) / 2;
+      const maxY = (camVideo.clientHeight * (z - 1)) / 2;
+      camPanX = Math.max(-maxX, Math.min(maxX, ox + e.clientX - sx));
+      camPanY = Math.max(-maxY, Math.min(maxY, oy + e.clientY - sy));
+      applyCamTransform();
+    });
+    window.addEventListener('mouseup', () => {
+      if (!panning) return;
+      panning = false;
+      applyCamTransform();
+    });
+  })();
 
   // 拖拽悬浮窗
   (function enableDrag() {

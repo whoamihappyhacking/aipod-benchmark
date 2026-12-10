@@ -94,7 +94,15 @@ body {
 }
 
 .cam-dock.show { display: block; }
-.cam-dock.large { width: 380px; }
+.cam-dock.size-lg { width: 480px; }
+.cam-dock.size-xl { width: 720px; }
+.cam-dock.size-full {
+  width: min(92vw, 1080px);
+  max-width: calc(100vw - 24px);
+}
+.cam-dock.size-full .cam-video-wrap {
+  max-height: calc(100vh - 64px);
+}
 
 .cam-head {
   height: 32px;
@@ -140,6 +148,7 @@ body {
   width: 100%;
   aspect-ratio: 4 / 3;
   background: #111827;
+  overflow: hidden;
 }
 
 .cam-video-wrap video {
@@ -147,9 +156,9 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  transform-origin: center center;
+  transition: transform 0.08s ease-out;
 }
-
-.cam-video-wrap video.mirror { transform: scaleX(-1); }
 
 /* ==================== 1. 首屏（大字 + 超大数字） ==================== */
 .hero { background: #ffffff; padding: 52px 0; border-bottom: 1px solid var(--line); }
