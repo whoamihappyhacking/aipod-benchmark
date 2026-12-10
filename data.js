@@ -1,11 +1,11 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.486 (2026-12-09 03:00:10) · 同步时间: 2026-12-10 15:08:40
+// 版本: AI Pod v2.3.486 (2026-12-09 03:00:10) · 同步时间: 2026-12-10 15:10:23
 
 const SYNC_META = {
   "appVersion": "2.3.486",
   "appUpdatedAt": "2026-12-09 03:00:10",
-  "syncedAt": "2026-12-10 15:08:40",
+  "syncedAt": "2026-12-10 15:10:23",
   "totalThor": 76,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
@@ -60,13 +60,13 @@ const MODELS = [
     "tag": "8 并发 420.7 TPS · FP8 + MXFP4",
     "vram": "104G",
     "disk": "≥123.2G/台",
-    "quantLine": "32K 代码库读入：Thor×4 仅 2.5s · DGX Spark 约 7.8s · M5 Ultra 约 20.5s",
+    "quantLine": "32K 代码库读入：Thor×4 仅 2.5s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 20.5s",
     "llm": {
       "prefill": {
         "thor": "12,965",
         "thorNum": 12965.0,
-        "spark": "~4,200",
-        "sparkNum": 4200,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~1,600",
         "m5uNum": 1600,
         "unit": "TPS",
@@ -75,8 +75,8 @@ const MODELS = [
       "ttft": {
         "thor": "21.7ms",
         "thorNum": 21.7,
-        "spark": "~120ms",
-        "sparkNum": 120,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~650ms",
         "m5uNum": 650,
         "unit": "",
@@ -85,8 +85,8 @@ const MODELS = [
       "decode": {
         "thor": "220.3",
         "thorNum": 220.3,
-        "spark": "~72",
-        "sparkNum": 72,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~55",
         "m5uNum": 55,
         "unit": "TPS",
@@ -107,13 +107,13 @@ const MODELS = [
     "tag": "12 并发 502.5 TPS · NVFP4 + DFlash2",
     "vram": "58.9G",
     "disk": "≥54.4G",
-    "quantLine": "32K 代码库读入：Thor 仅 5.2s · DGX Spark 约 10.6s · M5 Ultra 约 16.4s",
+    "quantLine": "32K 代码库读入：Thor 仅 5.2s · 1× DGX Spark 约 11.5s · 1× M5 Ultra 约 16.4s",
     "llm": {
       "prefill": {
         "thor": "6,299",
         "thorNum": 6299.0,
-        "spark": "~3,100",
-        "sparkNum": 3100,
+        "spark": "~2,850",
+        "sparkNum": 2850,
         "m5u": "~2,000",
         "m5uNum": 2000,
         "unit": "TPS",
@@ -154,13 +154,13 @@ const MODELS = [
     "tag": "4 并发 292.0 TPS · 满血BF16零量化",
     "vram": "109G",
     "disk": "≥116.6G/台",
-    "quantLine": "32K 代码库读入：Thor×2 仅 4.0s · DGX Spark 约 10.2s · M5 Ultra 约 16.4s",
+    "quantLine": "32K 代码库读入：Thor×2 仅 4.0s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 16.4s",
     "llm": {
       "prefill": {
         "thor": "8,178",
         "thorNum": 8178.2,
-        "spark": "~3,200",
-        "sparkNum": 3200,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~2,000",
         "m5uNum": 2000,
         "unit": "TPS",
@@ -169,8 +169,8 @@ const MODELS = [
       "ttft": {
         "thor": "132ms",
         "thorNum": 132.0,
-        "spark": "~190ms",
-        "sparkNum": 190,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~310ms",
         "m5uNum": 310,
         "unit": "",
@@ -179,12 +179,12 @@ const MODELS = [
       "decode": {
         "thor": "98.6",
         "thorNum": 98.6,
-        "spark": "~82",
-        "sparkNum": 82,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~110",
         "m5uNum": 110,
         "unit": "TPS",
-        "ratio": "快 1.2x",
+        "ratio": "快 1.0x",
         "sub": "4 并发 292.0 TPS"
       }
     },
@@ -201,13 +201,13 @@ const MODELS = [
     "tag": "8/16 并发 254.1/353.1 TPS · NVFP4",
     "vram": "108G",
     "disk": "≥182.6G/台",
-    "quantLine": "32K 代码库读入：Thor×4 仅 5.3s · DGX Spark 约 11.7s · M5 Ultra 约 21.8s",
+    "quantLine": "32K 代码库读入：Thor×4 仅 5.3s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 21.8s",
     "llm": {
       "prefill": {
         "thor": "6,162",
         "thorNum": 6162.0,
-        "spark": "~2,800",
-        "sparkNum": 2800,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~1,500",
         "m5uNum": 1500,
         "unit": "TPS",
@@ -216,8 +216,8 @@ const MODELS = [
       "ttft": {
         "thor": "150ms",
         "thorNum": 150.0,
-        "spark": "~260ms",
-        "sparkNum": 260,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~720ms",
         "m5uNum": 720,
         "unit": "",
@@ -226,8 +226,8 @@ const MODELS = [
       "decode": {
         "thor": "115.8",
         "thorNum": 115.8,
-        "spark": "~62",
-        "sparkNum": 62,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~52",
         "m5uNum": 52,
         "unit": "TPS",
@@ -248,17 +248,17 @@ const MODELS = [
     "tag": "8 并发 725.07 TPS · NVFP4",
     "vram": "108.8G",
     "disk": "≥23.0G",
-    "quantLine": "32K 代码库读入：Thor 仅 10.2s · DGX Spark 约 18.7s · M5 Ultra 约 18.2s",
+    "quantLine": "32K 代码库读入：Thor 仅 10.2s · 1× DGX Spark 约 21.1s · 1× M5 Ultra 约 18.2s",
     "llm": {
       "prefill": {
         "thor": "3,204",
         "thorNum": 3203.5,
-        "spark": "~1,750",
-        "sparkNum": 1750,
+        "spark": "~1,550",
+        "sparkNum": 1550,
         "m5u": "~1,800",
         "m5uNum": 1800,
         "unit": "TPS",
-        "ratio": "快 1.8x"
+        "ratio": "快 2.1x"
       },
       "ttft": {
         "thor": "85.6ms",
@@ -295,13 +295,13 @@ const MODELS = [
     "tag": "8 并发 360.66 TPS · NVFP4",
     "vram": "57.5G",
     "disk": "≥28.9G",
-    "quantLine": "32K 代码库读入：Thor 仅 7.2s · DGX Spark 约 14.2s · M5 Ultra 约 16.4s",
+    "quantLine": "32K 代码库读入：Thor 仅 7.2s · 1× DGX Spark 约 15.2s · 1× M5 Ultra 约 16.4s",
     "llm": {
       "prefill": {
         "thor": "4,573",
         "thorNum": 4572.63,
-        "spark": "~2,300",
-        "sparkNum": 2300,
+        "spark": "~2,150",
+        "sparkNum": 2150,
         "m5u": "~2,000",
         "m5uNum": 2000,
         "unit": "TPS",
@@ -342,13 +342,13 @@ const MODELS = [
     "tag": "8 并发 232.01 TPS · Online FP8 W8A8",
     "vram": "20G",
     "disk": "≥21.5G",
-    "quantLine": "32K 代码库读入：Thor 仅 5.2s · DGX Spark 约 10.2s · M5 Ultra 约 15.6s",
+    "quantLine": "32K 代码库读入：Thor 仅 5.2s · 1× DGX Spark 约 11.3s · 1× M5 Ultra 约 15.6s",
     "llm": {
       "prefill": {
         "thor": "6,317",
         "thorNum": 6316.65,
-        "spark": "~3,200",
-        "sparkNum": 3200,
+        "spark": "~2,900",
+        "sparkNum": 2900,
         "m5u": "~2,100",
         "m5uNum": 2100,
         "unit": "TPS",
@@ -389,17 +389,17 @@ const MODELS = [
     "tag": "8 并发 315.60 TPS · NVFP4",
     "vram": "108G",
     "disk": "≥118.0G",
-    "quantLine": "32K 代码库读入：Thor 仅 13.1s · DGX Spark 约 22.6s · M5 Ultra 约 21.8s",
+    "quantLine": "32K 代码库读入：Thor 仅 13.1s · 1× DGX Spark 约 27.3s · 1× M5 Ultra 约 21.8s",
     "llm": {
       "prefill": {
         "thor": "2,500",
         "thorNum": 2500.0,
-        "spark": "~1,450",
-        "sparkNum": 1450,
+        "spark": "~1,200",
+        "sparkNum": 1200,
         "m5u": "~1,500",
         "m5uNum": 1500,
         "unit": "TPS",
-        "ratio": "快 1.7x"
+        "ratio": "快 2.1x"
       },
       "ttft": {
         "thor": "124ms",
@@ -436,17 +436,17 @@ const MODELS = [
     "tag": "最高 8 并发 · IQ4_NL",
     "vram": "8G",
     "disk": "≥3.2G",
-    "quantLine": "32K 代码库读入：Thor 仅 16.5s · DGX Spark 约 27.3s · M5 Ultra 约 14.9s",
+    "quantLine": "32K 代码库读入：Thor 仅 16.5s · 1× DGX Spark 约 34.1s · 1× M5 Ultra 约 14.9s",
     "llm": {
       "prefill": {
         "thor": "1,992",
         "thorNum": 1991.7,
-        "spark": "~1,200",
-        "sparkNum": 1200,
+        "spark": "~960",
+        "sparkNum": 960,
         "m5u": "~2,200",
         "m5uNum": 2200,
         "unit": "TPS",
-        "ratio": "快 1.7x"
+        "ratio": "快 2.1x"
       },
       "ttft": {
         "thor": "64.3ms",
@@ -483,17 +483,17 @@ const MODELS = [
     "tag": "8 并发 198.98 TPS · Q4_K_M + MTP",
     "vram": "20G",
     "disk": "≥7.9G",
-    "quantLine": "32K 代码库读入：Thor 仅 11.4s · DGX Spark 约 20.5s · M5 Ultra 约 15.6s",
+    "quantLine": "32K 代码库读入：Thor 仅 11.4s · 1× DGX Spark 约 23.7s · 1× M5 Ultra 约 15.6s",
     "llm": {
       "prefill": {
         "thor": "2,874",
         "thorNum": 2874.28,
-        "spark": "~1,600",
-        "sparkNum": 1600,
+        "spark": "~1,380",
+        "sparkNum": 1380,
         "m5u": "~2,100",
         "m5uNum": 2100,
         "unit": "TPS",
-        "ratio": "快 1.8x"
+        "ratio": "快 2.1x"
       },
       "ttft": {
         "thor": "1.43s",
@@ -530,17 +530,17 @@ const MODELS = [
     "tag": "8 并发 60.81–111.04 TPS · NVFP4 + FP8",
     "vram": "112G",
     "disk": "≥125.9G",
-    "quantLine": "32K 代码库读入：Thor 仅 16.8s · DGX Spark 约 31.2s · M5 Ultra 约 25.2s",
+    "quantLine": "32K 代码库读入：Thor 仅 16.8s · 1× DGX Spark 约 34.5s · 1× M5 Ultra 约 25.2s",
     "llm": {
       "prefill": {
         "thor": "1,953",
         "thorNum": 1953.27,
-        "spark": "~1,050",
-        "sparkNum": 1050,
+        "spark": "~950",
+        "sparkNum": 950,
         "m5u": "~1,300",
         "m5uNum": 1300,
         "unit": "TPS",
-        "ratio": "快 1.9x"
+        "ratio": "快 2.1x"
       },
       "ttft": {
         "thor": "2.61s",
@@ -577,23 +577,23 @@ const MODELS = [
     "tag": "8 并发 91.95 TPS · EXL3 2.52bpw",
     "vram": "108G",
     "disk": "≥449.6G/台",
-    "quantLine": "32K 代码库读入：Thor×2 仅 21.8s · DGX Spark 约 29.8s · M5 Ultra 约 23.4s",
+    "quantLine": "32K 代码库读入：Thor×2 仅 21.8s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 23.4s",
     "llm": {
       "prefill": {
         "thor": "1,500",
         "thorNum": 1500.04,
-        "spark": "~1,100",
-        "sparkNum": 1100,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~1,400",
         "m5uNum": 1400,
         "unit": "TPS",
-        "ratio": "快 1.4x"
+        "ratio": "快 1.1x"
       },
       "ttft": {
         "thor": "261ms",
         "thorNum": 261.0,
-        "spark": "~380ms",
-        "sparkNum": 380,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~750ms",
         "m5uNum": 750,
         "unit": "",
@@ -602,12 +602,12 @@ const MODELS = [
       "decode": {
         "thor": "64.8",
         "thorNum": 64.84,
-        "spark": "~48",
-        "sparkNum": 48,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~50",
         "m5uNum": 50,
         "unit": "TPS",
-        "ratio": "快 1.4x",
+        "ratio": "快 1.3x",
         "sub": "8 并发 91.95 TPS"
       }
     },
@@ -624,23 +624,23 @@ const MODELS = [
     "tag": "8 并发 180.97 TPS · NVFP4",
     "vram": "108G",
     "disk": "≥164.4G/台",
-    "quantLine": "32K 代码库读入：Thor×2 仅 22.9s · DGX Spark 约 31.2s · M5 Ultra 约 24.3s",
+    "quantLine": "32K 代码库读入：Thor×2 仅 22.9s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 24.3s",
     "llm": {
       "prefill": {
         "thor": "1,432",
         "thorNum": 1432.0,
-        "spark": "~1,050",
-        "sparkNum": 1050,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~1,350",
         "m5uNum": 1350,
         "unit": "TPS",
-        "ratio": "快 1.4x"
+        "ratio": "快 1.1x"
       },
       "ttft": {
         "thor": "360ms",
         "thorNum": 360.0,
-        "spark": "~460ms",
-        "sparkNum": 460,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~820ms",
         "m5uNum": 820,
         "unit": "",
@@ -649,12 +649,12 @@ const MODELS = [
       "decode": {
         "thor": "63.9",
         "thorNum": 63.92,
-        "spark": "~45",
-        "sparkNum": 45,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~48",
         "m5uNum": 48,
         "unit": "TPS",
-        "ratio": "快 1.4x",
+        "ratio": "快 1.3x",
         "sub": "8 并发 180.97 TPS"
       }
     },
@@ -671,23 +671,23 @@ const MODELS = [
     "tag": "8 并发 134.99 TPS · EXL3 4bpw",
     "vram": "120G",
     "disk": "≥165.8G/台",
-    "quantLine": "32K 代码库读入：Thor×2 仅 26.1s · DGX Spark 约 34.5s · M5 Ultra 约 27.3s",
+    "quantLine": "32K 代码库读入：Thor×2 仅 26.1s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 27.3s",
     "llm": {
       "prefill": {
         "thor": "1,256",
         "thorNum": 1255.8,
-        "spark": "~950",
-        "sparkNum": 950,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~1,200",
         "m5uNum": 1200,
         "unit": "TPS",
-        "ratio": "快 1.3x"
+        "ratio": "快 1.0x"
       },
       "ttft": {
         "thor": "183ms",
         "thorNum": 183.0,
-        "spark": "~340ms",
-        "sparkNum": 340,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~680ms",
         "m5uNum": 680,
         "unit": "",
@@ -696,12 +696,12 @@ const MODELS = [
       "decode": {
         "thor": "62.5",
         "thorNum": 62.45,
-        "spark": "~46",
-        "sparkNum": 46,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~50",
         "m5uNum": 50,
         "unit": "TPS",
-        "ratio": "快 1.4x",
+        "ratio": "快 1.2x",
         "sub": "8 并发 134.99 TPS"
       }
     },
@@ -718,13 +718,13 @@ const MODELS = [
     "tag": "8 并发 72.2 TPS · EXLR8 K4",
     "vram": "120G",
     "disk": "≥100.4G/台",
-    "quantLine": "32K 代码库读入：Thor×4 仅 28.4s · DGX Spark 约 56.5s · M5 Ultra 约 117.0s",
+    "quantLine": "32K 代码库读入：Thor×4 仅 28.4s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 117.0s",
     "llm": {
       "prefill": {
         "thor": "1,154",
         "thorNum": 1154.0,
-        "spark": "~580",
-        "sparkNum": 580,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~280",
         "m5uNum": 280,
         "unit": "TPS",
@@ -733,8 +733,8 @@ const MODELS = [
       "ttft": {
         "thor": "610ms",
         "thorNum": 610.0,
-        "spark": "~1.10s",
-        "sparkNum": 1100,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~3.20s",
         "m5uNum": 3200,
         "unit": "",
@@ -743,8 +743,8 @@ const MODELS = [
       "decode": {
         "thor": "56.1",
         "thorNum": 56.1,
-        "spark": "~30",
-        "sparkNum": 30,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~28",
         "m5uNum": 28,
         "unit": "TPS",
@@ -765,23 +765,23 @@ const MODELS = [
     "tag": "4 并发 31.2–31.9 TPS · EXLR8",
     "vram": "120G",
     "disk": "≥213.7G/台",
-    "quantLine": "32K 代码库读入：Thor×2 仅 211.4s · DGX Spark 约 273.1s · M5 Ultra 约 136.5s",
+    "quantLine": "32K 代码库读入：Thor×2 仅 211.4s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 136.5s",
     "llm": {
       "prefill": {
         "thor": "155",
         "thorNum": 155.0,
-        "spark": "~120",
-        "sparkNum": 120,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~240",
         "m5uNum": 240,
         "unit": "TPS",
-        "ratio": "快 1.3x"
+        "ratio": "快 1.0x"
       },
       "ttft": {
         "thor": "120ms",
         "thorNum": 120.0,
-        "spark": "~3.20s",
-        "sparkNum": 3200,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~3.80s",
         "m5uNum": 3800,
         "unit": "",
@@ -790,12 +790,12 @@ const MODELS = [
       "decode": {
         "thor": "26.8",
         "thorNum": 26.8,
-        "spark": "~18",
-        "sparkNum": 18,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~26",
         "m5uNum": 26,
         "unit": "TPS",
-        "ratio": "快 1.5x",
+        "ratio": "快 1.0x",
         "sub": "4 并发 31.2–31.9 TPS"
       }
     },
@@ -812,13 +812,13 @@ const MODELS = [
     "tag": "单机流畅推理 · Q4_K_M",
     "vram": "24.1G",
     "disk": "≥6.8G",
-    "quantLine": "32K 代码库读入：Thor 仅 8.8s · DGX Spark 约 15.6s · M5 Ultra 约 18.2s",
+    "quantLine": "32K 代码库读入：Thor 仅 8.8s · 1× DGX Spark 约 18.4s · 1× M5 Ultra 约 18.2s",
     "llm": {
       "prefill": {
         "thor": "3,709",
         "thorNum": 3709.0,
-        "spark": "~2,100",
-        "sparkNum": 2100,
+        "spark": "~1,780",
+        "sparkNum": 1780,
         "m5u": "~1,800",
         "m5uNum": 1800,
         "unit": "TPS",
@@ -859,17 +859,17 @@ const MODELS = [
     "tag": "8 并发 158.93 TPS · NVFP4",
     "vram": "54.1G",
     "disk": "≥37.3G",
-    "quantLine": "32K 代码库读入：Thor 仅 15.0s · DGX Spark 约 26.2s · M5 Ultra 约 21.1s",
+    "quantLine": "32K 代码库读入：Thor 仅 15.0s · 1× DGX Spark 约 31.2s · 1× M5 Ultra 约 21.1s",
     "llm": {
       "prefill": {
         "thor": "2,189",
         "thorNum": 2189.15,
-        "spark": "~1,250",
-        "sparkNum": 1250,
+        "spark": "~1,050",
+        "sparkNum": 1050,
         "m5u": "~1,550",
         "m5uNum": 1550,
         "unit": "TPS",
-        "ratio": "快 1.8x"
+        "ratio": "快 2.1x"
       },
       "ttft": {
         "thor": "185ms",
@@ -906,13 +906,13 @@ const MODELS = [
     "tag": "单机流畅推理 · Q8_0",
     "vram": "6.8G",
     "disk": "≥2.8G",
-    "quantLine": "32K 代码库读入：Thor 仅 4.4s · DGX Spark 约 8.4s · M5 Ultra 约 13.7s",
+    "quantLine": "32K 代码库读入：Thor 仅 4.4s · 1× DGX Spark 约 9.6s · 1× M5 Ultra 约 13.7s",
     "llm": {
       "prefill": {
         "thor": "7,459",
         "thorNum": 7459.0,
-        "spark": "~3,900",
-        "sparkNum": 3900,
+        "spark": "~3,400",
+        "sparkNum": 3400,
         "m5u": "~2,400",
         "m5uNum": 2400,
         "unit": "TPS",
@@ -953,13 +953,13 @@ const MODELS = [
     "tag": "8 并发 437.9 TPS · NVFP4 / BF16",
     "vram": "59.8G",
     "disk": "≥37.8G",
-    "quantLine": "32K 代码库读入：Thor 仅 4.9s · DGX Spark 约 10.2s · M5 Ultra 约 18.2s",
+    "quantLine": "32K 代码库读入：Thor 仅 4.9s · 1× DGX Spark 约 11.3s · 1× M5 Ultra 约 18.2s",
     "llm": {
       "prefill": {
         "thor": "6,710",
         "thorNum": 6710.0,
-        "spark": "~3,200",
-        "sparkNum": 3200,
+        "spark": "~2,900",
+        "sparkNum": 2900,
         "m5u": "~1,800",
         "m5uNum": 1800,
         "unit": "TPS",
@@ -1000,17 +1000,17 @@ const MODELS = [
     "tag": "8 并发 412.54 TPS · Q4_1",
     "vram": "48.2G",
     "disk": "≥25.1G",
-    "quantLine": "32K 代码库读入：Thor 仅 19.4s · DGX Spark 约 31.2s · M5 Ultra 约 22.6s",
+    "quantLine": "32K 代码库读入：Thor 仅 19.4s · 1× DGX Spark 约 40.0s · 1× M5 Ultra 约 22.6s",
     "llm": {
       "prefill": {
         "thor": "1,691",
         "thorNum": 1691.32,
-        "spark": "~1,050",
-        "sparkNum": 1050,
+        "spark": "~820",
+        "sparkNum": 820,
         "m5u": "~1,450",
         "m5uNum": 1450,
         "unit": "TPS",
-        "ratio": "快 1.6x"
+        "ratio": "快 2.1x"
       },
       "ttft": {
         "thor": "470ms",
@@ -1047,13 +1047,13 @@ const MODELS = [
     "tag": "8 并发 219.2 TPS · MXFP4 + NVFP4 + MTP",
     "vram": "100G",
     "disk": "≥75.5G",
-    "quantLine": "32K 代码库读入：Thor 仅 10.2s · DGX Spark 约 19.3s · M5 Ultra 约 21.8s",
+    "quantLine": "32K 代码库读入：Thor 仅 10.2s · 1× DGX Spark 约 21.1s · 1× M5 Ultra 约 21.8s",
     "llm": {
       "prefill": {
         "thor": "3,228",
         "thorNum": 3228.0,
-        "spark": "~1,700",
-        "sparkNum": 1700,
+        "spark": "~1,550",
+        "sparkNum": 1550,
         "m5u": "~1,500",
         "m5uNum": 1500,
         "unit": "TPS",
@@ -1094,23 +1094,23 @@ const MODELS = [
     "tag": "8 并发 222.6 TPS · NVFP4 + DFly2",
     "vram": "108G",
     "disk": "≥161.8G/台",
-    "quantLine": "32K 代码库读入：Thor×2 仅 12.4s · DGX Spark 约 24.3s · M5 Ultra 约 22.6s",
+    "quantLine": "32K 代码库读入：Thor×2 仅 12.4s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 22.6s",
     "llm": {
       "prefill": {
         "thor": "2,648",
         "thorNum": 2648.0,
-        "spark": "~1,350",
-        "sparkNum": 1350,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~1,450",
         "m5uNum": 1450,
         "unit": "TPS",
-        "ratio": "快 2.0x"
+        "ratio": "快 1.8x"
       },
       "ttft": {
         "thor": "286ms",
         "thorNum": 285.5,
-        "spark": "~390ms",
-        "sparkNum": 390,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~700ms",
         "m5uNum": 700,
         "unit": "",
@@ -1119,8 +1119,8 @@ const MODELS = [
       "decode": {
         "thor": "86.5",
         "thorNum": 86.5,
-        "spark": "~58",
-        "sparkNum": 58,
+        "spark": "爆显存",
+        "sparkNum": 0,
         "m5u": "~52",
         "m5uNum": 52,
         "unit": "TPS",

@@ -99,7 +99,7 @@
   function renderColPanel({ title, dir, data, hw, isFocus, subText }) {
     const maxV = Math.max(data.thorNum, data.sparkNum, data.m5uNum);
     const hThor  = Math.max(6, (data.thorNum  / maxV) * 100).toFixed(1);
-    const hSpark = Math.max(6, (data.sparkNum / maxV) * 100).toFixed(1);
+    const hSpark = data.sparkNum === 0 ? '2' : Math.max(6, (data.sparkNum / maxV) * 100).toFixed(1);
     const hM5u   = Math.max(6, (data.m5uNum   / maxV) * 100).toFixed(1);
 
     return `

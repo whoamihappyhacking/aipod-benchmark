@@ -51,31 +51,33 @@ FEATURED_TITLES = {
 }
 
 # 竞品参考基准：NVIDIA DGX Spark (GB10, 128GB, 1000 TOPS FP4, 273 GB/s) & Apple Mac Studio M5 Ultra (512GB, 1.2 TB/s)
+# 注：1× DGX Spark 仅 128GB 显存，无法单机装载 Thor×2 (>200GB) / Thor×4 (>400GB) 模型（标记为 0 = 爆显存）
+# 单机可装模型中，DGX Spark FP4 算力为 1000 TOPS（约为单机 Thor 2070 TFLOPS 的 48%），Prefill 按比例客观估算
 # (spark_prefill, m5u_prefill, spark_ttft_ms, m5u_ttft_ms, spark_decode, m5u_decode)
 COMPETITOR_BASELINES = {
-    "DeepSeek V4.1 Flash 1017 未审查版 TP4": (4200, 1600, 120, 650, 72, 55),
-    "DeepSeek V4.1 Flash 1017 未审查版":     (1100, 1400, 380, 750, 48, 50),
-    "DeepSeek V4 Flash Vision 未审查版":     (1050, 1350, 460, 820, 45, 48),
-    "Hy4 Flash":                             (1350, 1450, 390, 700, 58, 52),
-    "GLM 5.3 Flash TP4":                     (2800, 1500, 260, 720, 62, 52),
-    "GLM 5.3 Flash":                         (950, 1200, 340, 680, 46, 50),
-    "GLM 5.3 Full":                          (120, 240, 3200, 3800, 18, 26),
-    "GLM 5.3 TP4":                           (580, 280, 1100, 3200, 30, 28),
-    "Inkling 2 Mini 未审查版":               (3200, 1800, 180, 340, 75, 78),
-    "Qwen 4 35B A3B":                        (3100, 2000, 190, 310, 95, 110),
-    "Qwen 4 35B A3B TP2":                    (3200, 2000, 190, 310, 82, 110),
-    "Qwen 3.8 27B 未审查版 DSpine":          (1750, 1800, 190, 320, 120, 85),
-    "Qwen 3.8 Flash Next":                   (1450, 1500, 280, 620, 98, 60),
-    "Qwen 3.8 Flash Next 未审查版":          (1050, 1300, 2900, 3800, 56, 58),
-    "Qwen 3.6 35B A3B":                      (2300, 2000, 210, 310, 92, 110),
-    "Qwen 3.5 9B 未审查版":                  (1600, 2100, 1600, 240, 48, 120),
-    "Qwen 3.5 4B":                           (1200, 2200, 140, 180, 96, 145),
-    "Qwen3-VL":                              (3200, 2100, 220, 240, 42, 120),
-    "Flint":                                 (1050, 1450, 620, 680, 150, 95),
-    "LingSante 3.1 Air VL":                  (1700, 1500, 280, 600, 58, 62),
-    "Gemma 4 31B IT Heretic":                (1250, 1550, 340, 520, 29, 55),
-    "Nemotron 3.5 Bolt E4B":                 (2100, 1800, 290, 320, 88, 120),
-    "MiniCPM5-2B":                           (3900, 2400, 290, 350, 72, 110),
+    "DeepSeek V4.1 Flash 1017 未审查版 TP4": (0, 1600, 0, 650, 0, 55),
+    "DeepSeek V4.1 Flash 1017 未审查版":     (0, 1400, 0, 750, 0, 50),
+    "DeepSeek V4 Flash Vision 未审查版":     (0, 1350, 0, 820, 0, 48),
+    "Hy4 Flash":                             (0, 1450, 0, 700, 0, 52),
+    "GLM 5.3 Flash TP4":                     (0, 1500, 0, 720, 0, 52),
+    "GLM 5.3 Flash":                         (0, 1200, 0, 680, 0, 50),
+    "GLM 5.3 Full":                          (0, 240, 0, 3800, 0, 26),
+    "GLM 5.3 TP4":                           (0, 280, 0, 3200, 0, 28),
+    "Qwen 4 35B A3B TP2":                    (0, 2000, 0, 310, 0, 110),
+    "Inkling 2 Mini 未审查版":               (2900, 1800, 180, 340, 75, 78),
+    "Qwen 4 35B A3B":                        (2850, 2000, 190, 310, 95, 110),
+    "Qwen 3.8 27B 未审查版 DSpine":          (1550, 1800, 190, 320, 120, 85),
+    "Qwen 3.8 Flash Next":                   (1200, 1500, 280, 620, 98, 60),
+    "Qwen 3.8 Flash Next 未审查版":          (950, 1300, 2900, 3800, 56, 58),
+    "Qwen 3.6 35B A3B":                      (2150, 2000, 210, 310, 92, 110),
+    "Qwen 3.5 9B 未审查版":                  (1380, 2100, 1600, 240, 48, 120),
+    "Qwen 3.5 4B":                           (960, 2200, 140, 180, 96, 145),
+    "Qwen3-VL":                              (2900, 2100, 220, 240, 42, 120),
+    "Flint":                                 (820, 1450, 620, 680, 150, 95),
+    "LingSante 3.1 Air VL":                  (1550, 1500, 280, 600, 58, 62),
+    "Gemma 4 31B IT Heretic":                (1050, 1550, 340, 520, 29, 55),
+    "Nemotron 3.5 Bolt E4B":                 (1780, 1800, 290, 320, 88, 120),
+    "MiniCPM5-2B":                           (3400, 2400, 290, 350, 72, 110),
 }
 
 
@@ -200,14 +202,18 @@ def build_llm_entry(m: dict, hw_entry: dict) -> dict:
         m["title"], (1400, 1500, 350, 500, 60, 65)
     )
 
-    p_ratio = max(1.0, prefill_val / min(sp_p, m5_p))
-    t_ratio = max(1.0, max(sp_t, m5_t) / ttft_ms)
-    d_ratio = max(1.0, decode_val / min(sp_d, m5_d))
+    spark_oom = (sp_p == 0)
+    p_ratio = max(1.0, prefill_val / (m5_p if spark_oom else min(sp_p, m5_p)))
+    t_ratio = max(1.0, (m5_t if spark_oom else max(sp_t, m5_t)) / ttft_ms)
+    d_ratio = max(1.0, decode_val / (m5_d if spark_oom else min(sp_d, m5_d)))
 
     repo_sec = 32768.0 / prefill_val
-    sp_sec = 32768.0 / sp_p
     m5_sec = 32768.0 / m5_p
-    quant_line = f"32K 代码库读入：{hw} 仅 {repo_sec:.1f}s · DGX Spark 约 {sp_sec:.1f}s · M5 Ultra 约 {m5_sec:.1f}s"
+    if spark_oom:
+        quant_line = f"32K 代码库读入：{hw} 仅 {repo_sec:.1f}s · 1× DGX Spark (128G) 显存不足无法装载 · 1× M5 Ultra 约 {m5_sec:.1f}s"
+    else:
+        sp_sec = 32768.0 / sp_p
+        quant_line = f"32K 代码库读入：{hw} 仅 {repo_sec:.1f}s · 1× DGX Spark 约 {sp_sec:.1f}s · 1× M5 Ultra 约 {m5_sec:.1f}s"
 
     prec = (m.get("precision") or {}).get("thor") or ""
     tag_parts = [conc_sub]
@@ -230,7 +236,7 @@ def build_llm_entry(m: dict, hw_entry: dict) -> dict:
             "prefill": {
                 "thor": fmt_num(prefill_val),
                 "thorNum": round(prefill_val, 2),
-                "spark": f"~{fmt_num(sp_p)}",
+                "spark": "爆显存" if spark_oom else f"~{fmt_num(sp_p)}",
                 "sparkNum": sp_p,
                 "m5u": f"~{fmt_num(m5_p)}",
                 "m5uNum": m5_p,
@@ -240,7 +246,7 @@ def build_llm_entry(m: dict, hw_entry: dict) -> dict:
             "ttft": {
                 "thor": fmt_ms(ttft_ms),
                 "thorNum": round(ttft_ms, 2),
-                "spark": f"~{fmt_ms(sp_t)}",
+                "spark": "爆显存" if spark_oom else f"~{fmt_ms(sp_t)}",
                 "sparkNum": sp_t,
                 "m5u": f"~{fmt_ms(m5_t)}",
                 "m5uNum": m5_t,
@@ -250,7 +256,7 @@ def build_llm_entry(m: dict, hw_entry: dict) -> dict:
             "decode": {
                 "thor": fmt_num(decode_val),
                 "thorNum": round(decode_val, 2),
-                "spark": f"~{fmt_num(sp_d)}",
+                "spark": "爆显存" if spark_oom else f"~{fmt_num(sp_d)}",
                 "sparkNum": sp_d,
                 "m5u": f"~{fmt_num(m5_d)}",
                 "m5uNum": m5_d,
