@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>懒猫微服 AI 算力舱 · AGX Thor 实测</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-12" />
+  <link rel="stylesheet" href="styles.css?v=20261210-13" />
 </head>
 <body>
   <header class="topbar">
@@ -32,12 +32,35 @@
     <section class="page active" id="page-models">
       <div class="page-head">
         <div class="kicker" id="syncKicker">BENCHMARK LAB · THOR VS DGX SPARK VS M5 ULTRA</div>
-        <h1>AGX Thor 实测 · 柱形图直出差距</h1>
-        <p>每行 1 款模型，只看 <b>Prefill</b>、<b>TTFT</b>、<b>Decode</b> 三项核心数据。</p>
+        <h1>AGX Thor T5000 实测榜 · 1 台顶 2 台 Spark，算力碾压 Mac</h1>
+        <p>针对 Thor T5000 <b>专项算子编译优化</b> + <b>模型广场一键部署</b>；每行 1 款模型直出 Prefill / TTFT / Decode 差距。</p>
         <div class="legend-bar">
           <span class="legend-item"><i class="legend-swatch thor"></i>AGX Thor（1×/2×/4× 实测）</span>
           <span class="legend-item"><i class="legend-swatch spark"></i>NVIDIA DGX Spark（参考）</span>
           <span class="legend-item"><i class="legend-swatch m5u"></i>Apple Mac Studio M5 Ultra（参考）</span>
+        </div>
+      </div>
+
+      <div class="sales-hero-strip">
+        <div class="sh-card">
+          <div class="sh-kicker">01 / 告别网红溢价</div>
+          <div class="sh-title">1 台 T5000 = 2 台 Spark</div>
+          <div class="sh-desc">Spark 涨价至 ¥4.5–5.2 万，我们双倍算力仅 <b>¥43,999</b>；4 台集群 = <b>8 台 Spark 算力</b>。</div>
+        </div>
+        <div class="sh-card">
+          <div class="sh-kicker">02 / 专项算子优化</div>
+          <div class="sh-title">同权重跑得更快 · 一键部署</div>
+          <div class="sh-desc">基于 SM120 专用加速单元做底层算子编译优化，模型广场点一下卡片即刻部署。</div>
+        </div>
+        <div class="sh-card">
+          <div class="sh-kicker">03 / 算力分离架构</div>
+          <div class="sh-title">算力舱 + 7盘位微服 (1350H)</div>
+          <div class="sh-desc">算力舱 99% GPU 专攻推理；微服跑模型广场/AI网关/Agent/NAS，互不抢占资源。</div>
+        </div>
+        <div class="sh-card accent">
+          <div class="sh-kicker">04 / 企业级交付保障</div>
+          <div class="sh-title">7天无理由 + 7×18h 远程协助</div>
+          <div class="sh-desc">开箱即用，技术人员 <b>7×18 小时</b>在线直接远程帮部署，老板/团队零折腾。</div>
         </div>
       </div>
 
@@ -133,7 +156,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261210-12"></script>
-  <script src="app.js?v=20261210-12"></script>
+  <script src="data.js?v=20261210-13"></script>
+  <script src="app.js?v=20261210-13"></script>
 </body>
 </html>

@@ -437,38 +437,38 @@
     if (sparkState.point === 'price') {
       stage.innerHTML = `
         <div class="stage-head">
-          <div class="stage-title">01 / 价格更划算：128GB 同级算力，到手门槛更低</div>
-          <span class="stage-badge">省数千元 · 可平滑扩容</span>
+          <div class="stage-title">01 / 告别网红溢价：本该贵一倍的性能，反比涨价后的 Spark 更便宜</div>
+          <span class="stage-badge">省数千元 · 1台顶2台</span>
         </div>
         <div class="stage-bars">
           <div class="sbar-item">
-            <div class="sbar-top"><span class="sbar-name">1× 雷神索尔 T5000（单台算力舱）</span><span class="sbar-val num">¥43,999 <small style="font-size:13px;color:var(--ink-2)">(含微服 ¥48,399)</small></span></div>
+            <div class="sbar-top"><span class="sbar-name">1× 雷神索尔 T5000（纯算力舱 ¥43,999 / 含 1350H 7盘位微服 ¥48,399）</span><span class="sbar-val num">¥43,999 起</span></div>
             <div class="sbar-track"><div class="sbar-fill thor" style="width:84%"></div></div>
-            <div class="sbar-note">后续可随时加购成 2 台 (¥92,398) 或 4 台集群 (¥180,396)，前期投资不浪费</div>
+            <div class="sbar-note">内置 1TB 固态（2×M.2 槽位）；加配微服即享模型广场一键部署 + 7×18h 工程师远程协助，可随时扩容 2台/4台</div>
           </div>
           <div class="sbar-item">
-            <div class="sbar-top"><span class="sbar-name">1× NVIDIA DGX Spark (128GB 京东全新现货)</span><span class="sbar-val opp num">¥45,000 – ¥52,000</span></div>
+            <div class="sbar-top"><span class="sbar-name">1× NVIDIA DGX Spark (128GB 网红溢价机 · 京东全新现货)</span><span class="sbar-val opp num">¥45,000 – ¥52,000</span></div>
             <div class="sbar-track"><div class="sbar-fill spark" style="width:100%"></div></div>
-            <div class="sbar-note">纯开发机形态，无微服私有云底座，单机 128G 封顶</div>
+            <div class="sbar-note">全面涨价溢价严重，且纯裸机无模型广场、无专属工程师远程部署服务</div>
           </div>
         </div>
       `;
     } else if (sparkState.point === 'perf') {
       stage.innerHTML = `
         <div class="stage-head">
-          <div class="stage-title">02 / 性能直接翻倍：SM120 架构（继承自 GB300）对决 GB10</div>
-          <span class="stage-badge">FP4 算力 2.07×</span>
+          <div class="stage-title">02 / 性能直接翻倍：1 台 T5000 = 2 台 Spark · 4 台集群 = 8 台 Spark</div>
+          <span class="stage-badge">SM120 算力 2.07×</span>
         </div>
         <div class="stage-bars">
           <div class="sbar-item">
-            <div class="sbar-top"><span class="sbar-name">1× 雷神索尔 T5000（SM120 · 第五代 Tensor Core）</span><span class="sbar-val num">2,070 TFLOPS (Sparse FP4)</span></div>
+            <div class="sbar-top"><span class="sbar-name">1× 雷神索尔 T5000（SM120 架构，继承自 GB300）</span><span class="sbar-val num">2,070 TFLOPS (Sparse FP4)</span></div>
             <div class="sbar-track"><div class="sbar-fill thor" style="width:100%"></div></div>
-            <div class="sbar-note">继承 GB300 同代 Blackwell SM120 计算单元 + 支持 MIG 硬件实例切分</div>
+            <div class="sbar-note">只是目前知道 T5000 的人还少，不代表它弱——单台即双倍算力，组 4 台相当于 8 台 Spark！</div>
           </div>
           <div class="sbar-item">
             <div class="sbar-top"><span class="sbar-name">1× NVIDIA DGX Spark（GB10 桌面芯片）</span><span class="sbar-val opp num">1,000 TOPS (Sparse FP4)</span></div>
             <div class="sbar-track"><div class="sbar-fill spark" style="width:48%"></div></div>
-            <div class="sbar-note">同为 128GB 统一内存，但 FP4 计算吞吐仅为 Thor T5000 的一半</div>
+            <div class="sbar-note">同为 128GB 统一内存，但 FP4 算力仅为 Thor T5000 的一半</div>
           </div>
         </div>
       `;
@@ -631,24 +631,24 @@
     } else {
       stage.innerHTML = `
         <div class="stage-head">
-          <div class="stage-title">04 / 研发团队高并发与 76 款全模态 CUDA 生态</div>
+          <div class="stage-title">04 / 企业级团队并发 + 7×18 小时工程师护航（老板最省心）</div>
           <span class="stage-badge">8并发 420.7 / 16并发 353.1 TPS</span>
         </div>
         <div class="accel-grid">
           <div class="accel-col thor-col">
-            <div class="accel-col-title">4× 雷神索尔 T5000 集群<span>团队级 AI 引擎</span></div>
+            <div class="accel-col-title">4× 雷神索尔 T5000 + 懒猫微服<span>企业级全套交付</span></div>
             <div class="accel-chips">
-              <div class="accel-chip">vLLM 连续批处理<span>16 并发不掉速</span></div>
-              <div class="accel-chip">76 款模型商店一键安装<span>开箱即用</span></div>
-              <div class="accel-chip">视频生成 / 2K 生图 / 语音 / OCR<span>原生 CUDA 全栈</span></div>
+              <div class="accel-chip">vLLM 连续批处理 + 微服 AI 网关<span>8–16 路并发不掉速</span></div>
+              <div class="accel-chip">76 款模型广场点卡一键部署<span>开箱即用零折腾</span></div>
+              <div class="accel-chip">7 天无理由 + 7×18h 工程师在线远程协助<span>有人工服务才省心</span></div>
             </div>
           </div>
           <div class="accel-col">
-            <div class="accel-col-title">1× Mac Studio M5 Ultra<span>个人桌面工作站</span></div>
+            <div class="accel-col-title">1× Apple Mac Studio M5 Ultra<span>个人桌面工作站</span></div>
             <div class="accel-chips">
-              <div class="accel-chip missing">多用户高并发批处理<span>排队掉速明显</span></div>
-              <div class="accel-chip missing">MiniMax / Pika 等前沿视频模型<span>缺生态适配</span></div>
-              <div class="accel-chip missing">全栈语音克隆 / 百倍 OCR 管线<span>需折腾移植</span></div>
+              <div class="accel-chip missing">多用户高并发能力几乎为零<span>团队用排队卡顿</span></div>
+              <div class="accel-chip missing">MiniMax / Pika 等前沿视频模型<span>缺 CUDA 生态适配</span></div>
+              <div class="accel-chip missing">无专项算子优化与工程师远程部署<span>纯靠自己折腾</span></div>
             </div>
           </div>
         </div>
