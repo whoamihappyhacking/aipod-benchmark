@@ -1,11 +1,11 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.486 (2026-12-09 03:00:10) · 同步时间: 2026-12-10 15:22:43
+// 版本: AI Pod v2.3.486 (2026-12-09 03:00:10) · 同步时间: 2026-12-10 15:30:59
 
 const SYNC_META = {
   "appVersion": "2.3.486",
   "appUpdatedAt": "2026-12-09 03:00:10",
-  "syncedAt": "2026-12-10 15:22:43",
+  "syncedAt": "2026-12-10 15:30:59",
   "totalThor": 76,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
@@ -14,7 +14,7 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 19
+    "count": 21
   },
   {
     "id": "llm",
@@ -381,7 +381,7 @@ const MODELS = [
   {
     "id": "m-3167b03a",
     "group": "llm",
-    "featured": false,
+    "featured": true,
     "isNew": false,
     "name": "Qwen 3.8 Flash Next",
     "hw": "Thor",
@@ -1133,7 +1133,7 @@ const MODELS = [
   {
     "id": "m-5fb6cf06",
     "group": "video",
-    "featured": false,
+    "featured": true,
     "isNew": false,
     "name": "MiniMax H3",
     "hw": "Thor",

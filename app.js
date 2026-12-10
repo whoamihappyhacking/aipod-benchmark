@@ -405,10 +405,12 @@
 
   const SPARK_VS_DATA = [
     { k: '京东全新价 (RMB)', thor: '¥43,999（含微服 ¥48,399）', opp: '约 ¥45,000–¥52,000', bar: [88, 100], verdict: '同价甚至更优', vClass: 'win' },
-    { k: 'FP4 矩阵算力', thor: '2,070 TFLOPS', opp: '1,000 TOPS', bar: [100, 48], verdict: '算力翻倍 2.07×', vClass: 'crush' },
-    { k: 'Qwen 3.6 35B 实测', thor: 'Prefill 4,573 · 解码 139.3 TPS', opp: 'Prefill ~2,150 · 解码 ~92 TPS', bar: [100, 47], verdict: 'Prefill 快 2.1×', vClass: 'crush' },
-    { k: 'Qwen 3.8 27B 实测', thor: 'Prefill 3,204 · 8并发 725.1 TPS', opp: 'Prefill ~1,550 · 解码 ~120 TPS', bar: [100, 48], verdict: '8并发 725 TPS', vClass: 'crush' },
-    { k: '集群扩容与功耗', thor: '可扩 2×/4× · 40W–130W · 76 款一键装', opp: '128G 封顶 · ~170W · 需自配环境', bar: [76, 100], verdict: '可扩容更省电', vClass: 'win' }
+    { k: '核心架构与算力', thor: 'SM120 (GB300 同代) · 2,070 TFLOPS FP4 + MIG', opp: 'GB10 · 1,000 TOPS FP4', bar: [100, 48], verdict: '算力翻倍 2.07×', vClass: 'crush' },
+    { k: '专用硬件加速器', thor: '独立 PVA v3 + OFA 光流 + 双路 NVENC/NVDEC + VIC', opp: '无独立 PVA / OFA 视觉加速单元', bar: [100, 25], verdict: '全套专用硬件管线', vClass: 'crush' },
+    { k: 'Qwen 4 35B A3B', thor: 'Prefill 6,299 · 单流 277.1 · 12并发 502.5 TPS', opp: 'Prefill ~2,850 · 解码 ~95 TPS（X 博主 MAI）', bar: [100, 45], verdict: 'Prefill 快 2.2× / 解码 2.9×', vClass: 'crush' },
+    { k: 'Qwen 3.8 Flash Next', thor: 'Prefill 2,500 · 单流 161.1 · 8并发 315.6 TPS', opp: 'Prefill ~1,200 · 解码 ~98 TPS', bar: [100, 48], verdict: 'Prefill 快 2.1× / 视觉理解', vClass: 'crush' },
+    { k: 'MiniMax H3 视频', thor: '5s 64.9s / 10s 130.4s（硬件管线一键出片）', opp: '无开箱视频工作流 · 需自行适配编译', bar: [100, 20], verdict: '视频生成开箱即用', vClass: 'win' },
+    { k: '扩展与功耗', thor: '可扩 2×(256G)/4×(512G) · 40W–130W', opp: '单机 128G 封顶 · ~170W', bar: [76, 100], verdict: '可扩容更省电', vClass: 'win' }
   ];
 
   const M5U_VS_DATA = [
@@ -452,9 +454,9 @@
     `).join('');
 
     document.getElementById('sparkPkStrip').innerHTML = `
-      <div class="pk-box"><div class="pk-box-lbl">京东全新整机价 (128G)</div><div class="pk-box-vals num"><span class="pk-v-thor">¥43,999</span><span class="pk-v-opp">Spark ¥45,000–52,000</span></div></div>
-      <div class="pk-box"><div class="pk-box-lbl">FP4 矩阵算力 (TFLOPS)</div><div class="pk-box-vals num"><span class="pk-v-thor">2,070</span><span class="pk-v-opp">Spark 1,000 (差 2.07×)</span></div></div>
-      <div class="pk-box"><div class="pk-box-lbl">Qwen 3.6 35B Prefill</div><div class="pk-box-vals num"><span class="pk-v-thor">4,573 TPS</span><span class="pk-v-opp">Spark ~2,150 (快 2.1×)</span></div></div>
+      <div class="pk-box"><div class="pk-box-lbl">SM120 算力 (FP4 TFLOPS)</div><div class="pk-box-vals num"><span class="pk-v-thor">2,070</span><span class="pk-v-opp">Spark 1,000 (2.07×)</span></div></div>
+      <div class="pk-box"><div class="pk-box-lbl">Qwen 4 35B A3B Prefill</div><div class="pk-box-vals num"><span class="pk-v-thor">6,299 TPS</span><span class="pk-v-opp">Spark ~2,850 (快 2.2×)</span></div></div>
+      <div class="pk-box"><div class="pk-box-lbl">Qwen 3.8 Flash Next</div><div class="pk-box-vals num"><span class="pk-v-thor">2,500 TPS</span><span class="pk-v-opp">Spark ~1,200 (快 2.1×)</span></div></div>
     `;
 
     document.getElementById('m5uPkStrip').innerHTML = `
