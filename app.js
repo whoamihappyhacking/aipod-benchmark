@@ -398,38 +398,62 @@
       {
         id: 'q1',
         num: 'Q1',
-        title: '买回去不会配环境、不会用 Linux 怎么办？',
+        title: '不会配环境、不会用 Linux 怎么办？',
         open: true,
         html: `
-          <div class="flow-compare">
-            <div class="flow-lane">
-              <span class="flow-lane-tag">普通算力裸机（如 Spark）</span>
-              <div class="flow-steps">
-                <div class="flow-step"><div class="flow-step-ico">📦</div><div class="flow-step-txt">买回裸机</div></div>
-                <span class="flow-next">→</span>
-                <div class="flow-step"><div class="flow-step-ico">⚙️</div><div class="flow-step-txt">装驱动 / CUDA</div></div>
-                <span class="flow-next">→</span>
-                <div class="flow-step"><div class="flow-step-ico">🐍</div><div class="flow-step-txt">配 Python 环境</div></div>
-                <span class="flow-next">→</span>
-                <div class="flow-step fail"><div class="flow-step-ico">❌</div><div class="flow-step-txt">编译报错折腾 3 天</div></div>
+          <div class="dual-path">
+            <div class="path-box">
+              <div class="path-role">
+                <span class="path-role-tag">普通用户</span>
+                <span class="path-role-sub">不用碰 Linux · 不用移植模型</span>
+              </div>
+              <div class="path-headline">选好模型和软件，直接用</div>
+              <div class="path-eq">
+                <div class="eq-node">
+                  <div class="eq-node-title">选模型</div>
+                  <div class="eq-node-sub">Qwen 4 / DeepSeek</div>
+                </div>
+                <div class="eq-op">＋</div>
+                <div class="eq-node">
+                  <div class="eq-node-title">选软件</div>
+                  <div class="eq-node-sub">Codex / WorkBuddy / 小龙虾</div>
+                </div>
+                <div class="eq-op">＝</div>
+                <div class="eq-node result">
+                  <div class="eq-node-title">直接开用</div>
+                  <div class="eq-node-sub">零环境配置</div>
+                </div>
               </div>
             </div>
 
-            <div class="flow-lane win">
-              <span class="flow-lane-tag">懒猫算力舱 + 微服（3 步开箱即用）</span>
-              <div class="flow-steps">
-                <div class="flow-step"><div class="flow-step-ico">🔌</div><div class="flow-step-txt">1. 插电联网</div></div>
-                <span class="flow-next">→</span>
-                <div class="flow-step"><div class="flow-step-ico">🖱️</div><div class="flow-step-txt">2. 模型广场点一下卡片</div></div>
-                <span class="flow-next">→</span>
-                <div class="flow-step done"><div class="flow-step-ico">🚀</div><div class="flow-step-txt">3. 直接开始用</div></div>
+            <div class="path-box dev">
+              <div class="path-role">
+                <span class="path-role-tag">开发者</span>
+                <span class="path-role-sub">完全开放底层权限</span>
+              </div>
+              <div class="path-headline">懂 Linux？直接给你完整开发机</div>
+              <div class="path-eq">
+                <div class="eq-node">
+                  <div class="eq-node-title">SSH 直连</div>
+                  <div class="eq-node-sub">原生 Linux 环境</div>
+                </div>
+                <div class="eq-op">→</div>
+                <div class="eq-node">
+                  <div class="eq-node-title">充足算力</div>
+                  <div class="eq-node-sub">2,070T 全开放</div>
+                </div>
+                <div class="eq-op">＝</div>
+                <div class="eq-node result">
+                  <div class="eq-node-title">自由开发</div>
+                  <div class="eq-node-sub">完整主机控制权</div>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="qa-trust-bar">
-            <span>像手机装 App 一样简单</span>
-            <span>7 天无理由 ＋ 7×18h 工程师在线帮部署</span>
+            <span>普通人不用学 Linux · 开发者随便 SSH 折腾</span>
+            <span>7 天无理由 ＋ 7×18h 工程师在线协助</span>
           </div>
         `
       }
