@@ -357,64 +357,31 @@
     `;
   }
 
-  // ==================== 界面 3：极客湾胜负硬件规格表 ====================
-  const SPEC_BOARD_DATA = [
-    {
-      k: '官方参考价格',
-      thor: '1台 ¥43,999（含微服 ¥48,399）· 2台+微服 ¥92,398 · 4台集群+微服 ¥180,396',
-      spark: '1× 128G 约 $4,699–$6,950（约 ¥3.4万–¥5万）',
-      m5u: '1× 512G（1TB）官网 ¥172,999 起（顶配 ¥229,249）',
-      verdict: '512G 集群价同级',
-      vClass: 'win'
-    },
-    {
-      k: '32K 长文 Prefill',
-      thor: '1× 6,299 / 4× 12,965 TPS（2.5s 读代码库）',
-      spark: '1× ~2,300 TPS（受限于 1,000 TOPS）',
-      m5u: '1× ~1,600 TPS（80 核 GPU）',
-      verdict: 'Thor 领先 5.6–8.1×',
-      vClass: 'crush'
-    },
-    {
-      k: 'AI 矩阵算力',
-      thor: '1× 2,070 TFLOPS (FP4) · 4× 8,280 TFLOPS',
-      spark: '1× 1,000 TOPS (Sparse FP4)',
-      m5u: '1× 80 核 GPU（无原生 FP4 Tensor Core）',
-      verdict: 'Thor 单机即 2× Spark',
-      vClass: 'crush'
-    },
-    {
-      k: '多并发吞吐',
-      thor: '8 并发 725 TPS · 16 并发 353.1 TPS',
-      spark: '1× 支持 vLLM 批处理（128G 上限）',
-      m5u: '1× MLX 以单流为主，高并发掉速',
-      verdict: '团队并发 Thor 完胜',
-      vClass: 'crush'
-    },
-    {
-      k: '统一显存与扩展',
-      thor: '1× 128G → 2× 256G → 4× 512G（TP4）',
-      spark: '1× 128G 封顶',
-      m5u: '1× 最高 512G（1.2 TB/s 带宽）',
-      verdict: 'Thor 弹性扩展',
-      vClass: 'win'
-    },
-    {
-      k: '全栈生态',
-      thor: '原生 CUDA · 76 款开箱即用（含视频/语音/OCR）',
-      spark: '原生 CUDA（桌面开发机定位）',
-      m5u: 'Metal / MLX（前沿视频/语音缺适配）',
-      verdict: '原生 CUDA 完胜',
-      vClass: 'win'
-    },
-    {
-      k: '整机满载功耗',
-      thor: '1× 40W – 130W（静音桌面/机架）',
-      spark: '1× 约 170W',
-      m5u: '1× 约 270W',
-      verdict: 'Thor 更低功耗',
-      vClass: 'win'
-    }
+  // ==================== 界面 3：硬件规格与直播销售 4 大板块 ====================
+  const BUNDLE_PRICES = [
+    { name: '单台算力舱（不含微服）', price: '¥43,999', desc: '1× AGX Thor T5000 · 128GB 显存 · 2,070 TFLOPS' },
+    { name: '单台算力舱 + 懒猫微服', price: '¥48,399', desc: '1× 算力舱 + 1× 微服 · 开箱即用私有云 AI 超算' },
+    { name: '2 台算力舱 + 1 台微服', price: '¥92,398', desc: 'Thor×2 · 256GB 显存 · 解锁 1M 上下文与双机视频' },
+    { name: '4 台算力舱集群 + 1 台微服', price: '¥180,396', desc: 'Thor×4 TP4 · 512GB 显存 · 团队级 16 路高并发' }
+  ];
+
+  const SPARK_VS_DATA = [
+    { k: '官方价格', thor: '单台 ¥43,999（含微服 ¥48,399）', opp: '$4,699–$6,950 USD（国内含税约 ¥3.4万–¥5万）', verdict: '含微服一步到位', vClass: 'win' },
+    { k: 'AI 矩阵算力', thor: '2,070 TFLOPS (Sparse FP4)', opp: '1,000 TOPS (Sparse FP4)', verdict: '算力直接翻倍 (2.07×)', vClass: 'crush' },
+    { k: '统一显存 / 带宽', thor: '128 GB LPDDR5X · 273 GB/s', opp: '128 GB LPDDR5X · 273 GB/s', verdict: '同级高带宽', vClass: 'tie' },
+    { k: 'Qwen 3.6 35B 实测', thor: 'Prefill 4,573 TPS · 解码 139.3 TPS · 8并发 360.7', opp: 'Prefill ~2,150 TPS · 解码 ~92 TPS（X 博主 MAI 参考）', verdict: 'Prefill 快 2.1×', vClass: 'crush' },
+    { k: 'Qwen 3.8 27B 实测', thor: 'Prefill 3,204 TPS · 解码 202.6 TPS · 8并发 725.1', opp: 'Prefill ~1,550 TPS · 解码 ~120 TPS', verdict: '8并发 725 TPS', vClass: 'crush' },
+    { k: '集群扩容能力', thor: '支持 2 台 (256G) / 4 台 (512G) 弹性组网', opp: '单机 128G 封顶，无法跑 200G+ 满血模型', verdict: '支持平滑扩容', vClass: 'win' },
+    { k: '开箱生态与功耗', thor: '76 款模型商店一键装 · 40W–130W 低功耗', opp: '纯开发机需自行配环境 · ~170W', verdict: '开箱即用更省电', vClass: 'win' }
+  ];
+
+  const M5U_VS_DATA = [
+    { k: '512G 预算对比', thor: '4台集群 + 微服 ¥180,396（全套交付）', opp: '1× M5 Ultra 512G（1TB）官网 ¥172,999 起（顶配 ¥229,249）', verdict: '同预算多机集群', vClass: 'win' },
+    { k: '总算力与显存', thor: '512 GB · 8,280 TFLOPS (FP4) · 原生 FP8+MXFP4', opp: '512 GB · 80 核 GPU（无硬件 FP4/MXFP4）· 1.2 TB/s', verdict: 'Thor×4 矩阵算力完胜', vClass: 'crush' },
+    { k: 'DeepSeek V4.1 TP4', thor: '32K Prefill 12,965 TPS · TTFT 21.7ms · 220.3 TPS', opp: 'Prefill ~1,600 TPS · TTFT ~650ms · ~55 TPS（llama.cpp）', verdict: 'Prefill 快 8.1× / 首字快 30×', vClass: 'crush' },
+    { k: 'GLM 5.3 Flash TP4', thor: '32K Prefill 6,162 TPS（1M 仍达 3,082）· 115.8 TPS', opp: 'Prefill ~1,500 TPS · ~52 TPS', verdict: 'Prefill 快 4.1×', vClass: 'crush' },
+    { k: '团队高并发能力', thor: '8 并发 420.7 TPS · 16 并发 353.1 TPS（vLLM）', opp: '以单人桌面为主，高并发排队掉速严重', verdict: '研发团队多人共享', vClass: 'crush' },
+    { k: '全模态 CUDA 生态', thor: '76 款开箱即用：15s 视频 / 2K 生图 / 语音 / 百页 OCR', opp: 'Metal / llama.cpp 为主，前沿视频与语音生态缺适配', verdict: '原生 CUDA 全栈胜', vClass: 'win' }
   ];
 
   function renderHardware() {
@@ -434,21 +401,31 @@
           <div><div class="hw-stat-val">${t.vram}</div><div class="hw-stat-lbl">统一显存</div></div>
           <div><div class="hw-stat-val" style="color:var(--blue)">${t.tflops}</div><div class="hw-stat-lbl">FP4 AI 算力</div></div>
         </div>
-        <div style="font-size:13px;font-weight:600;color:var(--ink)">${t.models}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink)">${t.models}</div>
         <div style="font-size:12.5px;color:var(--ink-2)">${t.bestFor}</div>
         <div style="font-size:11.5px;color:var(--ink-3);margin-top:auto" class="num">POWER · ${t.tdp}</div>
       </div>
     `).join('');
 
-    document.getElementById('hwSpecBody').innerHTML = SPEC_BOARD_DATA.map(r => `
+    document.getElementById('bundleGrid').innerHTML = BUNDLE_PRICES.map(b => `
+      <div class="bundle-card">
+        <div class="bundle-name">${b.name}</div>
+        <div class="bundle-price num">${b.price}</div>
+        <div class="bundle-desc">${b.desc}</div>
+      </div>
+    `).join('');
+
+    const renderVs = (rows) => rows.map(r => `
       <div class="spec-row">
         <div class="spec-k">${r.k}</div>
         <div class="spec-thor num">${r.thor}</div>
-        <div class="spec-mac num">${r.spark}</div>
-        <div class="spec-mac num">${r.m5u}</div>
+        <div class="spec-mac num">${r.opp}</div>
         <span class="verdict ${r.vClass}">${r.verdict}</span>
       </div>
     `).join('');
+
+    document.getElementById('sparkVsBody').innerHTML = renderVs(SPARK_VS_DATA);
+    document.getElementById('m5uVsBody').innerHTML = renderVs(M5U_VS_DATA);
   }
 
   // ==================== 详情弹窗 ====================
@@ -462,16 +439,16 @@
       </div>
       <h3 style="font-size:20px;font-weight:700;margin-bottom:6px;padding-right:32px">${m.name}</h3>
       <div style="font-size:13px;color:var(--blue);font-weight:600;margin-bottom:16px">${hlText(m.quantLine)}</div>
-      <div style="background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:16px;font-size:13px;line-height:1.75;color:var(--ink-2)">
-        <div class="num" style="margin-bottom:8px;color:#fff"><b>资源需求：</b>显存 ${m.vram} · 磁盘 ${m.disk}</div>
+      <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:2px;padding:16px;font-size:13px;line-height:1.75;color:var(--ink-2)">
+        <div class="num" style="margin-bottom:8px;color:var(--ink)"><b>资源需求：</b>显存 ${m.vram} · 磁盘 ${m.disk}</div>
         <div class="num"><b>原始实测（懒猫微服实测）：</b>${m.raw}</div>
       </div>
       ${m.llm ? `
         <div style="margin-top:12px;font-size:12px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 12px">
-          <span>Mac Studio 对照来源：</span>
-          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">llama.cpp #4167 ↗</a>
-          <a class="source-link" href="https://github.com/ml-explore/mlx-lm" target="_blank" rel="noopener noreferrer">Apple MLX-LM ↗</a>
-          <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Apple 官方规格 ↗</a>
+          <span>竞品参考来源：</span>
+          <a class="source-link" href="https://x.com" target="_blank" rel="noopener noreferrer">DGX Spark · X 博主 MAI 实测参考 ↗</a>
+          <a class="source-link" href="https://github.com/ggml-org/llama.cpp/discussions/4167" target="_blank" rel="noopener noreferrer">M5 Ultra · llama.cpp #4167 ↗</a>
+          <a class="source-link" href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio 官方规格 ↗</a>
         </div>
       ` : ''}
     `;
