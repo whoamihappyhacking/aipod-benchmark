@@ -393,13 +393,14 @@
   document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') e.target.classList.remove('open'); });
   document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderCards(); });
 
+  let activeQa = 'q1';
+
   function renderQA() {
     const qaData = [
       {
         id: 'q1',
         num: 'Q1',
-        title: '不会配环境、不会用 Linux 怎么办？',
-        open: true,
+        title: '不会配环境 / 不会 Linux？',
         html: `
           <div class="dual-path">
             <div class="path-box">
@@ -436,8 +437,7 @@
       {
         id: 'q2',
         num: 'Q2',
-        title: '为什么建议「算力舱 + 微服」一起买？',
-        open: false,
+        title: '为什么建议「算力舱 + 微服」？',
         html: `
           <div class="dual-path">
             <div class="path-box warn">
@@ -467,26 +467,57 @@
             <span>换全套 AI 控制台 ＋ 7 盘位私有云</span>
           </div>
         `
+      },
+      {
+        id: 'q3',
+        num: 'Q3',
+        title: '买硬件 vs 充云端 API 哪个划算？',
+        html: `
+          <div class="dual-path">
+            <div class="path-box warn">
+              <span class="path-role-tag">充云端 API / 积分</span>
+              <div class="path-headline">年年交费 · 数据还要上传</div>
+              <div class="path-eq">
+                <div class="eq-node"><div class="eq-node-title">按 Token 计费</div></div>
+                <span class="eq-op">＋</span>
+                <div class="eq-node"><div class="eq-node-title">视频按条扣积分</div></div>
+                <span class="eq-op">＝</span>
+                <div class="eq-node result"><div class="eq-node-title">无底洞账单</div></div>
+              </div>
+            </div>
+
+            <div class="path-box">
+              <span class="path-role-tag">买断算力舱 ＋ 微服</span>
+              <div class="path-headline">24h 无限跑 · 数据不出内网</div>
+              <div class="split-stack">
+                <div class="split-bar gpu">每天 2,787 条视频 / 26,181 张图<span>0 积分成本</span></div>
+                <div class="split-bar nas">源码 · 合同 · 客户资料<span>100% 本地私有</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-trust-bar">
+            <span>一次投入用多年</span>
+            <span>数据物理隔离 · 团队无限调用</span>
+          </div>
+        `
       }
     ];
 
-    const list = document.getElementById('qaList');
-    list.innerHTML = qaData.map(q => `
-      <div class="qa-item ${q.open ? 'open' : ''}" data-qa="${q.id}">
-        <button class="qa-q" type="button">
-          <div class="qa-q-left">
-            <span class="qa-num">${q.num}</span>
-            <span class="qa-title">${q.title}</span>
-          </div>
-          <span class="qa-arrow">▾</span>
-        </button>
-        <div class="qa-body">${q.html}</div>
-      </div>
+    document.getElementById('qaTabs').innerHTML = qaData.map(q => `
+      <button class="qa-tab ${activeQa === q.id ? 'active' : ''}" data-qa="${q.id}" type="button">
+        <span class="qa-num">${q.num}</span>
+        <div class="qa-title">${q.title}</div>
+      </button>
     `).join('');
 
-    list.querySelectorAll('.qa-q').forEach(btn => {
+    const cur = qaData.find(x => x.id === activeQa) || qaData[0];
+    document.getElementById('qaStage').innerHTML = cur.html;
+
+    document.querySelectorAll('#qaTabs .qa-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        btn.closest('.qa-item').classList.toggle('open');
+        activeQa = btn.dataset.qa;
+        renderQA();
       });
     });
   }

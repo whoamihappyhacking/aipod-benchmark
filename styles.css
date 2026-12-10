@@ -296,53 +296,58 @@ body {
 .bundle-specs { font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
 .bundle-card.hot .bundle-specs { color: rgba(255,255,255,0.9); }
 
-/* ==================== 7. 直播 Q&A 一图看懂（超大字 · 极简 · 零小字） ==================== */
-.qa-list { display: flex; flex-direction: column; gap: 18px; }
+/* ==================== 7. 直播 Q&A 巨幕舞台（顶部问题卡 + 下方单一大图解） ==================== */
+.qa-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
 
-.qa-item {
+.qa-tab {
   background: #fff;
   border: 2px solid var(--line-strong);
+  border-top: 4px solid var(--line-strong);
   border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.qa-item.open { border-color: var(--blue); box-shadow: 0 12px 32px rgba(0, 102, 255, 0.1); }
-
-.qa-q {
-  width: 100%;
-  background: transparent;
-  border: none;
-  padding: 26px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  cursor: pointer;
+  padding: 18px 20px;
   text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.15s;
 }
 
-.qa-q-left { display: flex; align-items: center; gap: 16px; }
+.qa-tab:hover { border-color: var(--blue); }
+
+.qa-tab.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  border-top-color: var(--amber);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 102, 255, 0.2);
+}
+
 .qa-num {
   font-family: "SF Mono", ui-monospace, monospace;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 900;
-  background: var(--blue-soft);
   color: var(--blue);
-  padding: 6px 14px;
-  border-radius: 3px;
 }
-.qa-item.open .qa-num { background: var(--blue); color: #fff; }
-.qa-title { font-size: 24px; font-weight: 900; color: var(--ink); line-height: 1.25; }
-.qa-arrow { font-size: 22px; font-weight: 900; color: var(--ink-3); transition: transform 0.2s; }
-.qa-item.open .qa-arrow { transform: rotate(180deg); color: var(--blue); }
 
-.qa-body {
-  display: none;
-  padding: 0 28px 30px;
-  border-top: 1px solid var(--line);
-  background: var(--surface-2);
+.qa-tab.active .qa-num { color: var(--amber); }
+
+.qa-title { font-size: 19px; font-weight: 900; color: var(--ink); line-height: 1.25; }
+.qa-tab.active .qa-title { color: #fff; }
+
+.qa-stage {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 8px 28px rgba(11, 18, 32, 0.06);
 }
-.qa-item.open .qa-body { display: block; padding-top: 28px; }
 
 /* 极简大图解（大字 + 大留白） */
 .dual-path {
@@ -477,6 +482,6 @@ body {
 
 @media (max-width: 960px) {
   .nav-links { display: none; }
-  .hero-kpis, .cap-strip, .arch-2col, .arch-tags, .pk-nav-grid, .accel-grid, .bundle-grid, .col-charts-3, .dual-path { grid-template-columns: 1fr; }
+  .hero-kpis, .cap-strip, .arch-2col, .arch-tags, .pk-nav-grid, .accel-grid, .bundle-grid, .col-charts-3, .dual-path, .qa-tabs { grid-template-columns: 1fr; }
   .path-eq { flex-direction: column; }
 }
