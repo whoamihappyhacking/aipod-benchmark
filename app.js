@@ -225,24 +225,24 @@
       `;
     } else if (sparkState.point === 'accel') {
       stage.innerHTML = `
-        <div class="stage-head"><div class="stage-title">独享全套专用硬件加速单元</div><span class="stage-badge">Spark 缺失</span></div>
+        <div class="stage-head"><div class="stage-title">模型推理专用加速单元 (SM120)</div><span class="stage-badge">大模型算子专精</span></div>
         <div class="accel-grid">
           <div class="accel-col thor-col">
-            <div class="accel-col-title">1× 雷神索尔 T5000</div>
+            <div class="accel-col-title">1× 雷神索尔 T5000 (SM120)</div>
             <div class="accel-chips">
-              <div class="accel-chip">PVA v3 视觉加速器<span>✓ 独立</span></div>
-              <div class="accel-chip">OFA 光流加速器<span>✓ 独立</span></div>
-              <div class="accel-chip">双路 NVENC + NVDEC<span>✓ 硬编解</span></div>
-              <div class="accel-chip">VIC 图像合成器<span>✓ 独立</span></div>
+              <div class="accel-chip">第 5 代 Tensor Core (TC Gen5)<span>2,070T · MXFP4/FP8</span></div>
+              <div class="accel-chip">Transformer Engine Gen2<span>✓ 动态精度加速</span></div>
+              <div class="accel-chip">TMA 张量内存加速器<span>✓ 异步零等待搬运</span></div>
+              <div class="accel-chip">MIG 多实例硬件隔离<span>✓ 并发稳不掉速</span></div>
             </div>
           </div>
           <div class="accel-col">
-            <div class="accel-col-title">1× DGX Spark</div>
+            <div class="accel-col-title">1× DGX Spark (GB10)</div>
             <div class="accel-chips">
-              <div class="accel-chip missing">PVA 视觉加速器<span>✕ 无</span></div>
-              <div class="accel-chip missing">OFA 光流加速器<span>✕ 无</span></div>
-              <div class="accel-chip missing">双路多流视频硬解<span>✕ 受限</span></div>
-              <div class="accel-chip missing">模型广场一键装<span>✕ 无</span></div>
+              <div class="accel-chip" style="border-left-color:var(--spark-top)">FP4 计算吞吐<span>1,000T (仅一半)</span></div>
+              <div class="accel-chip missing">专项算子编译优化<span>✕ 裸机通用栈</span></div>
+              <div class="accel-chip missing">MIG 多实例切分<span>✕ 受限</span></div>
+              <div class="accel-chip missing">模型广场一键部署<span>✕ 无</span></div>
             </div>
           </div>
         </div>
