@@ -403,57 +403,68 @@
         html: `
           <div class="dual-path">
             <div class="path-box">
-              <div class="path-role">
-                <span class="path-role-tag">普通用户</span>
-                <span class="path-role-sub">不用碰 Linux · 不用移植模型</span>
-              </div>
-              <div class="path-headline">选好模型和软件，直接用</div>
+              <span class="path-role-tag">普通用户 · 不用学 Linux</span>
+              <div class="path-headline">选模型 ＋ 选软件 ＝ 直接用</div>
               <div class="path-eq">
-                <div class="eq-node">
-                  <div class="eq-node-title">选模型</div>
-                  <div class="eq-node-sub">Qwen 4 / DeepSeek</div>
-                </div>
-                <div class="eq-op">＋</div>
-                <div class="eq-node">
-                  <div class="eq-node-title">选软件</div>
-                  <div class="eq-node-sub">Codex / WorkBuddy / 小龙虾</div>
-                </div>
-                <div class="eq-op">＝</div>
-                <div class="eq-node result">
-                  <div class="eq-node-title">直接开用</div>
-                  <div class="eq-node-sub">零环境配置</div>
-                </div>
+                <div class="eq-node"><div class="eq-node-title">Qwen 4 等模型</div></div>
+                <span class="eq-op">＋</span>
+                <div class="eq-node"><div class="eq-node-title">Codex / 小龙虾</div></div>
+                <span class="eq-op">＝</span>
+                <div class="eq-node result"><div class="eq-node-title">直接用</div></div>
               </div>
             </div>
 
             <div class="path-box dev">
-              <div class="path-role">
-                <span class="path-role-tag">开发者</span>
-                <span class="path-role-sub">完全开放底层权限</span>
-              </div>
-              <div class="path-headline">懂 Linux？直接给你完整开发机</div>
+              <span class="path-role-tag">开发者 · 完全开放</span>
+              <div class="path-headline">懂 Linux？给完整开发机</div>
               <div class="path-eq">
-                <div class="eq-node">
-                  <div class="eq-node-title">SSH 直连</div>
-                  <div class="eq-node-sub">原生 Linux 环境</div>
-                </div>
-                <div class="eq-op">→</div>
-                <div class="eq-node">
-                  <div class="eq-node-title">充足算力</div>
-                  <div class="eq-node-sub">2,070T 全开放</div>
-                </div>
-                <div class="eq-op">＝</div>
-                <div class="eq-node result">
-                  <div class="eq-node-title">自由开发</div>
-                  <div class="eq-node-sub">完整主机控制权</div>
-                </div>
+                <div class="eq-node"><div class="eq-node-title">SSH 直连</div></div>
+                <span class="eq-op">→</span>
+                <div class="eq-node"><div class="eq-node-title">2,070T 算力</div></div>
+                <span class="eq-op">＝</span>
+                <div class="eq-node result"><div class="eq-node-title">自由开发</div></div>
               </div>
             </div>
           </div>
 
           <div class="qa-trust-bar">
-            <span>普通人不用学 Linux · 开发者随便 SSH 折腾</span>
-            <span>7 天无理由 ＋ 7×18h 工程师在线协助</span>
+            <span>不用移植模型 · 零配置</span>
+            <span>7 天无理由 ＋ 7×18h 工程师远程协助</span>
+          </div>
+        `
+      },
+      {
+        id: 'q2',
+        num: 'Q2',
+        title: '为什么建议「算力舱 + 微服」一起买？',
+        open: false,
+        html: `
+          <div class="dual-path">
+            <div class="path-box warn">
+              <span class="path-role-tag">只买 1 台裸算力机</span>
+              <div class="path-headline">全部挤在一起抢资源</div>
+              <div class="path-eq">
+                <div class="eq-node"><div class="eq-node-title">99% GPU 推理</div></div>
+                <span class="eq-op">＋</span>
+                <div class="eq-node"><div class="eq-node-title">网关 / Agent / NAS</div></div>
+                <span class="eq-op">＝</span>
+                <div class="eq-node result"><div class="eq-node-title">互相拖慢</div></div>
+              </div>
+            </div>
+
+            <div class="path-box">
+              <span class="path-role-tag">算力舱 ＋ 懒猫微服</span>
+              <div class="path-headline">双机分工 · 互不干扰</div>
+              <div class="split-stack">
+                <div class="split-bar gpu">算力舱 T5000<span>99% GPU 专攻推理</span></div>
+                <div class="split-bar nas">微服 1350H · 7盘位<span>模型广场 · 网关 · Agent · NAS</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-trust-bar">
+            <span>只加 ¥4,400</span>
+            <span>换全套 AI 控制台 ＋ 7 盘位私有云</span>
           </div>
         `
       }
