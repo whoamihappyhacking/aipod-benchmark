@@ -367,12 +367,12 @@
   const BUNDLE_PRICES = [
     {
       name: '单台算力舱（不含微服）',
-      badge: '1× Thor',
+      badge: '1× 纯算力机',
       price: '¥43,999',
       vram: '128 GB',
       tflops: '2,070 TFLOPS',
-      tdp: '40–130 W',
-      desc: '已有懒猫微服用户直接加购，单机畅跑 50+ 主流模型。'
+      disk: '1TB (2×M.2)',
+      desc: '纯 GPU 算力节点（无模型广场平台），适合已有微服的用户直接扩充算力。'
     },
     {
       name: '单台算力舱 + 懒猫微服',
@@ -380,8 +380,8 @@
       price: '¥48,399',
       vram: '128 GB',
       tflops: '2,070 TFLOPS',
-      tdp: '40–130 W',
-      desc: '个人极客与工作室一步到位，插电联网即享私有 AI 超算。'
+      disk: '1T + 2.5T(7盘位)',
+      desc: '解锁模型广场一键部署、AI 网关、Agent 与私有云 NAS，开箱即用。'
     },
     {
       name: '2 台算力舱 + 1 台微服',
@@ -389,8 +389,8 @@
       price: '¥92,398',
       vram: '256 GB',
       tflops: '4,140 TFLOPS',
-      tdp: '双机互联',
-      desc: '解锁 DeepSeek V4.1 / GLM 5.3 1M 上下文与双机视频生成。'
+      disk: '2×1T + 2.5T',
+      desc: '解锁 DeepSeek V4.1 / GLM 5.3 1M 上下文与双机视频生成，算力相当于 4 台 Spark。'
     },
     {
       name: '4 台算力舱集群 + 1 台微服',
@@ -398,8 +398,8 @@
       price: '¥180,396',
       vram: '512 GB',
       tflops: '8,280 TFLOPS',
-      tdp: '四机 TP4',
-      desc: '研发团队满血引擎，32K Prefill 12,965 TPS，支持 16 路并发。'
+      disk: '4×1T + 2.5T',
+      desc: '512G 满血企业集群（算力相当于 8 台 Spark），32K Prefill 12,965 TPS，16 路并发。'
     }
   ];
 
@@ -407,17 +407,17 @@
   const m5uState   = { point: 'price', model: 'ds' };
 
   const SPARK_POINTS = [
-    { id: 'price', num: '01 / 价格优势', title: '价格更划算', sub: '¥43,999 起 · 比京东全新 Spark 更香' },
-    { id: 'perf',  num: '02 / 算力翻倍', title: '性能直接翻倍', sub: 'SM120 2,070 TFLOPS vs 1,000 TOPS' },
-    { id: 'accel', num: '03 / 硬件独占', title: '独享专用加速单元', sub: 'PVA v3 + OFA 光流 + 双路编解码' },
-    { id: 'speed', num: '04 / 实测速度', title: '实测模型部署更快', sub: 'Qwen 4 · Qwen 3.8 Flash Next · MiniMax H3' }
+    { id: 'price', num: '01 / 告别网红溢价', title: '价格更划算', sub: 'Spark 涨价到 ¥4.5–5.2万，我们反只要 ¥43,999' },
+    { id: 'perf',  num: '02 / 1台顶2台', title: '性能直接翻倍', sub: 'SM120 2,070 TFLOPS vs 1,000 TOPS (2.07×)' },
+    { id: 'accel', num: '03 / 硬件独占', title: '独享专用加速单元', sub: 'PVA v3 + OFA 光流 + 双路 NVENC/NVDEC + VIC' },
+    { id: 'speed', num: '04 / 算子优化实测', title: '实测部署更快', sub: 'Qwen 4 · Qwen 3.8 Flash Next · MiniMax H3' }
   ];
 
   const M5U_POINTS = [
-    { id: 'price', num: '01 / 同预算', title: '同预算四机集群', sub: '¥180,396 全套 vs ¥172,999 起' },
-    { id: 'perf',  num: '02 / 矩阵算力', title: 'FP4 算力绝对领先', sub: '8,280 TFLOPS · 原生 FP8+MXFP4' },
-    { id: 'speed', num: '03 / 实测碾压', title: '32K Prefill 快 8.1×', sub: 'DeepSeek V4.1 TP4 · GLM 5.3 TP4' },
-    { id: 'team',  num: '04 / 并发与生态', title: '团队并发与 CUDA', sub: '16 路并发 · 76 款全模态开箱即用' }
+    { id: 'price', num: '01 / 同预算四机', title: '同价买 4 台集群', sub: '¥180,396 全套交付 = 8 台 Spark 算力' },
+    { id: 'perf',  num: '02 / 算力碾压', title: '8,280T vs 1,600 级', sub: '原生 FP8 + MXFP4 · 苹果无硬件 FP4' },
+    { id: 'speed', num: '03 / 满血模型实测', title: '32K Prefill 快 8.1×', sub: 'DeepSeek V4.1 TP4 · GLM 5.3 Flash TP4' },
+    { id: 'team',  num: '04 / 企业级护航', title: '团队并发 + 工程师', sub: '8–16 路并发 · 开箱即用 · 7×18h 远程协助' }
   ];
 
   function renderSparkStage() {
@@ -667,11 +667,31 @@
         <div class="bundle-specs num">
           <div><div class="bundle-spec-val">${b.vram}</div><div class="bundle-spec-lbl">统一显存</div></div>
           <div><div class="bundle-spec-val" style="color:var(--blue)">${b.tflops}</div><div class="bundle-spec-lbl">FP4 算力</div></div>
-          <div><div class="bundle-spec-val">${b.tdp}</div><div class="bundle-spec-lbl">形态功耗</div></div>
+          <div><div class="bundle-spec-val">${b.disk}</div><div class="bundle-spec-lbl">内置存储</div></div>
         </div>
         <div class="bundle-desc">${b.desc}</div>
       </div>
     `).join('');
+
+    document.getElementById('archStrip').innerHTML = `
+      <div class="arch-card">
+        <div class="arch-title">为什么强烈建议「算力舱 + 懒猫微服」配套购买？</div>
+        <div class="arch-list">
+          <div class="arch-item"><b>算力舱专注 99% 满载推理</b>大模型推理时 GPU 跑满 99%，内置 1TB NVMe 固态（2 个 M.2 槽位），只干最重的计算。</div>
+          <div class="arch-item"><b>微服承担控制台与生态底座</b>i5-1350H (12核16线程) + 16G DDR5，专跑模型广场一键部署、AI 网关、Harness、Agent 与 NAS。</div>
+          <div class="arch-item"><b>7 盘位海量扩展不抢资源</b>微服含 512G 系统盘 + 2TB 数据盘，额外富余 3 个 M.2 NVMe + 2 个 2.5 寸 SATA 3.0 盘位。</div>
+          <div class="arch-item"><b>专项算子编译 + 一键部署</b>针对 Thor T5000 底层算子深度编译优化，模型广场点一下卡片即可部署，免去配环境折腾。</div>
+        </div>
+      </div>
+      <div class="arch-card service">
+        <div class="arch-title">企业级交付与售后保障（省心省时间）</div>
+        <div class="service-badges">
+          <div class="service-pill">退换货保障<span>7 天无理由</span></div>
+          <div class="service-pill">工程师在线远程协助部署<span>7×18 小时</span></div>
+          <div class="service-pill">企业/高管专属省心体验<span>开箱即用</span></div>
+        </div>
+      </div>
+    `;
 
     renderSparkStage();
     renderM5uStage();
