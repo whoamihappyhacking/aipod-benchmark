@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>懒猫微服 AI 算力舱 · AGX Thor T5000</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-20" />
+  <link rel="stylesheet" href="styles.css?v=20261210-21" />
 </head>
 <body>
   <header class="topbar">
@@ -23,6 +23,7 @@
         <a href="#pk-m5u">PK M5 Ultra</a>
         <a href="#qa-visual">Q&amp;A 图解</a>
         <a href="#pricing" class="nav-cta">套餐报价</a>
+        <button type="button" class="cam-toggle-btn" id="camToggleBtn">开启主播镜头</button>
       </div>
     </div>
   </header>
@@ -170,6 +171,21 @@
     </div>
   </section>
 
+  <!-- 直播悬浮摄像头（默认隐藏，点击顶部“开启主播镜头”启动） -->
+  <div class="cam-dock" id="camDock">
+    <div class="cam-head" id="camDragHandle">
+      <span class="cam-live-dot"><i></i>主播镜头（可拖拽）</span>
+      <div class="cam-ctrls">
+        <button type="button" class="cam-ctrl" id="camSizeBtn">放大</button>
+        <button type="button" class="cam-ctrl" id="camMirrorBtn">镜像</button>
+        <button type="button" class="cam-ctrl" id="camCloseBtn">×</button>
+      </div>
+    </div>
+    <div class="cam-video-wrap">
+      <video id="camVideo" class="mirror" autoplay playsinline muted></video>
+    </div>
+  </div>
+
   <div class="modal-bg" id="modalBg">
     <div class="modal-card">
       <button class="modal-x" id="modalClose">×</button>
@@ -177,7 +193,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261210-20"></script>
-  <script src="app.js?v=20261210-20"></script>
+  <script src="data.js?v=20261210-21"></script>
+  <script src="app.js?v=20261210-21"></script>
 </body>
 </html>

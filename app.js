@@ -61,7 +61,76 @@
       btn.addEventListener('click', () => {
         state.tab = btn.dataset.tab;
         state.limit = 4;
-        renderFilterPills();
+        // ==================== 直播悬浮摄像头 ====================
+  let camStream = null;
+  const camDock = document.getElementById('camDock');
+  const camVideo = document.getElementById('camVideo');
+  const camToggleBtn = document.getElementById('camToggleBtn');
+
+  async function startCam() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('当前浏览器不支持摄像头调用，请使用 HTTPS 打开的 Safari 或 Chrome。');
+      return;
+    }
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
+        audio: false
+      });
+      camVideo.srcObject = camStream;
+      camDock.classList.add('show');
+      camToggleBtn.classList.add('on');
+      camToggleBtn.textContent = '关闭镜头';
+    } catch (err) {
+      alert('未能开启摄像头，请检查浏览器摄像头权限：' + err.message);
+    }
+  }
+
+  function stopCam() {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+    camVideo.srcObject = null;
+    camDock.classList.remove('show');
+    camToggleBtn.classList.remove('on');
+    camToggleBtn.textContent = '开启主播镜头';
+  }
+
+  camToggleBtn.addEventListener('click', () => (camStream ? stopCam() : startCam()));
+  document.getElementById('camCloseBtn').addEventListener('click', stopCam);
+  document.getElementById('camMirrorBtn').addEventListener('click', () => camVideo.classList.toggle('mirror'));
+  document.getElementById('camSizeBtn').addEventListener('click', (e) => {
+    const big = camDock.classList.toggle('large');
+    e.target.textContent = big ? '标准' : '放大';
+  });
+
+  // 拖拽悬浮窗
+  (function enableDrag() {
+    const handle = document.getElementById('camDragHandle');
+    let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+    handle.addEventListener('mousedown', (e) => {
+      if (e.target.closest('button')) return;
+      dragging = true;
+      const rect = camDock.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      origLeft = rect.left;
+      origTop = rect.top;
+      camDock.style.right = 'auto';
+      camDock.style.bottom = 'auto';
+      camDock.style.left = origLeft + 'px';
+      camDock.style.top = origTop + 'px';
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      camDock.style.left = Math.max(0, Math.min(window.innerWidth - camDock.offsetWidth, origLeft + e.clientX - startX)) + 'px';
+      camDock.style.top = Math.max(0, Math.min(window.innerHeight - camDock.offsetHeight, origTop + e.clientY - startY)) + 'px';
+    });
+    window.addEventListener('mouseup', () => { dragging = false; });
+  })();
+
+  renderFilterPills();
         renderCards();
       });
     });
@@ -521,6 +590,75 @@
       });
     });
   }
+
+  // ==================== 直播悬浮摄像头 ====================
+  let camStream = null;
+  const camDock = document.getElementById('camDock');
+  const camVideo = document.getElementById('camVideo');
+  const camToggleBtn = document.getElementById('camToggleBtn');
+
+  async function startCam() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('当前浏览器不支持摄像头调用，请使用 HTTPS 打开的 Safari 或 Chrome。');
+      return;
+    }
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
+        audio: false
+      });
+      camVideo.srcObject = camStream;
+      camDock.classList.add('show');
+      camToggleBtn.classList.add('on');
+      camToggleBtn.textContent = '关闭镜头';
+    } catch (err) {
+      alert('未能开启摄像头，请检查浏览器摄像头权限：' + err.message);
+    }
+  }
+
+  function stopCam() {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+    camVideo.srcObject = null;
+    camDock.classList.remove('show');
+    camToggleBtn.classList.remove('on');
+    camToggleBtn.textContent = '开启主播镜头';
+  }
+
+  camToggleBtn.addEventListener('click', () => (camStream ? stopCam() : startCam()));
+  document.getElementById('camCloseBtn').addEventListener('click', stopCam);
+  document.getElementById('camMirrorBtn').addEventListener('click', () => camVideo.classList.toggle('mirror'));
+  document.getElementById('camSizeBtn').addEventListener('click', (e) => {
+    const big = camDock.classList.toggle('large');
+    e.target.textContent = big ? '标准' : '放大';
+  });
+
+  // 拖拽悬浮窗
+  (function enableDrag() {
+    const handle = document.getElementById('camDragHandle');
+    let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+    handle.addEventListener('mousedown', (e) => {
+      if (e.target.closest('button')) return;
+      dragging = true;
+      const rect = camDock.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      origLeft = rect.left;
+      origTop = rect.top;
+      camDock.style.right = 'auto';
+      camDock.style.bottom = 'auto';
+      camDock.style.left = origLeft + 'px';
+      camDock.style.top = origTop + 'px';
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      camDock.style.left = Math.max(0, Math.min(window.innerWidth - camDock.offsetWidth, origLeft + e.clientX - startX)) + 'px';
+      camDock.style.top = Math.max(0, Math.min(window.innerHeight - camDock.offsetHeight, origTop + e.clientY - startY)) + 'px';
+    });
+    window.addEventListener('mouseup', () => { dragging = false; });
+  })();
 
   renderFilterPills();
   renderCards();
