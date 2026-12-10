@@ -46,37 +46,43 @@
     return '1× Thor';
   }
 
+  function sparkCountLabel(hw) {
+    if (hw === 'Thor×4') return '4× Spark';
+    if (hw === 'Thor×2') return '2× Spark';
+    return '1× Spark';
+  }
+
   function modelIconSvg(m) {
     const n = m.name.toLowerCase();
-    // DeepSeek: 鲸鱼/几何波纹
-    if (n.includes('deepseek')) {
-      return '<svg viewBox="0 0 24 24"><path d="M3 14c3-5 8-7 14-5 2 .7 3.5 2 4 4-2 1-4.5 1-6.5.2C12 12.2 9 13 6 16c-1.5 1.5-2.5 1-3-2Z"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/></svg>';
-    }
-    // Qwen / 通义千问: 星芒/棱镜
-    if (n.includes('qwen')) {
-      return '<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6Z"/></svg>';
-    }
-    // GLM / 智谱: 六边形晶体
-    if (n.includes('glm')) {
-      return '<svg viewBox="0 0 24 24"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/><path d="M12 2v20M4 7l8 5 8-5"/></svg>';
-    }
-    // 视频生成
+    const img = (file, alt) => `<img src="icons/${file}" alt="${alt}" loading="lazy" />`;
+
+    if (n.includes('deepseek')) return img('deepseek-color.svg', 'DeepSeek');
+    if (n.includes('qwen')) return img('qwen-color.svg', 'Qwen');
+    if (n.includes('glm')) return img('zhipu-color.svg', 'GLM');
+    if (n.includes('gemma')) return img('gemma-color.svg', 'Gemma');
+    if (n.includes('nemotron')) return img('nvidia-color.svg', 'NVIDIA');
+    if (n.includes('minimax')) return img('minimax-color.svg', 'MiniMax');
+    if (n.includes('pika')) return img('pika.svg', 'Pika');
+    if (n.includes('whisper')) return img('openai.svg', 'OpenAI Whisper');
+    if (n.includes('hy4') || n.includes('hy-')) return img('hunyuan-color.svg', 'Hunyuan');
+    if (n.includes('cohere')) return img('cohere-color.svg', 'Cohere');
+    if (n.includes('ernie') || n.includes('pp-')) return img('baidu-color.svg', 'Baidu');
+    if (n.includes('fun-') || n.includes('paraformer') || n.includes('sensevoice')) return img('alibabacloud-color.svg', 'Alibaba');
+    if (n.includes('demucs') || n.includes('wav2vec')) return img('meta-color.svg', 'Meta');
+    if (n.includes('clipstral')) return img('mistral-color.svg', 'Mistral');
+
     if (m.group === 'video') {
       return '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3Z"/></svg>';
     }
-    // 图像生成
     if (m.group === 'image') {
       return '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21"/></svg>';
     }
-    // 语音与翻译
     if (m.group === 'audio') {
       return '<svg viewBox="0 0 24 24"><path d="M4 12v-1m4 4V9m4 8V7m4 6v-2m4 4V9"/></svg>';
     }
-    // OCR 与向量检索
     if (m.group === 'ocr_rag') {
       return '<svg viewBox="0 0 24 24"><path d="M4 7V4h3M17 4h3v3M4 17v3h3M17 20h3v-3"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>';
     }
-    // 其他 LLM (Gemma / Nemotron / Flint / Hy4 / Inkling / MiniCPM)
     return '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4M18 9h4m-4 6h4"/></svg>';
   }
 
@@ -124,7 +130,7 @@
         </div>
         <div class="col-labels">
           <span class="col-lbl thor">${hwCountLabel(hw)}</span>
-          <span class="col-lbl">1× Spark</span>
+          <span class="col-lbl">${sparkCountLabel(hw)}</span>
           <span class="col-lbl">1× M5 Ultra</span>
         </div>
         <div class="col-sub">
