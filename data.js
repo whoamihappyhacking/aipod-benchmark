@@ -1,11 +1,11 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.486 (2026-12-09 03:00:10) · 同步时间: 2026-12-10 15:04:39
+// 版本: AI Pod v2.3.486 (2026-12-09 03:00:10) · 同步时间: 2026-12-10 15:08:40
 
 const SYNC_META = {
   "appVersion": "2.3.486",
   "appUpdatedAt": "2026-12-09 03:00:10",
-  "syncedAt": "2026-12-10 15:04:39",
+  "syncedAt": "2026-12-10 15:08:40",
   "totalThor": 76,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
@@ -2586,14 +2586,14 @@ const QUANT_CODE_REPO = [
     "highlight": true
   },
   {
-    "name": "DGX Spark（GB10 128G 参考）",
+    "name": "1× DGX Spark（GB10 128G 参考）",
     "prefill": "~2,300 TPS",
     "sec": 14.2,
     "ctx": "1,000 TOPS FP4 · 273 GB/s",
     "isSpark": true
   },
   {
-    "name": "Mac Studio M5 Ultra（参考）",
+    "name": "1× Mac Studio M5 Ultra（512G 参考）",
     "prefill": "~1,600 TPS",
     "sec": 20.5,
     "ctx": "80 核 GPU Neural Accelerator",
@@ -2604,28 +2604,34 @@ const QUANT_CODE_REPO = [
 const HW_TIERS = [
   {
     "name": "AGX Thor 单机版",
-    "badge": "桌面旗舰",
+    "badge": "1× 桌面旗舰",
     "vram": "128 GB",
     "tflops": "2,070 TFLOPS",
     "tdp": "40–130 W",
+    "price": "¥43,999",
+    "priceSub": "含微服 ¥48,399",
     "models": "支持 66 款单机模型",
     "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
     "name": "AGX Thor×2 双机版",
-    "badge": "百万上下文",
+    "badge": "2× 百万上下文",
     "vram": "256 GB",
     "tflops": "4,140 TFLOPS",
     "tdp": "双机协同",
+    "price": "¥92,398",
+    "priceSub": "2台算力舱 + 1台微服",
     "models": "解锁 1M 上下文 & 双机视频",
     "bestFor": "DeepSeek V4.1 / GLM 5.3 / Hy4 Flash / Qwen 4 TP2"
   },
   {
     "name": "AGX Thor×4 集群版",
-    "badge": "团队超算 TP4",
+    "badge": "4× 团队超算 TP4",
     "vram": "512 GB",
     "tflops": "8,280 TFLOPS",
     "tdp": "四机张量并行",
+    "price": "¥180,396",
+    "priceSub": "4台集群 + 1台微服",
     "models": "全系 76 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }

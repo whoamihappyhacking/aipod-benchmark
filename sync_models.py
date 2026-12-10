@@ -478,8 +478,8 @@ def main():
         }
         for e in top_llms
     ] + [
-        {"name": "DGX Spark（GB10 128G 参考）", "prefill": "~2,300 TPS", "sec": 14.2, "ctx": "1,000 TOPS FP4 · 273 GB/s", "isSpark": True},
-        {"name": "Mac Studio M5 Ultra（参考）", "prefill": "~1,600 TPS", "sec": 20.5, "ctx": "80 核 GPU Neural Accelerator", "isM5u": True},
+        {"name": "1× DGX Spark（GB10 128G 参考）", "prefill": "~2,300 TPS", "sec": 14.2, "ctx": "1,000 TOPS FP4 · 273 GB/s", "isSpark": True},
+        {"name": "1× Mac Studio M5 Ultra（512G 参考）", "prefill": "~1,600 TPS", "sec": 20.5, "ctx": "80 核 GPU Neural Accelerator", "isM5u": True},
     ]
 
     sync_meta = {
@@ -491,9 +491,9 @@ def main():
     }
 
     hw_tiers = [
-        {"name": "AGX Thor 单机版", "badge": "桌面旗舰", "vram": "128 GB", "tflops": "2,070 TFLOPS", "tdp": "40–130 W", "models": f"支持 {sum(1 for e in entries if e['hw'] == 'Thor')} 款单机模型", "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"},
-        {"name": "AGX Thor×2 双机版", "badge": "百万上下文", "vram": "256 GB", "tflops": "4,140 TFLOPS", "tdp": "双机协同", "models": "解锁 1M 上下文 & 双机视频", "bestFor": "DeepSeek V4.1 / GLM 5.3 / Hy4 Flash / Qwen 4 TP2"},
-        {"name": "AGX Thor×4 集群版", "badge": "团队超算 TP4", "vram": "512 GB", "tflops": "8,280 TFLOPS", "tdp": "四机张量并行", "models": f"全系 {len(entries)} 款满血运行", "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"},
+        {"name": "AGX Thor 单机版", "badge": "1× 桌面旗舰", "vram": "128 GB", "tflops": "2,070 TFLOPS", "tdp": "40–130 W", "price": "¥43,999", "priceSub": "含微服 ¥48,399", "models": f"支持 {sum(1 for e in entries if e['hw'] == 'Thor')} 款单机模型", "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"},
+        {"name": "AGX Thor×2 双机版", "badge": "2× 百万上下文", "vram": "256 GB", "tflops": "4,140 TFLOPS", "tdp": "双机协同", "price": "¥92,398", "priceSub": "2台算力舱 + 1台微服", "models": "解锁 1M 上下文 & 双机视频", "bestFor": "DeepSeek V4.1 / GLM 5.3 / Hy4 Flash / Qwen 4 TP2"},
+        {"name": "AGX Thor×4 集群版", "badge": "4× 团队超算 TP4", "vram": "512 GB", "tflops": "8,280 TFLOPS", "tdp": "四机张量并行", "price": "¥180,396", "priceSub": "4台集群 + 1台微服", "models": f"全系 {len(entries)} 款满血运行", "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"},
     ]
 
     hw_spec_rows = [

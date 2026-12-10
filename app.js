@@ -40,6 +40,46 @@
     });
   }
 
+  function hwCountLabel(hw) {
+    if (hw === 'Thor×4') return '4× Thor';
+    if (hw === 'Thor×2') return '2× Thor';
+    return '1× Thor';
+  }
+
+  function modelIconSvg(m) {
+    const n = m.name.toLowerCase();
+    // DeepSeek: 鲸鱼/几何波纹
+    if (n.includes('deepseek')) {
+      return '<svg viewBox="0 0 24 24"><path d="M3 14c3-5 8-7 14-5 2 .7 3.5 2 4 4-2 1-4.5 1-6.5.2C12 12.2 9 13 6 16c-1.5 1.5-2.5 1-3-2Z"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/></svg>';
+    }
+    // Qwen / 通义千问: 星芒/棱镜
+    if (n.includes('qwen')) {
+      return '<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6Z"/></svg>';
+    }
+    // GLM / 智谱: 六边形晶体
+    if (n.includes('glm')) {
+      return '<svg viewBox="0 0 24 24"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/><path d="M12 2v20M4 7l8 5 8-5"/></svg>';
+    }
+    // 视频生成
+    if (m.group === 'video') {
+      return '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3Z"/></svg>';
+    }
+    // 图像生成
+    if (m.group === 'image') {
+      return '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21"/></svg>';
+    }
+    // 语音与翻译
+    if (m.group === 'audio') {
+      return '<svg viewBox="0 0 24 24"><path d="M4 12v-1m4 4V9m4 8V7m4 6v-2m4 4V9"/></svg>';
+    }
+    // OCR 与向量检索
+    if (m.group === 'ocr_rag') {
+      return '<svg viewBox="0 0 24 24"><path d="M4 7V4h3M17 4h3v3M4 17v3h3M17 20h3v-3"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>';
+    }
+    // 其他 LLM (Gemma / Nemotron / Flint / Hy4 / Inkling / MiniCPM)
+    return '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4M18 9h4m-4 6h4"/></svg>';
+  }
+
   // 格式化带单位的数值（将数字与 秒 / s / ms / TPS / 条 / 张 / 分钟 / × 拆分排版）
   function fmtMetric(str) {
     return String(str).replace(
@@ -83,9 +123,9 @@
           </div>
         </div>
         <div class="col-labels">
-          <span class="col-lbl thor">${hw}</span>
-          <span class="col-lbl">DGX Spark</span>
-          <span class="col-lbl">M5 Ultra</span>
+          <span class="col-lbl thor">${hwCountLabel(hw)}</span>
+          <span class="col-lbl">1× Spark</span>
+          <span class="col-lbl">1× M5 Ultra</span>
         </div>
         <div class="col-sub">
           <span>${subText || (data.unit ? `单位: ${data.unit}` : '三机同台对比')}</span>
@@ -100,13 +140,16 @@
     return `
       <article class="card" data-id="${m.id}">
         <div class="card-top">
-          <div>
-            <div class="card-title">${m.name}</div>
-            <div class="card-sub">${m.tag}</div>
+          <div class="card-title-row">
+            <div class="model-icon">${modelIconSvg(m)}</div>
+            <div>
+              <div class="card-title">${m.name}</div>
+              <div class="card-sub">${m.tag}</div>
+            </div>
           </div>
           <div class="badges">
             ${m.isNew ? '<span class="badge thor" style="background:#ffb340;color:#000;border-color:#ffb340">NEW</span>' : ''}
-            <span class="badge ${hwClass(m.hw)}">${m.hw}</span>
+            <span class="badge ${hwClass(m.hw)}">${hwCountLabel(m.hw)}</span>
             <span class="badge ctx num">${m.ctx}</span>
           </div>
         </div>
@@ -131,12 +174,16 @@
     return `
       <article class="card" data-id="${m.id}">
         <div class="card-top">
-          <div>
-            <div class="card-title">${m.name}</div>
-            <div class="card-sub">${m.tag}</div>
+          <div class="card-title-row">
+            <div class="model-icon">${modelIconSvg(m)}</div>
+            <div>
+              <div class="card-title">${m.name}</div>
+              <div class="card-sub">${m.tag}</div>
+            </div>
           </div>
           <div class="badges">
-            <span class="badge ${hwClass(m.hw)}">${m.hw}</span>
+            ${m.isNew ? '<span class="badge thor" style="background:#ffb340;color:#000;border-color:#ffb340">NEW</span>' : ''}
+            <span class="badge ${hwClass(m.hw)}">${hwCountLabel(m.hw)}</span>
           </div>
         </div>
 
@@ -313,34 +360,42 @@
   // ==================== 界面 3：极客湾胜负硬件规格表 ====================
   const SPEC_BOARD_DATA = [
     {
+      k: '官方参考价格',
+      thor: '1台 ¥43,999（含微服 ¥48,399）· 2台+微服 ¥92,398 · 4台集群+微服 ¥180,396',
+      spark: '1× 128G 约 $4,699–$6,950（约 ¥3.4万–¥5万）',
+      m5u: '1× 512G（1TB）官网 ¥172,999 起（顶配 ¥229,249）',
+      verdict: '512G 集群价同级',
+      vClass: 'win'
+    },
+    {
       k: '32K 长文 Prefill',
-      thor: '单机 6,299 / 四机 12,965 TPS（2.5s 读代码库）',
-      spark: '~2,300 TPS（受限于单机 1,000 TOPS）',
-      m5u: '~1,600 TPS（80 核 GPU Neural Accelerator）',
+      thor: '1× 6,299 / 4× 12,965 TPS（2.5s 读代码库）',
+      spark: '1× ~2,300 TPS（受限于 1,000 TOPS）',
+      m5u: '1× ~1,600 TPS（80 核 GPU）',
       verdict: 'Thor 领先 5.6–8.1×',
       vClass: 'crush'
     },
     {
       k: 'AI 矩阵算力',
-      thor: '单机 2,070 TFLOPS (FP4) · 四机 8,280',
-      spark: '1,000 TOPS (Sparse FP4)',
-      m5u: '80 核 GPU（无原生 FP4 Tensor Core）',
+      thor: '1× 2,070 TFLOPS (FP4) · 4× 8,280 TFLOPS',
+      spark: '1× 1,000 TOPS (Sparse FP4)',
+      m5u: '1× 80 核 GPU（无原生 FP4 Tensor Core）',
       verdict: 'Thor 单机即 2× Spark',
       vClass: 'crush'
     },
     {
       k: '多并发吞吐',
       thor: '8 并发 725 TPS · 16 并发 353.1 TPS',
-      spark: '支持 vLLM 批处理（受限单机 128G）',
-      m5u: 'MLX 以单流为主，高并发掉速',
+      spark: '1× 支持 vLLM 批处理（128G 上限）',
+      m5u: '1× MLX 以单流为主，高并发掉速',
       verdict: '团队并发 Thor 完胜',
       vClass: 'crush'
     },
     {
       k: '统一显存与扩展',
-      thor: '128G → 双机 256G → 四机 512G（TP4）',
-      spark: '单机 128G 封顶',
-      m5u: '单机最高 512G（1.2 TB/s 带宽）',
+      thor: '1× 128G → 2× 256G → 4× 512G（TP4）',
+      spark: '1× 128G 封顶',
+      m5u: '1× 最高 512G（1.2 TB/s 带宽）',
       verdict: 'Thor 弹性扩展',
       vClass: 'win'
     },
@@ -354,9 +409,9 @@
     },
     {
       k: '整机满载功耗',
-      thor: '单机 40W – 130W（静音桌面/机架）',
-      spark: '约 170W',
-      m5u: '约 270W',
+      thor: '1× 40W – 130W（静音桌面/机架）',
+      spark: '1× 约 170W',
+      m5u: '1× 约 270W',
       verdict: 'Thor 更低功耗',
       vClass: 'win'
     }
@@ -369,6 +424,12 @@
           <div class="card-title">${t.name}</div>
           <span class="badge ${idx === 0 ? 'thor' : idx === 1 ? 'thor2' : 'thor4'}">${t.badge}</span>
         </div>
+        ${t.price ? `
+          <div class="hw-price-box num">
+            <span class="hw-price-main">${t.price}</span>
+            <span class="hw-price-sub">${t.priceSub}</span>
+          </div>
+        ` : ''}
         <div class="hw-big-grid num">
           <div><div class="hw-stat-val">${t.vram}</div><div class="hw-stat-lbl">统一显存</div></div>
           <div><div class="hw-stat-val" style="color:var(--blue)">${t.tflops}</div><div class="hw-stat-lbl">FP4 AI 算力</div></div>
