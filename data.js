@@ -1,1036 +1,2680 @@
-// 懒猫微服 AI 算力舱（AGX Thor）极简核心数据集
-// AGX Thor 数据均为懒猫微服实测；Mac Studio 对照分档：单机 Thor 对标 M4 Max (128G)，Thor×2 / Thor×4 对标 M5 Ultra (256G/512G)
+// 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
+// 自动同步自: https://lcmdcloud.github.io/model-store/data.json
+// 版本: AI Pod v2.3.486 (2026-12-09 03:00:10) · 同步时间: 2026-12-10 14:59:49
+
+const SYNC_META = {
+  "appVersion": "2.3.486",
+  "appUpdatedAt": "2026-12-09 03:00:10",
+  "syncedAt": "2026-12-10 14:59:49",
+  "totalThor": 76,
+  "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
+};
 
 const FILTER_TABS = [
-  { id: 'featured', label: '🔥 主流推荐', count: 11 },
-  { id: 'llm', label: '大语言模型', count: 16 },
-  { id: 'video', label: '视频生成', count: 5 },
-  { id: 'image', label: '图像生成', count: 4 },
-  { id: 'audio', label: '语音与翻译', count: 21 },
-  { id: 'ocr_rag', label: 'OCR 与检索', count: 12 },
-  { id: 'all', label: '全部模型', count: 58 }
-];
-
-// 辅助换算：秒/次 -> 24小时日产能
-function perDay(sec) {
-  return Math.floor(86400 / sec).toLocaleString('zh-CN');
-}
-
-const MODELS = [
-  // ================= 大语言模型（16 款）— 每张均含 3 项竖向柱形图对比：Thor vs M5 Ultra vs M4 Max =================
   {
-    id: 'deepseek-v41-tp4',
-    group: 'llm',
-    featured: true,
-    name: 'DeepSeek V4.1 Flash 1017 TP4',
-    hw: 'Thor×4',
-    ctx: '1M',
-    tag: '视觉与视频 · 代码旗舰',
-    vram: '104G',
-    disk: '≥123.1G/台',
-    quantLine: '32K 代码库读入：Thor×4 仅 2.6s · M5 Ultra 约 20.5s · M4 Max 约 86s',
-    llm: {
-      prefill: { thor: '12,463', thorNum: 12463, m5u: '~1,600', m5uNum: 1600, m4m: '~380', m4mNum: 380, unit: 'TPS', ratio: '快 7.8x' },
-      ttft:    { thor: '19.5ms', thorNum: 19.5,  m5u: '~650ms', m5uNum: 650,  m4m: '~3.2s', m4mNum: 3200, unit: '', ratio: '快 33x' },
-      decode:  { thor: '169.6',  thorNum: 169.6, m5u: '~55',    m5uNum: 55,   m4m: '~22',  m4mNum: 22, unit: 'TPS', ratio: '快 3.1x', sub: '8并发 352.9 TPS' }
-    },
-    raw: '代码单流 169.6 TPS，对话单流 103.2 TPS，8 并发 352.9 TPS，8K/32K Prefill 10930/12463 TPS，TTFT 19.5ms，视觉与视频理解，1M'
+    "id": "featured",
+    "label": "主流推荐",
+    "count": 19
   },
   {
-    id: 'qwen-38-27b',
-    group: 'llm',
-    featured: true,
-    name: 'Qwen 3.8 27B 未审查版 DSpine',
-    hw: 'Thor',
-    ctx: '900K',
-    tag: '单机 8 并发 725 TPS',
-    vram: '108.8G',
-    disk: '≥22.9G',
-    quantLine: '32K 代码库读入：Thor 约 10.2s · M5 Ultra 约 18s · M4 Max 约 65s',
-    llm: {
-      prefill: { thor: '3,204', thorNum: 3203.5, m5u: '~1,800', m5uNum: 1800, m4m: '~500', m4mNum: 500, unit: 'TPS', ratio: '快 6.4x' },
-      ttft:    { thor: '85.6ms', thorNum: 85.6,  m5u: '~320ms', m5uNum: 320,  m4m: '~900ms', m4mNum: 900, unit: '', ratio: '快 10.5x' },
-      decode:  { thor: '202.6', thorNum: 202.64, m5u: '~85',    m5uNum: 85,   m4m: '~32',  m4mNum: 32, unit: 'TPS', ratio: '快 2.4x', sub: '8并发 725.07 TPS' }
-    },
-    raw: '单流 202.64 TPS（峰值 205.08），8 并发 725.07 TPS，4K Prefill 3203.5 TPS，TTFT 85.6ms，900K'
+    "id": "llm",
+    "label": "大语言模型",
+    "count": 23
   },
   {
-    id: 'qwen-36-35b',
-    group: 'llm',
-    featured: true,
-    name: 'Qwen 3.6 35B A3B',
-    hw: 'Thor',
-    ctx: '256K',
-    tag: '图文多模态 · 思考与工具',
-    vram: '57.5G',
-    disk: '≥28.9G',
-    quantLine: '32K 代码库读入：Thor 约 7.2s · M5 Ultra 约 16s · M4 Max 约 55s',
-    llm: {
-      prefill: { thor: '4,573', thorNum: 4572.6, m5u: '~2,000', m5uNum: 2000, m4m: '~600', m4mNum: 600, unit: 'TPS', ratio: '快 2.3x' },
-      ttft:    { thor: '109ms', thorNum: 109,    m5u: '~310ms', m5uNum: 310,  m4m: '~850ms', m4mNum: 850, unit: '', ratio: '快 7.8x' },
-      decode:  { thor: '139.3', thorNum: 139.3,  m5u: '~110',   m5uNum: 110,  m4m: '~52',  m4mNum: 52, unit: 'TPS', ratio: '快 2.7x', sub: '8并发 360.66 TPS' }
-    },
-    raw: '单流 139.30 TPS，8 并发 360.66 TPS，4K Prefill 4572.63 TPS，TTFT 0.109s，图文多模态、思考与工具调用，256K'
+    "id": "video",
+    "label": "视频生成",
+    "count": 4
   },
   {
-    id: 'glm-53-tp4',
-    group: 'llm',
-    featured: true,
-    name: 'GLM 5.3 Flash TP4',
-    hw: 'Thor×4',
-    ctx: '1M',
-    tag: '16 并发 353.1 TPS · 3.85M KV 池',
-    vram: '108G',
-    disk: '≥182.6G/台',
-    quantLine: '32K 代码库读入：Thor×4 仅 5.3s（1M 仍达 3,082 TPS）· M5 Ultra 约 21s',
-    llm: {
-      prefill: { thor: '6,162', thorNum: 6162, m5u: '~1,500', m5uNum: 1500, m4m: '~400', m4mNum: 400, unit: 'TPS', ratio: '快 4.1x' },
-      ttft:    { thor: '150ms', thorNum: 150,  m5u: '~720ms', m5uNum: 720,  m4m: '~2.4s', m4mNum: 2400, unit: '', ratio: '快 4.8x' },
-      decode:  { thor: '115.8', thorNum: 115.8, m5u: '~52',   m5uNum: 52,   m4m: '~24',  m4mNum: 24, unit: 'TPS', ratio: '快 2.2x', sub: '16并发 353.1 TPS' }
-    },
-    raw: '代码单流 115.8 TPS，正文单流 76.3 TPS，8/16 并发 254.1/353.1 TPS，16K/32K Prefill 6052/6162 TPS（1M 3082 TPS），TTFT 0.15-0.17s；支持图文多模态与工具调用，约 3.85M KV 缓存池，1M 上下文'
+    "id": "image",
+    "label": "图像生成",
+    "count": 7
   },
   {
-    id: 'deepseek-v41-flash',
-    group: 'llm',
-    featured: true,
-    name: 'DeepSeek V4.1 Flash 1017 未审查版',
-    hw: 'Thor×2',
-    ctx: '1M',
-    tag: '代码峰值 90.11 TPS · 8并发 214 TPS',
-    vram: '≈112G',
-    disk: '≥449.6G/台',
-    quantLine: '32K Prefill 1,500 TPS · 8 并发同代码 214.19 TPS',
-    llm: {
-      prefill: { thor: '1,500', thorNum: 1500, m5u: '~1,400', m5uNum: 1400, m4m: '~380', m4mNum: 380, unit: 'TPS', ratio: '快 3.9x' },
-      ttft:    { thor: '261ms', thorNum: 261,  m5u: '~750ms', m5uNum: 750,  m4m: '~2.6s', m4mNum: 2600, unit: '', ratio: '快 2.9x' },
-      decode:  { thor: '64.8',  thorNum: 64.84, m5u: '~50',   m5uNum: 50,   m4m: '~22',  m4mNum: 22, unit: 'TPS', ratio: '快 1.3x', sub: '峰值 90.11 / 8并发 214.19' }
-    },
-    raw: '代码单流 64.84 TPS（峰值 90.11），8 并发 91.95 TPS（同代码 214.19），32K Prefill 1500.04 TPS，TTFT 0.261s，1M 上下文'
+    "id": "audio",
+    "label": "语音与翻译",
+    "count": 28
   },
   {
-    id: 'flint',
-    group: 'llm',
-    featured: true,
-    name: 'Flint',
-    hw: 'Thor',
-    ctx: '256K',
-    tag: '单流极速冠军 231.5 TPS',
-    vram: '48.2G',
-    disk: '≥25.1G',
-    quantLine: '每秒输出 231.5 Token · 8 并发 412.5 TPS',
-    llm: {
-      prefill: { thor: '1,691', thorNum: 1691.3, m5u: '~1,450', m5uNum: 1450, m4m: '~480', m4mNum: 480, unit: 'TPS', ratio: '快 3.5x' },
-      ttft:    { thor: '470ms', thorNum: 470,    m5u: '~680ms', m5uNum: 680,  m4m: '~1.4s', m4mNum: 1400, unit: '', ratio: '快 3.0x' },
-      decode:  { thor: '231.5', thorNum: 231.5,  m5u: '~95',    m5uNum: 95,   m4m: '~42',  m4mNum: 42, unit: 'TPS', ratio: '快 2.4x', sub: '8并发 412.54 TPS' }
-    },
-    raw: '单流 231.50 TPS，8 并发 412.54 TPS，8K Prefill 1691.32 TPS，TTFT 0.470s，256K'
+    "id": "ocr_rag",
+    "label": "OCR 与检索",
+    "count": 14
   },
   {
-    id: 'qwen-38-flash-next',
-    group: 'llm',
-    name: 'Qwen 3.8 Flash Next',
-    hw: 'Thor',
-    ctx: '256K',
-    tag: '高吞吐 218 TPS',
-    vram: '112G',
-    disk: '≥124.2G',
-    quantLine: '4K Prefill 2,410.6 TPS · 8 并发 218.28 TPS',
-    llm: {
-      prefill: { thor: '2,411', thorNum: 2410.6, m5u: '~1,500', m5uNum: 1500, m4m: '~450', m4mNum: 450, unit: 'TPS', ratio: '快 5.4x' },
-      ttft:    { thor: '1.67s', thorNum: 1666,   m5u: '~2.1s',  m5uNum: 2100, m4m: '~4.5s', m4mNum: 4500, unit: '', ratio: '快 2.7x' },
-      decode:  { thor: '61.3',  thorNum: 61.28,  m5u: '~58',    m5uNum: 58,   m4m: '~26',  m4mNum: 26, unit: 'TPS', ratio: '快 2.4x', sub: '8并发 218.28 TPS' }
-    },
-    raw: '单流 61.28 TPS，8 并发 218.28 TPS，4K Prefill 2410.64 TPS，TTFT 1.666s，256K'
-  },
-  {
-    id: 'qwen-38-flash-tensorfold',
-    group: 'llm',
-    name: 'Qwen 3.8 Flash Next TensorFold',
-    hw: 'Thor',
-    ctx: '256K',
-    tag: '重复提示 53ms 秒回',
-    vram: '113G',
-    disk: '≥121.8G',
-    quantLine: '32K Prefill 1,316 TPS · 8 并发 266.35 TPS',
-    llm: {
-      prefill: { thor: '1,316', thorNum: 1316, m5u: '~1,250', m5uNum: 1250, m4m: '~420', m4mNum: 420, unit: 'TPS', ratio: '快 3.1x' },
-      ttft:    { thor: '104ms', thorNum: 104,  m5u: '~650ms', m5uNum: 650,  m4m: '~2.2s', m4mNum: 2200, unit: '', ratio: '快 6.3x' },
-      decode:  { thor: '78.7',  thorNum: 78.72, m5u: '~58',   m5uNum: 58,   m4m: '~26',  m4mNum: 26, unit: 'TPS', ratio: '快 1.4x', sub: '8并发 266.35 TPS' }
-    },
-    raw: '单流 78.72 TPS，8 并发 266.35 TPS，32K Prefill 1316 TPS，TTFT 0.104s（重复 2K 提示 53ms），256K'
-  },
-  {
-    id: 'qwen-38-flash-uncensored',
-    group: 'llm',
-    name: 'Qwen 3.8 Flash Next 未审查版',
-    hw: 'Thor',
-    ctx: '320K',
-    tag: '未审查 · 320K 长文',
-    vram: '112G',
-    disk: '≥125.9G',
-    quantLine: '18K Prefill 1,953 TPS · 无审查本地直出',
-    llm: {
-      prefill: { thor: '1,953', thorNum: 1953.3, m5u: '~1,300', m5uNum: 1300, m4m: '~420', m4mNum: 420, unit: 'TPS', ratio: '快 4.7x' },
-      ttft:    { thor: '2.61s', thorNum: 2610,   m5u: '~3.8s',  m5uNum: 3800, m4m: '~9.5s', m4mNum: 9500, unit: '', ratio: '快 3.6x' },
-      decode:  { thor: '78.5',  thorNum: 78.46,  m5u: '~58',    m5uNum: 58,   m4m: '~26',  m4mNum: 26, unit: 'TPS', ratio: '快 1.4x', sub: '单流 33.7–78.5 / 8并发 111' }
-    },
-    raw: '单流 33.72–78.46 TPS，8 并发 60.81–111.04 TPS，18K Prefill 1953.27 TPS，5K TTFT 2.61s，320K'
-  },
-  {
-    id: 'deepseek-v4-vision',
-    group: 'llm',
-    name: 'DeepSeek V4 Flash Vision 未审查版',
-    hw: 'Thor×2',
-    ctx: '1M',
-    tag: '视觉理解 · 1M 上下文',
-    vram: '112G',
-    disk: '≥164.3G/台',
-    quantLine: '图文多模态 1M 上下文 · 8 并发 180.97 TPS',
-    llm: {
-      prefill: { thor: '1,432', thorNum: 1432, m5u: '~1,350', m5uNum: 1350, m4m: '~360', m4mNum: 360, unit: 'TPS', ratio: '快 4.0x' },
-      ttft:    { thor: '360ms', thorNum: 360,  m5u: '~820ms', m5uNum: 820,  m4m: '~2.8s', m4mNum: 2800, unit: '', ratio: '快 2.3x' },
-      decode:  { thor: '63.9',  thorNum: 63.92, m5u: '~48',   m5uNum: 48,   m4m: '~22',  m4mNum: 22, unit: 'TPS', ratio: '快 1.3x', sub: '8并发 180.97 TPS' }
-    },
-    raw: '单流 50.43–63.92 TPS，8 并发 180.97 TPS，4K/8K Prefill 1432/1405 TPS，TTFT 0.36s，视觉理解，1M'
-  },
-  {
-    id: 'glm-53-flash',
-    group: 'llm',
-    name: 'GLM 5.3 Flash',
-    hw: 'Thor×2',
-    ctx: '1M',
-    tag: '2.7M KV 缓存池',
-    vram: '120G',
-    disk: '≥165.8G/台',
-    quantLine: '32K Prefill 1,255.8 TPS · 183ms 极速首字',
-    llm: {
-      prefill: { thor: '1,256', thorNum: 1255.8, m5u: '~1,200', m5uNum: 1200, m4m: '~360', m4mNum: 360, unit: 'TPS', ratio: '快 3.5x' },
-      ttft:    { thor: '183ms', thorNum: 183,    m5u: '~680ms', m5uNum: 680,  m4m: '~2.4s', m4mNum: 2400, unit: '', ratio: '快 3.7x' },
-      decode:  { thor: '62.5',  thorNum: 62.45,  m5u: '~50',    m5uNum: 50,   m4m: '~24',  m4mNum: 24, unit: 'TPS', ratio: '快 1.2x', sub: '8并发 134.99 TPS' }
-    },
-    raw: '单流 62.45 TPS，8 并发 134.99 TPS，8K/32K Prefill 1193.9/1255.8 TPS，TTFT 0.183s，约 2.7M KV 缓存池，1M'
-  },
-  {
-    id: 'glm-53-full',
-    group: 'llm',
-    name: 'GLM 5.3 Full',
-    hw: 'Thor×2',
-    ctx: '12K',
-    tag: '满血旗舰 · 8 共享槽',
-    vram: '120G',
-    disk: '≥213.7G/台',
-    quantLine: '双机本地满血推理 · 8 并发 37.20 TPS',
-    llm: {
-      prefill: { thor: '178',   thorNum: 178.25, m5u: '~240',  m5uNum: 240,  m4m: '~90',   m4mNum: 90, unit: 'TPS', ratio: '快 2.0x' },
-      ttft:    { thor: '2.26s', thorNum: 2260,   m5u: '~3.8s', m5uNum: 3800, m4m: '~9.5s', m4mNum: 9500, unit: '', ratio: '快 1.7x' },
-      decode:  { thor: '23.8',  thorNum: 23.8,   m5u: '~26',   m5uNum: 26,   m4m: '~14',   m4mNum: 14, unit: 'TPS', ratio: '快 1.7x', sub: '8并发 37.20 TPS' }
-    },
-    raw: '128/2K/8K 输入单流 22.54/20.96/23.80 TPS，8 并发 37.20 TPS，2K Prefill 178.25 TPS，TTFT 2.26s，8 个共享会话槽，12,224 token'
-  },
-  {
-    id: 'gemma-4-31b',
-    group: 'llm',
-    name: 'Gemma 4 31B IT Heretic',
-    hw: 'Thor',
-    ctx: '256K',
-    tag: '图文多模态 · 工具调用',
-    vram: '54.1G',
-    disk: '≥37.3G',
-    quantLine: '6K Prefill 2,189 TPS · 185ms 首字响应',
-    llm: {
-      prefill: { thor: '2,189', thorNum: 2189.2, m5u: '~1,550', m5uNum: 1550, m4m: '~460', m4mNum: 460, unit: 'TPS', ratio: '快 4.8x' },
-      ttft:    { thor: '185ms', thorNum: 185,    m5u: '~520ms', m5uNum: 520,  m4m: '~1.8s', m4mNum: 1800, unit: '', ratio: '快 2.8x' },
-      decode:  { thor: '36.8',  thorNum: 36.76,  m5u: '~55',    m5uNum: 55,   m4m: '~25',  m4mNum: 25, unit: 'TPS', ratio: '快 1.5x', sub: '8并发 158.93 TPS' }
-    },
-    raw: 'T5000 单流 36.76 TPS，8 并发 158.93 TPS，6K Prefill 2189.15 TPS，TTFT 0.185s；T4000 单流 27.75 TPS，图文多模态、思考与工具调用，32K–256K'
-  },
-  {
-    id: 'nemotron-35-bolt',
-    group: 'llm',
-    name: 'Nemotron 3.5 Bolt E4B',
-    hw: 'Thor',
-    ctx: '256K',
-    tag: '可控思考 · 24G 轻显存',
-    vram: '24.1G',
-    disk: '≥6.8G',
-    quantLine: '108 TPS 高速对话 · 180ms 极速首字',
-    llm: {
-      prefill: { thor: 'FP4高吞吐', thorNum: 2200, m5u: '~1,800', m5uNum: 1800, m4m: '~650', m4mNum: 650, unit: '', ratio: '快 3.4x' },
-      ttft:    { thor: '180ms', thorNum: 180,     m5u: '~320ms', m5uNum: 320,  m4m: '~750ms', m4mNum: 750, unit: '', ratio: '快 4.2x' },
-      decode:  { thor: '108.3', thorNum: 108.29,  m5u: '~120',   m5uNum: 120,  m4m: '~60',  m4mNum: 60, unit: 'TPS', ratio: '快 1.8x', sub: '对话/可控思考/工具' }
-    },
-    raw: '单流 108.29 TPS，TTFT 180ms，对话/可控思考/工具调用，256K'
-  },
-  {
-    id: 'qwen-35-4b',
-    group: 'llm',
-    name: 'Qwen 3.5 4B（text & vision）',
-    hw: 'Thor',
-    ctx: '32K',
-    tag: '8G 超轻图文理解',
-    vram: '8G',
-    disk: '≥3.1G',
-    quantLine: '仅占 8G 显存 · 单流 119 TPS 图文秒答',
-    llm: {
-      prefill: { thor: '端侧极速', thorNum: 2600, m5u: '~2,200', m5uNum: 2200, m4m: '~800', m4mNum: 800, unit: '', ratio: '快 3.3x' },
-      ttft:    { thor: '<100ms',  thorNum: 80,   m5u: '~180ms', m5uNum: 180,  m4m: '~350ms', m4mNum: 350, unit: '', ratio: '快 3.5x' },
-      decode:  { thor: '119',     thorNum: 119,  m5u: '~145',   m5uNum: 145,  m4m: '~80',  m4mNum: 80, unit: 'TPS', ratio: '快 1.5x', sub: '图文多模态理解' }
-    },
-    raw: '单流 119 TPS，图文理解，32K'
-  },
-  {
-    id: 'minicpm5-2b',
-    group: 'llm',
-    name: 'MiniCPM5-2B',
-    hw: 'Thor',
-    ctx: '128K',
-    tag: '6.8G 显存 · 128K',
-    vram: '6.8G',
-    disk: '≥2.7G',
-    quantLine: '6.8G 显存即跑 128K 长文 · 85.54 TPS',
-    llm: {
-      prefill: { thor: '5K/0.68s', thorNum: 2800, m5u: '~2,400', m5uNum: 2400, m4m: '~900', m4mNum: 900, unit: '', ratio: '快 3.1x' },
-      ttft:    { thor: '680ms',    thorNum: 680,  m5u: '~900ms', m5uNum: 900,  m4m: '~1.6s', m4mNum: 1600, unit: '', ratio: '快 2.4x' },
-      decode:  { thor: '85.5',     thorNum: 85.54, m5u: '~110',  m5uNum: 110,  m4m: '~68',  m4mNum: 68, unit: 'TPS', ratio: '快 1.3x', sub: '128K 上下文' }
-    },
-    raw: '单流 85.54 TPS，5K TTFT 0.68s，128K'
-  },
-
-  // ================= 视频生成（5 款） =================
-  {
-    id: 'minimax-h3-sol',
-    group: 'video',
-    featured: true,
-    name: 'MiniMax H3 Sol',
-    hw: 'Thor',
-    tag: '1–15s · 最高 1344×768',
-    vram: '118G',
-    disk: '≥221.3G',
-    quantLine: '5.1s 960×544 仅 34.2 秒 · 日产 2,526 条',
-    metrics3: [
-      { label: '5.1s 960×544', val: '34.2 秒' },
-      { label: '24h 日产能', val: `${perDay(34.2)} 条` },
-      { label: '1s 极速预览', val: '6.1 秒' }
-    ],
-    raw: '1s 640×384 6.1s（首帧 6.7s、参考图 5.9s），5.125s 960×544 34.2s，15s 1344×768 418.8s；支持 1–15s、640×384 至 1344×768'
-  },
-  {
-    id: 'pika-h3-lora',
-    group: 'video',
-    featured: true,
-    name: 'Pika H3 Flex Turbo LoRA',
-    hw: 'Thor',
-    tag: '图生视频 · 5s/15s',
-    vram: '114G',
-    disk: '≥96.3G',
-    quantLine: '5s 标清 31 秒（日产 2,787 条）· 768p 日产 811 条',
-    metrics3: [
-      { label: '5s 640×384', val: '31.0 秒' },
-      { label: '24h 日产能', val: `${perDay(31.0)} 条` },
-      { label: '5s 1344×768', val: '106.5 秒' }
-    ],
-    raw: '5s 640×384/832×480/864×480/1344×768 为 31.0/40.4/44.4/106.5s；15s 为 73.0/133.6/144.3/404.6s；480p 图生视频 5s 47.9–54.2s、15s 152.2–160.6s'
-  },
-  {
-    id: 'pika-h3-ref2va',
-    group: 'video',
-    name: 'Pika H3 Flex Turbo Ref2VA',
-    hw: 'Thor',
-    tag: '多参考图/视频/音频混合',
-    vram: '110G',
-    disk: '≥99.8G',
-    quantLine: '2-Step 5s 预览 26.1 秒 · 4-Step 36.2 秒',
-    metrics3: [
-      { label: '2-Step 预览', val: '26.1 秒' },
-      { label: '4-Step 5s', val: '36.2 秒' },
-      { label: '日产能(4步)', val: `${perDay(36.2)} 条` }
-    ],
-    raw: '多参考图/视频/音频/首尾帧混合生成；4-Step 5s 640×384/480p(3:4)/480p(16:9)/1344×768 为 36.2/46.2/64.2/1344×768 134.4s，15s 1344×768 1211.6s；2-Step 预览 5s 26.1–44.2s，8-Step 高清 5s 52.2–102.3s，6s 音频自适应 73.1s'
-  },
-  {
-    id: 'minimax-h3-duo',
-    group: 'video',
-    name: 'MiniMax H3 Duo',
-    hw: 'Thor×2',
-    tag: '双 Thor 协同生成',
-    vram: '96G',
-    disk: '≥56.7G/台',
-    quantLine: '832×480 20 步完整 37.2 秒 · 日产 2,322 条',
-    metrics3: [
-      { label: '完整生成', val: '37.20 秒' },
-      { label: '24h 日产能', val: `${perDay(37.2)} 条` },
-      { label: '纯采样耗时', val: '32.69 秒' }
-    ],
-    raw: '双 Thor 协同，832×480、2.33s（56 帧/24fps）、20 步完整生成 37.20s（采样 32.69s）'
-  },
-  {
-    id: 'minimax-h3',
-    group: 'video',
-    name: 'MiniMax H3',
-    hw: 'Thor',
-    tag: '5s / 10s 视频生成',
-    vram: '102G',
-    disk: '≥240.9G',
-    quantLine: '5s 640×384 耗时 64.9 秒 · 日产 1,331 条',
-    metrics3: [
-      { label: '5s 640×384', val: '64.9 秒' },
-      { label: '24h 日产能', val: `${perDay(64.9)} 条` },
-      { label: '10s 640×384', val: '130.4 秒' }
-    ],
-    raw: '5s 640×384/832×480 为 64.9/107.4s，10s 640×384 为 130.4s'
-  },
-
-  // ================= 图像生成（4 款） =================
-  {
-    id: 'minimax-h3-image',
-    group: 'image',
-    featured: true,
-    name: 'MiniMax-H3-Image',
-    hw: 'Thor',
-    tag: '2K 旗舰直出 · 参考图编辑',
-    vram: '112G',
-    disk: '≥132.4G',
-    quantLine: '2048×2048 仅 13.35 秒/张 · 日产 6,471 张',
-    metrics3: [
-      { label: '2K 单张耗时', val: '13.35 秒' },
-      { label: '24h 日产能', val: `${perDay(13.35)} 张` },
-      { label: '分辨率/步数', val: '2K · 6步' }
-    ],
-    raw: 'BF16 2048×2048 6 步 13.35s/张，支持参考图编辑'
-  },
-  {
-    id: 'qwen-image-turbo',
-    group: 'image',
-    name: 'Qwen Image 2.1 Turbo',
-    hw: 'Thor',
-    tag: '8 步极速出图 · 图片编辑',
-    vram: '36G',
-    disk: '≥17.8G',
-    quantLine: '512×512 仅 3.3 秒/张 · 日产 26,181 张',
-    metrics3: [
-      { label: '单张耗时', val: '3.3 秒' },
-      { label: '24h 日产能', val: `${perDay(3.3)} 张` },
-      { label: '步数/编辑', val: '8步 · 支持' }
-    ],
-    raw: '512×512 8 步 3.3s/张，支持图片编辑'
-  },
-  {
-    id: 'qwen-image-heretic',
-    group: 'image',
-    name: 'Qwen Image 2.1 Heretic',
-    hw: 'Thor',
-    tag: '18G 显存 · BF16/NVFP4',
-    vram: '18G',
-    disk: '≥13.2G',
-    quantLine: '512×512 20 步 5.7 秒/张 · 日产 15,157 张',
-    metrics3: [
-      { label: '单张耗时', val: '5.7 秒' },
-      { label: '24h 日产能', val: `${perDay(5.7)} 张` },
-      { label: '显存占用', val: '仅 18G' }
-    ],
-    raw: '512×512 20 步 5.7s/张，BF16/NVFP4/GGUF'
-  },
-  {
-    id: 'comfyui-2',
-    group: 'image',
-    name: 'ComfyUI 2',
-    hw: 'Thor',
-    tag: '可视化工作流平台',
-    vram: '按工作流',
-    disk: '按模型库',
-    quantLine: '节点式图像/视频流水线 · 局域网 IP+端口直连',
-    metrics3: [
-      { label: '访问方式', val: 'IP+端口' },
-      { label: '文件管理', val: '内置直传' },
-      { label: '支持任务', val: '图 + 视频' }
-    ],
-    raw: '可视化节点式图像/视频工作流平台，内置文件管理器，IP+端口访问'
-  },
-
-  // ================= 语音识别 / 合成 / 翻译 / 对齐（21 款） =================
-  {
-    id: 'whisper-v3-turbo',
-    group: 'audio',
-    featured: true,
-    name: 'Whisper Large V3 Turbo',
-    hw: 'Thor',
-    tag: '语音识别 · 100 种语言',
-    vram: '6G',
-    disk: '≥16.5G',
-    quantLine: '30 分钟音频 4 并发仅需 12.1 秒（148× 实时）',
-    metrics3: [
-      { label: '30分钟音频', val: '12.1 秒' },
-      { label: '4并发倍率', val: '148.15×' },
-      { label: '3s 中文耗时', val: '77.7 ms' }
-    ],
-    raw: '3.0s 中文音频 77.7ms，4 并发 148.15 倍实时，100 种语言'
-  },
-  {
-    id: 'sensevoice-small',
-    group: 'audio',
-    name: 'SenseVoiceSmall Q4_K',
-    hw: 'Thor',
-    tag: '语音识别 · 1G 显存',
-    vram: '1G',
-    disk: '≥0.1G',
-    quantLine: '30 分钟中文 WAV 仅需 16.5 秒（109× 实时）',
-    metrics3: [
-      { label: '30分钟音频', val: '16.5 秒' },
-      { label: '实时倍率', val: '109×' },
-      { label: '5.55s WAV', val: '51 ms' }
-    ],
-    raw: '5.55s 中文 WAV 51ms（109 倍实时），MP3 104ms'
-  },
-  {
-    id: 'nemotron-transcribe',
-    group: 'audio',
-    name: 'Nemotron 3.5 Transcribe（30B-A4B）',
-    hw: 'Thor',
-    tag: '语音识别 · 单次 1 小时',
-    vram: '47G',
-    disk: '≥21.2G',
-    quantLine: '30 分钟中文音频转写约 2.2 分钟 · 最长单次 1h',
-    metrics3: [
-      { label: '30分钟音频', val: '133 秒' },
-      { label: '16.9s 转写', val: '1.25 秒' },
-      { label: '单次上限', val: '1 小时' }
-    ],
-    raw: '16.93s 中文音频转写 1.25s，单次最长 1 小时'
-  },
-  {
-    id: 'qwen3-asr',
-    group: 'audio',
-    name: 'Qwen3-ASR（0.6B/1.7B）',
-    hw: 'Thor',
-    tag: '流式语音识别',
-    vram: '8G',
-    disk: '≥17.6G',
-    quantLine: '2.2s 中文仅 85ms · 30 分钟约 69 秒',
-    metrics3: [
-      { label: '2.2s 中文', val: '85 ms' },
-      { label: '30分钟换算', val: '69.5 秒' },
-      { label: '识别模式', val: '实时流式' }
-    ],
-    raw: '0.6B 转写 2.2s 中文 85ms，流式识别，单次最长 30s'
-  },
-  {
-    id: 'confucius4-r2t2',
-    group: 'audio',
-    name: 'Confucius4-R2T2',
-    hw: 'Thor',
-    tag: '语音识别 · 23.4× 实时',
-    vram: '32G',
-    disk: '≥6.6G',
-    quantLine: '30 分钟中文音频转写仅需 77 秒',
-    metrics3: [
-      { label: '30分钟音频', val: '77 秒' },
-      { label: '实时倍率', val: '23.4×' },
-      { label: '6.74s 中文', val: '289 ms' }
-    ],
-    raw: '6.74s 中文音频 289ms（23.4 倍实时）'
-  },
-  {
-    id: 'hy-simulmt',
-    group: 'audio',
-    name: 'Hy-SimulMT 语音翻译',
-    hw: 'Thor',
-    tag: '中英实时语音同传',
-    vram: '22G',
-    disk: '≥19.2G',
-    quantLine: '66s 英语译中文 19.17s · 30 分钟仅 8.7 分钟',
-    metrics3: [
-      { label: '30分钟直译', val: '8.7 分钟' },
-      { label: '66s 英译中', val: '19.17 秒' },
-      { label: '实时倍率', val: '3.4× 实时' }
-    ],
-    raw: '66s 英语译中文 19.17s，支持中英实时语音流'
-  },
-  {
-    id: 'nemotron-diarization',
-    group: 'audio',
-    name: 'Nemotron 3 Diarization',
-    hw: 'Thor',
-    tag: '说话人分离 · 最多 8 人',
-    vram: '16G',
-    disk: '≥0.6G',
-    quantLine: '30 分钟多人会议仅 19.9 秒 · 1 小时 39.75 秒',
-    metrics3: [
-      { label: '30分钟会议', val: '19.9 秒' },
-      { label: '1小时会议', val: '39.75 秒' },
-      { label: '说话人上限', val: '8 人' }
-    ],
-    raw: '5s 音频 25.1ms，1h 音频 39.75s，最多 8 位说话人'
-  },
-  {
-    id: 'kokoro-82m',
-    group: 'audio',
-    name: 'Kokoro-82M v1.1-zh',
-    hw: 'Thor',
-    tag: '语音合成 · 157 音色',
-    vram: '7G',
-    disk: '≥19.8G',
-    quantLine: '短句 0.10 秒生成 · 4 并发 15.45 条/秒',
-    metrics3: [
-      { label: '中文短句', val: '101.8 ms' },
-      { label: '4并发吞吐', val: '15.45 条/s' },
-      { label: '内置音色', val: '157 种' }
-    ],
-    raw: '中/英文短句 101.8ms/77.6ms，4 并发 15.45 条/s，157 音色'
-  },
-  {
-    id: 'sophon-4b-flash',
-    group: 'audio',
-    name: 'Sophon-Realtime 4B Flash',
-    hw: 'Thor',
-    tag: '全双工实时语音',
-    vram: '24G',
-    disk: '≥16.2G',
-    quantLine: '首字 110ms · 首音 640ms · 双路 2.49× 吞吐',
-    metrics3: [
-      { label: '首字延迟', val: '110 ms' },
-      { label: '首音延迟', val: '640 ms' },
-      { label: 'RTF / 双路', val: '0.56 / 2.49×' }
-    ],
-    raw: '首音 0.64s，首字 0.11s，RTF 0.56，双路吞吐 2.49x'
-  },
-  {
-    id: 'sophon-32b',
-    group: 'audio',
-    name: 'Sophon-Realtime 32B',
-    hw: 'Thor',
-    tag: '全双工 + 情感合成',
-    vram: '86G',
-    disk: '≥42G',
-    quantLine: '32B 旗舰全双工语音 · Tag 情感精准控制',
-    metrics3: [
-      { label: '首字延迟', val: '410 ms' },
-      { label: '首音延迟', val: '3.43 秒' },
-      { label: '双路吞吐', val: '1.55×' }
-    ],
-    raw: '首音 3.43s，首字 0.41s，RTF 1.05，双路吞吐 1.55x，全双工 + Tag 情感合成'
-  },
-  {
-    id: 'qwen3-tts',
-    group: 'audio',
-    name: 'Qwen3-TTS 0.6B',
-    hw: 'Thor',
-    tag: '零样本声音克隆',
-    vram: '8G',
-    disk: '≥18.3G',
-    quantLine: '首音 0.25 秒 · 中文整句 0.93 秒',
-    metrics3: [
-      { label: '首音延迟', val: '250 ms' },
-      { label: '中文整句', val: '0.93 秒' },
-      { label: '克隆能力', val: '零样本' }
-    ],
-    raw: '中文整句 0.93s，首音 0.25s，零样本克隆'
-  },
-  {
-    id: 'indextts-25',
-    group: 'audio',
-    name: 'IndexTTS 2.5',
-    hw: 'Thor',
-    tag: '五语种克隆 · 情绪控制',
-    vram: '12G',
-    disk: '≥24.6G',
-    quantLine: '中文短句 1.30s · 支持情绪语速流式输出',
-    metrics3: [
-      { label: '中文短句', val: '1.30 秒' },
-      { label: '英文短句', val: '1.67 秒' },
-      { label: '克隆语种', val: '5 语种' }
-    ],
-    raw: '中文短句 1.30s，英文短句 1.67s，五语种克隆、情绪语速、流式'
-  },
-  {
-    id: 'auk',
-    group: 'audio',
-    name: 'AuK',
-    hw: 'Thor',
-    tag: '语音合成 + 音频编辑',
-    vram: '36G',
-    disk: '≥33.5G',
-    quantLine: '3s 中文合成 1.07s · 支持局部音频编辑',
-    metrics3: [
-      { label: '2s 英文', val: '0.89 秒' },
-      { label: '3s 中文', val: '1.07 秒' },
-      { label: '2s 编辑', val: '1.50 秒' }
-    ],
-    raw: '2s 英/3s 中/2s 编辑 0.89s/1.07s/1.50s，支持音频编辑'
-  },
-  {
-    id: 'firefox-translations',
-    group: 'audio',
-    name: 'Firefox Translations 机器翻译',
-    hw: 'Thor',
-    tag: '1G 内存 · 791 条/s',
-    vram: '≈1G',
-    disk: '≥2.5G',
-    quantLine: '4.25ms 极速翻译 · 1 分钟翻译 4.7 万条',
-    metrics3: [
-      { label: '单条延迟', val: '4.25 ms' },
-      { label: '每秒吞吐', val: '791 条/s' },
-      { label: '内存占用', val: '≈1G' }
-    ],
-    raw: '延迟 4.25ms，791 条/s'
-  },
-  {
-    id: 'confucius4-t3po',
-    group: 'audio',
-    name: 'Confucius4-T3PO',
-    hw: 'Thor',
-    tag: '14B 中英同传翻译',
-    vram: '40G',
-    disk: '≥29.5G',
-    quantLine: '单流 1.26 秒 · 4 并发 3.14 条/秒',
-    metrics3: [
-      { label: '单流耗时', val: '1.26 秒' },
-      { label: '4并发吞吐', val: '3.14 条/s' },
-      { label: '参数规模', val: '14B' }
-    ],
-    raw: '14B 中英同传，单流 1.26s，4 并发 3.14 条/s'
-  },
-  {
-    id: 'hy-mt2',
-    group: 'audio',
-    name: 'Hy-MT2 翻译',
-    hw: 'Thor',
-    tag: 'FP8 108.7 TPS · 256并发',
-    vram: '39G',
-    disk: '≥4.6G',
-    quantLine: 'FP8 首字 30ms · 最高支持 256 路并发',
-    metrics3: [
-      { label: '1.8B FP8', val: '108.7 TPS' },
-      { label: 'FP8 首字', val: '30 ms' },
-      { label: '最高并发', val: '256 路' }
-    ],
-    raw: '1.8B BF16 67.9 TPS（FP8 108.7），7B 16.7 TPS，TTFT 43/136ms（FP8 30ms），32/256 并发'
-  },
-  {
-    id: 'index-translate',
-    group: 'audio',
-    name: 'Index Translate 翻译',
-    hw: 'Thor',
-    tag: '2B/9B/35B 三档切换',
-    vram: '39G',
-    disk: '≥19.2G',
-    quantLine: '2B 104 TPS · 35B 旗舰翻译 48 TPS',
-    metrics3: [
-      { label: '2B 速度', val: '104 TPS' },
-      { label: '9B 速度', val: '40 TPS' },
-      { label: '35B 速度', val: '48 TPS' }
-    ],
-    raw: '2B/9B/35B 单流 104/40/48 TPS'
-  },
-  {
-    id: 'qwen3-aligner',
-    group: 'audio',
-    name: 'Qwen3 ForcedAligner（0.6B）',
-    hw: 'Thor',
-    tag: '11 语种词/字级时间戳',
-    vram: '8G',
-    disk: '≥3.9G',
-    quantLine: '10.9s 音频对齐仅 35.8ms（305× 实时）',
-    metrics3: [
-      { label: '10.9s 对齐', val: '35.8 ms' },
-      { label: '覆盖语种', val: '11 种' },
-      { label: '单次上限', val: '300 秒' }
-    ],
-    raw: '10.93s 韩语音频对齐 35.8ms，11 种语言词/字级时间戳，最长 300s'
-  },
-  {
-    id: 'demucs',
-    group: 'audio',
-    name: 'Demucs（HTDemucs）',
-    hw: 'Thor',
-    tag: '44.1kHz 四轨人声乐器分离',
-    vram: '6G',
-    disk: '≥3.6G',
-    quantLine: '24s 歌曲四轨分离仅 1.11s（21.6× 实时）',
-    metrics3: [
-      { label: '24s 分离', val: '1.11 秒' },
-      { label: '3分钟歌曲', val: '约 8.3 秒' },
-      { label: '采样率', val: '44.1 kHz' }
-    ],
-    raw: '23.97s 音频四轨分离 1.11s，44.1kHz，最长 180s'
-  },
-  {
-    id: 'pyannote-seg',
-    group: 'audio',
-    name: 'Pyannote Segmentation 3.0',
-    hw: 'Thor',
-    tag: '语音活动与重叠检测',
-    vram: '8G',
-    disk: '≥0.2G',
-    quantLine: '30s 音频分段 96.7ms（310× 实时）',
-    metrics3: [
-      { label: '10s 分段', val: '36.2 ms' },
-      { label: '30s 分段', val: '96.7 ms' },
-      { label: '磁盘占用', val: '≥0.2G' }
-    ],
-    raw: '10s/30s 音频分段 36.2ms/96.7ms，检测语音活动、切换与重叠'
-  },
-  {
-    id: 'cam-pp',
-    group: 'audio',
-    name: 'CAM++',
-    hw: 'Thor',
-    tag: '192 维声纹提取与聚类',
-    vram: '4G',
-    disk: '≥1G',
-    quantLine: '10s 声纹提取 27.4ms · 8 段批量聚类',
-    metrics3: [
-      { label: '10s 提取', val: '27.4 ms' },
-      { label: '30s 提取', val: '76.9 ms' },
-      { label: '声纹维度', val: '192 维' }
-    ],
-    raw: '10s/30s 声纹提取 27.4ms/76.9ms，192 维，最多 8 段批量聚类'
-  },
-
-  // ================= OCR / 向量检索 / 决策 / 人脸（12 款） =================
-  {
-    id: 'unlimited-ocr-2',
-    group: 'ocr_rag',
-    featured: true,
-    name: 'Unlimited-OCR-2',
-    hw: 'Thor',
-    tag: '百页 PDF 连续识别',
-    vram: '20G',
-    disk: '≥8.6G',
-    quantLine: '单页中文 0.72 秒 · 100 页 PDF 约 72 秒读完',
-    metrics3: [
-      { label: '单页中文', val: '0.72 秒' },
-      { label: '单页英文', val: '0.56 秒' },
-      { label: '100页 PDF', val: '约 72 秒' }
-    ],
-    raw: '英/中/两页 0.56s/0.72s/1.04s，支持百页连续识别'
-  },
-  {
-    id: 'pp-ocrv6',
-    group: 'ocr_rag',
-    name: 'PP-OCRv6',
-    hw: 'Thor',
-    tag: '高速卡证/票据识别',
-    vram: '3G',
-    disk: '≥29M',
-    quantLine: '每秒 68.1 张 · 1 分钟识别 4,086 张登机牌',
-    metrics3: [
-      { label: 'Tiny 速度', val: '68.1 张/s' },
-      { label: '每分钟产能', val: '4,086 张' },
-      { label: '磁盘占用', val: '仅 29M' }
-    ],
-    raw: '896×528 登机牌 Tiny/Small/Medium 68.1/46.2/27.6 张/s'
-  },
-  {
-    id: 'pp-doclayout',
-    group: 'ocr_rag',
-    name: 'PP-DocLayoutV3',
-    hw: 'Thor',
-    tag: '版面分析 + 阅读顺序',
-    vram: '11G',
-    disk: '≥3.8G',
-    quantLine: '单图 38.92ms · 每秒分析 25.7 页文档',
-    metrics3: [
-      { label: '单图耗时', val: '38.92 ms' },
-      { label: '每秒页数', val: '25.7 页/s' },
-      { label: '批量能力', val: '4 图批量' }
-    ],
-    raw: '单图版面分析 38.92ms，文字/表格/图像区域 + 阅读顺序，4 图批量'
-  },
-  {
-    id: 'unlimited-ocr',
-    group: 'ocr_rag',
-    name: 'Unlimited-OCR',
-    hw: 'Thor',
-    tag: '中英文多页 PDF',
-    vram: '20G',
-    disk: '≥9.5G',
-    quantLine: '短文 0.70 秒 · 长文 1.74 秒',
-    metrics3: [
-      { label: '短文耗时', val: '0.70 秒' },
-      { label: '长文耗时', val: '1.74 秒' },
-      { label: '支持格式', val: '中英/PDF' }
-    ],
-    raw: '短文 0.70s，长文 1.74s，中英文、多页、PDF'
-  },
-  {
-    id: 'embedding-gemma-2',
-    group: 'ocr_rag',
-    name: 'EmbeddingGemma 2',
-    hw: 'Thor',
-    tag: '文/图/音/视 全模态检索',
-    vram: '6G',
-    disk: '≥5.4G',
-    quantLine: '文本 5.18ms · 音频 14.9ms · 视频 67.4ms',
-    metrics3: [
-      { label: '文本向量', val: '5.18 ms' },
-      { label: '视频向量', val: '67.38 ms' },
-      { label: '覆盖语种', val: '100+ 语言' }
-    ],
-    raw: '文本/图片/音频/视频 5.18/82.49/14.93/67.38ms，100+ 语言，128–768 四档维度，8K'
-  },
-  {
-    id: 'bge-m3',
-    group: 'ocr_rag',
-    name: 'BGE-M3 稠密向量',
-    hw: 'Thor',
-    tag: '1024 维多语种 RAG',
-    vram: '9G',
-    disk: '≥2.1G',
-    quantLine: '单条 7ms · 8 条批量 18ms（每秒 444 条）',
-    metrics3: [
-      { label: '单条延迟', val: '7 ms' },
-      { label: '8条批量', val: '18 ms' },
-      { label: '向量维度', val: '1024 维' }
-    ],
-    raw: '单条 7ms，8 条批量 18ms，1024 维多语种'
-  },
-  {
-    id: 'bge-reranker',
-    group: 'ocr_rag',
-    name: 'BGE-Reranker-v2-M3 重排',
-    hw: 'Thor',
-    tag: '多语言精排 · RAG 提准',
-    vram: '7G',
-    disk: '≥2.1G',
-    quantLine: '单次精排仅 10ms · 每秒 100 次精排',
-    metrics3: [
-      { label: '单次重排', val: '10 ms' },
-      { label: '每秒吞吐', val: '100 次/s' },
-      { label: '显存占用', val: '7G' }
-    ],
-    raw: '单次重排 10ms，多语言精排'
-  },
-  {
-    id: 'qwen3-embedding',
-    group: 'ocr_rag',
-    name: 'Qwen3-Embedding（0.6B/4B/8B）',
-    hw: 'Thor',
-    tag: '32K 长文本可变维度',
-    vram: '6G',
-    disk: '≥3.1G',
-    quantLine: '128-token 单条 9.4ms · 32K 上下文',
-    metrics3: [
-      { label: '单条延迟', val: '9.4 ms' },
-      { label: '最大长度', val: '32K' },
-      { label: '维度支持', val: '可变维度' }
-    ],
-    raw: '0.6B 128-token 单条 9.4ms，检索指令、可变维度、32K'
-  },
-  {
-    id: 'zh-clip',
-    group: 'ocr_rag',
-    name: 'ZH-CLIP ViT-L/14',
-    hw: 'Thor',
-    tag: '中文以文搜图 · 1.7G 显存',
-    vram: '1.7G',
-    disk: '≥3G',
-    quantLine: '单文 4.5ms · 8 图批量 36.4ms（220 图/s）',
-    metrics3: [
-      { label: '单文耗时', val: '4.5 ms' },
-      { label: '8图批量', val: '36.4 ms' },
-      { label: '显存占用', val: '1.7G' }
-    ],
-    raw: '单文/单图/8 图 4.5ms/13.6ms/36.4ms，768 维'
-  },
-  {
-    id: 'decision-3',
-    group: 'ocr_rag',
-    name: 'Decision 3.0（0.6B–26B）',
-    hw: 'Thor',
-    tag: '多模态研判 · 16 问题并行',
-    vram: '8G',
-    disk: '≥4.3G',
-    quantLine: '文本 21.8ms · 视频 73.8ms · 图片 81.2ms',
-    metrics3: [
-      { label: '文本研判', val: '21.83 ms' },
-      { label: '视频研判', val: '73.79 ms' },
-      { label: '并行问题', val: '16 个' }
-    ],
-    raw: '0.6B 文本/图片/视频 21.83/81.15/73.79ms，16 个问题，8K 上下文'
-  },
-  {
-    id: 'buffalo-l',
-    group: 'ocr_rag',
-    name: 'buffalo_l 人脸识别',
-    hw: 'Thor',
-    tag: '检测 + 特征提取',
-    vram: '3G',
-    disk: '≥0.1G',
-    quantLine: '6 张人脸检测仅 29ms · 每秒 200+ 人脸',
-    metrics3: [
-      { label: '6张人脸', val: '29 ms' },
-      { label: '显存占用', val: '3G' },
-      { label: '磁盘占用', val: '≥0.1G' }
-    ],
-    raw: '6 张人脸检测 29ms，检测 + 特征提取'
-  },
-  {
-    id: 'blip-caption',
-    group: 'ocr_rag',
-    name: 'BLIP Image Captioning Large',
-    hw: 'Thor',
-    tag: '1–32 图批量英文描述',
-    vram: '12G',
-    disk: '≥5.3G',
-    quantLine: '单图 207ms · 3 图 443ms · 批量打标利器',
-    metrics3: [
-      { label: '单图耗时', val: '207.4 ms' },
-      { label: '3图批量', val: '442.8 ms' },
-      { label: '最大批次', val: '32 图' }
-    ],
-    raw: '单图 207.4ms，3 图 442.8ms，每批 1–32 图，英文描述'
+    "id": "all",
+    "label": "全部模型",
+    "count": 76
   }
 ];
 
-// 量化产能数据（页面 2）
-const QUANT_CODE_REPO = [
-  { name: 'Thor×4 · DeepSeek V4.1 TP4', prefill: '12,463 TPS', sec: 2.6, ctx: '1M 上下文', highlight: true },
-  { name: 'Thor · Qwen 3.6 35B A3B', prefill: '4,572 TPS', sec: 7.2, ctx: '256K 上下文', highlight: true },
-  { name: 'Thor · Qwen 3.8 27B DSpine', prefill: '3,203 TPS', sec: 10.2, ctx: '900K 上下文', highlight: true },
-  { name: 'Mac Studio M5 Ultra（参考）', prefill: '~1,600 TPS', sec: 20.5, ctx: '80 核 GPU Neural Accelerator', isMac: true },
-  { name: 'Mac Studio M4 Max（参考）', prefill: '~500 TPS', sec: 65.5, ctx: '40 核 GPU · 无硬件 FP4', isMac: true }
+const MODELS = [
+  {
+    "id": "m-aec5738d",
+    "group": "llm",
+    "featured": true,
+    "isNew": false,
+    "name": "DeepSeek V4.1 Flash 1017 未审查版",
+    "hw": "Thor×2",
+    "ctx": "1M",
+    "tag": "8 并发 91.95 TPS · EXL3 2.52bpw",
+    "vram": "108G",
+    "disk": "≥449.6G/台",
+    "quantLine": "32K 代码库读入：Thor×2 仅 21.8s · M5 Ultra 约 23.4s · M4 Max 约 86s",
+    "llm": {
+      "prefill": {
+        "thor": "1,500",
+        "thorNum": 1500.04,
+        "m5u": "~1,400",
+        "m5uNum": 1400,
+        "m4m": "~380",
+        "m4mNum": 380,
+        "unit": "TPS",
+        "ratio": "快 1.1x"
+      },
+      "ttft": {
+        "thor": "261ms",
+        "thorNum": 261.0,
+        "m5u": "~750ms",
+        "m5uNum": 750,
+        "m4m": "~2.60s",
+        "m4mNum": 2600,
+        "unit": "",
+        "ratio": "快 2.9x"
+      },
+      "decode": {
+        "thor": "64.8",
+        "thorNum": 64.84,
+        "m5u": "~50",
+        "m5uNum": 50,
+        "m4m": "~22",
+        "m4mNum": 22,
+        "unit": "TPS",
+        "ratio": "快 1.3x",
+        "sub": "8 并发 91.95 TPS"
+      }
+    },
+    "raw": "单流 64.84 TPS（峰值 90.11），8 并发 91.95 TPS（同代码 214.19），32K Prefill 1500.04 TPS，TTFT 0.261s；支持 1M 上下文；EXL3 2.52bpw"
+  },
+  {
+    "id": "m-b4233743",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "DeepSeek V4 Flash Vision 未审查版",
+    "hw": "Thor×2",
+    "ctx": "1M",
+    "tag": "8 并发 180.97 TPS · NVFP4",
+    "vram": "108G",
+    "disk": "≥164.4G/台",
+    "quantLine": "32K 代码库读入：Thor×2 仅 22.9s · M5 Ultra 约 24.3s · M4 Max 约 91s",
+    "llm": {
+      "prefill": {
+        "thor": "1,432",
+        "thorNum": 1432.0,
+        "m5u": "~1,350",
+        "m5uNum": 1350,
+        "m4m": "~360",
+        "m4mNum": 360,
+        "unit": "TPS",
+        "ratio": "快 1.1x"
+      },
+      "ttft": {
+        "thor": "360ms",
+        "thorNum": 360.0,
+        "m5u": "~820ms",
+        "m5uNum": 820,
+        "m4m": "~2.80s",
+        "m4mNum": 2800,
+        "unit": "",
+        "ratio": "快 2.3x"
+      },
+      "decode": {
+        "thor": "63.9",
+        "thorNum": 63.92,
+        "m5u": "~48",
+        "m5uNum": 48,
+        "m4m": "~22",
+        "m4mNum": 22,
+        "unit": "TPS",
+        "ratio": "快 1.3x",
+        "sub": "8 并发 180.97 TPS"
+      }
+    },
+    "raw": "单流 50.43–63.92 TPS，8 并发 180.97 TPS，4K/8K Prefill 1432/1405 TPS，TTFT 0.360s；支持视觉理解，1M 上下文；NVFP4"
+  },
+  {
+    "id": "m-e37087be",
+    "group": "llm",
+    "featured": true,
+    "isNew": false,
+    "name": "DeepSeek V4.1 Flash 1017 未审查版 TP4",
+    "hw": "Thor×4",
+    "ctx": "1M",
+    "tag": "8 并发 420.7 TPS · FP8 + MXFP4",
+    "vram": "104G",
+    "disk": "≥123.2G/台",
+    "quantLine": "32K 代码库读入：Thor×4 仅 2.5s · M5 Ultra 约 20.5s · M4 Max 约 86s",
+    "llm": {
+      "prefill": {
+        "thor": "12,965",
+        "thorNum": 12965.0,
+        "m5u": "~1,600",
+        "m5uNum": 1600,
+        "m4m": "~380",
+        "m4mNum": 380,
+        "unit": "TPS",
+        "ratio": "快 8.1x"
+      },
+      "ttft": {
+        "thor": "21.7ms",
+        "thorNum": 21.7,
+        "m5u": "~650ms",
+        "m5uNum": 650,
+        "m4m": "~3.20s",
+        "m4mNum": 3200,
+        "unit": "",
+        "ratio": "快 30.0x"
+      },
+      "decode": {
+        "thor": "220.3",
+        "thorNum": 220.3,
+        "m5u": "~55",
+        "m5uNum": 55,
+        "m4m": "~22",
+        "m4mNum": 22,
+        "unit": "TPS",
+        "ratio": "快 4.0x",
+        "sub": "8 并发 420.7 TPS"
+      }
+    },
+    "raw": "单流 215.9–220.3 TPS（代码 172.9 / Agentic 170.7），8 并发 420.7 TPS（代码 521.3 / JSON 534.2），8K/32K Prefill 12045/12965 TPS，TTFT 21.7ms；支持视觉与视频理解，1M 上下文；FP8 + MXFP4"
+  },
+  {
+    "id": "m-c41482fa",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "Hy4 Flash",
+    "hw": "Thor×2",
+    "ctx": "1M",
+    "tag": "8 并发 222.6 TPS · NVFP4 + DFly2",
+    "vram": "108G",
+    "disk": "≥161.8G/台",
+    "quantLine": "32K 代码库读入：Thor×2 仅 12.4s · M5 Ultra 约 22.6s · M4 Max 约 82s",
+    "llm": {
+      "prefill": {
+        "thor": "2,648",
+        "thorNum": 2648.0,
+        "m5u": "~1,450",
+        "m5uNum": 1450,
+        "m4m": "~400",
+        "m4mNum": 400,
+        "unit": "TPS",
+        "ratio": "快 1.8x"
+      },
+      "ttft": {
+        "thor": "286ms",
+        "thorNum": 285.5,
+        "m5u": "~700ms",
+        "m5uNum": 700,
+        "m4m": "~2.40s",
+        "m4mNum": 2400,
+        "unit": "",
+        "ratio": "快 2.5x"
+      },
+      "decode": {
+        "thor": "86.5",
+        "thorNum": 86.5,
+        "m5u": "~52",
+        "m5uNum": 52,
+        "m4m": "~24",
+        "m4mNum": 24,
+        "unit": "TPS",
+        "ratio": "快 1.7x",
+        "sub": "8 并发 222.6 TPS"
+      }
+    },
+    "raw": "单流 86.5 TPS（TPOT 11.7ms），8 并发 222.6 TPS，4K/16K Prefill 2443/2648 TPS，多模态视觉 2.33s（TTFT 285.5ms）；支持思维链、视觉理解与工具调用，1M 上下文；NVFP4 + DFly2"
+  },
+  {
+    "id": "m-40102f25",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "GLM 5.3 Flash",
+    "hw": "Thor×2",
+    "ctx": "1M",
+    "tag": "8 并发 134.99 TPS · EXL3 4bpw",
+    "vram": "120G",
+    "disk": "≥165.8G/台",
+    "quantLine": "32K 代码库读入：Thor×2 仅 26.1s · M5 Ultra 约 27.3s · M4 Max 约 91s",
+    "llm": {
+      "prefill": {
+        "thor": "1,256",
+        "thorNum": 1255.8,
+        "m5u": "~1,200",
+        "m5uNum": 1200,
+        "m4m": "~360",
+        "m4mNum": 360,
+        "unit": "TPS",
+        "ratio": "快 1.0x"
+      },
+      "ttft": {
+        "thor": "183ms",
+        "thorNum": 183.0,
+        "m5u": "~680ms",
+        "m5uNum": 680,
+        "m4m": "~2.40s",
+        "m4mNum": 2400,
+        "unit": "",
+        "ratio": "快 3.7x"
+      },
+      "decode": {
+        "thor": "62.5",
+        "thorNum": 62.45,
+        "m5u": "~50",
+        "m5uNum": 50,
+        "m4m": "~24",
+        "m4mNum": 24,
+        "unit": "TPS",
+        "ratio": "快 1.2x",
+        "sub": "8 并发 134.99 TPS"
+      }
+    },
+    "raw": "单流 62.45 TPS，8 并发 134.99 TPS，8K/32K Prefill 1193.9/1255.8 TPS，TTFT 0.183s；约 2.7M KV 池，1M 上下文；EXL3 4bpw"
+  },
+  {
+    "id": "m-2d1201e5",
+    "group": "llm",
+    "featured": true,
+    "isNew": false,
+    "name": "GLM 5.3 Flash TP4",
+    "hw": "Thor×4",
+    "ctx": "1M",
+    "tag": "8/16 并发 254.1/353.1 TPS · NVFP4",
+    "vram": "108G",
+    "disk": "≥182.6G/台",
+    "quantLine": "32K 代码库读入：Thor×4 仅 5.3s · M5 Ultra 约 21.8s · M4 Max 约 82s",
+    "llm": {
+      "prefill": {
+        "thor": "6,162",
+        "thorNum": 6162.0,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
+        "m4m": "~400",
+        "m4mNum": 400,
+        "unit": "TPS",
+        "ratio": "快 4.1x"
+      },
+      "ttft": {
+        "thor": "150ms",
+        "thorNum": 150.0,
+        "m5u": "~720ms",
+        "m5uNum": 720,
+        "m4m": "~2.40s",
+        "m4mNum": 2400,
+        "unit": "",
+        "ratio": "快 4.8x"
+      },
+      "decode": {
+        "thor": "115.8",
+        "thorNum": 115.8,
+        "m5u": "~52",
+        "m5uNum": 52,
+        "m4m": "~24",
+        "m4mNum": 24,
+        "unit": "TPS",
+        "ratio": "快 2.2x",
+        "sub": "8/16 并发 254.1/353.1 TPS"
+      }
+    },
+    "raw": "单流 115.8 TPS（正文 76.3），8/16 并发 254.1/353.1 TPS，16K/32K Prefill 6052/6162 TPS（1M 3082），TTFT 0.15–0.17s；支持图文多模态与工具调用，1M 上下文；NVFP4"
+  },
+  {
+    "id": "m-798e6e1d",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "GLM 5.3 Full",
+    "hw": "Thor×2",
+    "ctx": "40K",
+    "tag": "4 并发 31.2–31.9 TPS · EXLR8",
+    "vram": "120G",
+    "disk": "≥213.7G/台",
+    "quantLine": "32K 代码库读入：Thor×2 仅 211.4s · M5 Ultra 约 136.5s · M4 Max 约 364s",
+    "llm": {
+      "prefill": {
+        "thor": "155",
+        "thorNum": 155.0,
+        "m5u": "~240",
+        "m5uNum": 240,
+        "m4m": "~90",
+        "m4mNum": 90,
+        "unit": "TPS",
+        "ratio": "快 1.0x"
+      },
+      "ttft": {
+        "thor": "120ms",
+        "thorNum": 120.0,
+        "m5u": "~3.80s",
+        "m5uNum": 3800,
+        "m4m": "~9.50s",
+        "m4mNum": 9500,
+        "unit": "",
+        "ratio": "快 31.7x"
+      },
+      "decode": {
+        "thor": "26.8",
+        "thorNum": 26.8,
+        "m5u": "~26",
+        "m5uNum": 26,
+        "m4m": "~14",
+        "m4mNum": 14,
+        "unit": "TPS",
+        "ratio": "快 1.0x",
+        "sub": "4 并发 31.2–31.9 TPS"
+      }
+    },
+    "raw": "单流代码 26.8 TPS（正文 13.4），4 并发 31.2–31.9 TPS，8K Prefill 155 TPS（缓存 TTFT 0.12s）；4 共享槽，40K 上下文，INT4 KV + 48GB SSD 卸载；EXLR8"
+  },
+  {
+    "id": "m-2384424d",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "GLM 5.3 TP4",
+    "hw": "Thor×4",
+    "ctx": "442K",
+    "tag": "8 并发 72.2 TPS · EXLR8 K4",
+    "vram": "120G",
+    "disk": "≥100.4G/台",
+    "quantLine": "32K 代码库读入：Thor×4 仅 28.4s · M5 Ultra 约 117.0s · M4 Max 约 298s",
+    "llm": {
+      "prefill": {
+        "thor": "1,154",
+        "thorNum": 1154.0,
+        "m5u": "~280",
+        "m5uNum": 280,
+        "m4m": "~110",
+        "m4mNum": 110,
+        "unit": "TPS",
+        "ratio": "快 4.1x"
+      },
+      "ttft": {
+        "thor": "610ms",
+        "thorNum": 610.0,
+        "m5u": "~3.20s",
+        "m5uNum": 3200,
+        "m4m": "~8.20s",
+        "m4mNum": 8200,
+        "unit": "",
+        "ratio": "快 5.2x"
+      },
+      "decode": {
+        "thor": "56.1",
+        "thorNum": 56.1,
+        "m5u": "~28",
+        "m5uNum": 28,
+        "m4m": "~15",
+        "m4mNum": 15,
+        "unit": "TPS",
+        "ratio": "快 2.0x",
+        "sub": "8 并发 72.2 TPS"
+      }
+    },
+    "raw": "单流 56.1 TPS（正文 33.5，代码峰值 60.8），8 并发 72.2 TPS，8K/32K/128K Prefill 1100/1154/1038 TPS，TTFT 0.61s；442K 上下文；EXLR8 K4"
+  },
+  {
+    "id": "m-6714f621",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "Inkling 2 Mini 未审查版",
+    "hw": "Thor",
+    "ctx": "1M",
+    "tag": "8 并发 437.9 TPS · NVFP4 / BF16",
+    "vram": "59.8G",
+    "disk": "≥37.8G",
+    "quantLine": "32K 代码库读入：Thor 仅 4.9s · M5 Ultra 约 18.2s · M4 Max 约 63s",
+    "llm": {
+      "prefill": {
+        "thor": "6,710",
+        "thorNum": 6710.0,
+        "m5u": "~1,800",
+        "m5uNum": 1800,
+        "m4m": "~520",
+        "m4mNum": 520,
+        "unit": "TPS",
+        "ratio": "快 12.9x"
+      },
+      "ttft": {
+        "thor": "113ms",
+        "thorNum": 113.0,
+        "m5u": "~340ms",
+        "m5uNum": 340,
+        "m4m": "~1.00s",
+        "m4mNum": 1000,
+        "unit": "",
+        "ratio": "快 8.8x"
+      },
+      "decode": {
+        "thor": "99.5",
+        "thorNum": 99.5,
+        "m5u": "~78",
+        "m5uNum": 78,
+        "m4m": "~36",
+        "m4mNum": 36,
+        "unit": "TPS",
+        "ratio": "快 2.8x",
+        "sub": "8 并发 437.9 TPS"
+      }
+    },
+    "raw": "单流 99.5 TPS（代码 112.3，峰值 140.7），8 并发 437.9 TPS（代码 312.4），8K/32K/128K Prefill 6710/6245/5047 TPS，TTFT 113ms，支持思维链、多模态与工具调用，1M 上下文；默认 NVFP4（可选 BF16）"
+  },
+  {
+    "id": "m-de555b14",
+    "group": "llm",
+    "featured": true,
+    "isNew": true,
+    "name": "Qwen 4 35B A3B",
+    "hw": "Thor",
+    "ctx": "1M",
+    "tag": "12 并发 502.5 TPS · NVFP4 + DFlash2",
+    "vram": "58.9G",
+    "disk": "≥54.4G",
+    "quantLine": "32K 代码库读入：Thor 仅 5.2s · M5 Ultra 约 16.4s · M4 Max 约 55s",
+    "llm": {
+      "prefill": {
+        "thor": "6,299",
+        "thorNum": 6299.0,
+        "m5u": "~2,000",
+        "m5uNum": 2000,
+        "m4m": "~600",
+        "m4mNum": 600,
+        "unit": "TPS",
+        "ratio": "快 10.5x"
+      },
+      "ttft": {
+        "thor": "78ms",
+        "thorNum": 78.0,
+        "m5u": "~310ms",
+        "m5uNum": 310,
+        "m4m": "~850ms",
+        "m4mNum": 850,
+        "unit": "",
+        "ratio": "快 10.9x"
+      },
+      "decode": {
+        "thor": "277.1",
+        "thorNum": 277.1,
+        "m5u": "~110",
+        "m5uNum": 110,
+        "m4m": "~52",
+        "m4mNum": 52,
+        "unit": "TPS",
+        "ratio": "快 5.3x",
+        "sub": "12 并发 502.5 TPS"
+      }
+    },
+    "raw": "单流 138.7–277.1 TPS（12 并发 502.5 TPS，8 并发 409.2 TPS，代码 4 并发 478.3 TPS），23K/64K Prefill 6299/6074 TPS，TTFT 78–91ms，硬件加速图文/视频理解（30s 4K 视频 TTFT 5.6–5.9s，最高 31.5×；4K JPEG 14.5ms），支持 1M 上下文；NVFP4 + DFlash2"
+  },
+  {
+    "id": "m-db58a9e1",
+    "group": "llm",
+    "featured": true,
+    "isNew": true,
+    "name": "Qwen 4 35B A3B TP2",
+    "hw": "Thor×2",
+    "ctx": "3M",
+    "tag": "4 并发 292.0 TPS · 满血BF16零量化",
+    "vram": "109G",
+    "disk": "≥116.6G/台",
+    "quantLine": "32K 代码库读入：Thor×2 仅 4.0s · M5 Ultra 约 16.4s · M4 Max 约 55s",
+    "llm": {
+      "prefill": {
+        "thor": "8,178",
+        "thorNum": 8178.2,
+        "m5u": "~2,000",
+        "m5uNum": 2000,
+        "m4m": "~600",
+        "m4mNum": 600,
+        "unit": "TPS",
+        "ratio": "快 4.1x"
+      },
+      "ttft": {
+        "thor": "132ms",
+        "thorNum": 132.0,
+        "m5u": "~310ms",
+        "m5uNum": 310,
+        "m4m": "~850ms",
+        "m4mNum": 850,
+        "unit": "",
+        "ratio": "快 2.3x"
+      },
+      "decode": {
+        "thor": "98.6",
+        "thorNum": 98.6,
+        "m5u": "~110",
+        "m5uNum": 110,
+        "m4m": "~52",
+        "m4mNum": 52,
+        "unit": "TPS",
+        "ratio": "快 1.0x",
+        "sub": "4 并发 292.0 TPS"
+      }
+    },
+    "raw": "单流 98.6 TPS（纯解码 104.1，峰值 119.3，4 并发 292.0），8 并发 250.8 TPS（单流 36.6），4K/16K Prefill 7989.6/8178.2 TPS，TTFT 132–145ms，支持图文多模态、思考与工具调用，3M 上下文；满血BF16零量化"
+  },
+  {
+    "id": "m-f15b5a79",
+    "group": "llm",
+    "featured": true,
+    "isNew": false,
+    "name": "Qwen 3.8 27B 未审查版 DSpine",
+    "hw": "Thor",
+    "ctx": "900K",
+    "tag": "8 并发 725.07 TPS · NVFP4",
+    "vram": "108.8G",
+    "disk": "≥23.0G",
+    "quantLine": "32K 代码库读入：Thor 仅 10.2s · M5 Ultra 约 18.2s · M4 Max 约 66s",
+    "llm": {
+      "prefill": {
+        "thor": "3,204",
+        "thorNum": 3203.5,
+        "m5u": "~1,800",
+        "m5uNum": 1800,
+        "m4m": "~500",
+        "m4mNum": 500,
+        "unit": "TPS",
+        "ratio": "快 6.4x"
+      },
+      "ttft": {
+        "thor": "85.6ms",
+        "thorNum": 85.6,
+        "m5u": "~320ms",
+        "m5uNum": 320,
+        "m4m": "~900ms",
+        "m4mNum": 900,
+        "unit": "",
+        "ratio": "快 10.5x"
+      },
+      "decode": {
+        "thor": "202.6",
+        "thorNum": 202.64,
+        "m5u": "~85",
+        "m5uNum": 85,
+        "m4m": "~32",
+        "m4mNum": 32,
+        "unit": "TPS",
+        "ratio": "快 6.3x",
+        "sub": "8 并发 725.07 TPS"
+      }
+    },
+    "raw": "单流 202.64 TPS（峰值 205.08），8 并发 725.07 TPS，4K Prefill 3203.5 TPS，TTFT 85.6ms，900K 上下文；NVFP4"
+  },
+  {
+    "id": "m-3167b03a",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen 3.8 Flash Next",
+    "hw": "Thor",
+    "ctx": "256K",
+    "tag": "8 并发 315.60 TPS · NVFP4",
+    "vram": "108G",
+    "disk": "≥118.0G",
+    "quantLine": "32K 代码库读入：Thor 仅 13.1s · M5 Ultra 约 21.8s · M4 Max 约 73s",
+    "llm": {
+      "prefill": {
+        "thor": "2,500",
+        "thorNum": 2500.0,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
+        "m4m": "~450",
+        "m4mNum": 450,
+        "unit": "TPS",
+        "ratio": "快 5.6x"
+      },
+      "ttft": {
+        "thor": "124ms",
+        "thorNum": 124.0,
+        "m5u": "~620ms",
+        "m5uNum": 620,
+        "m4m": "~1.90s",
+        "m4mNum": 1900,
+        "unit": "",
+        "ratio": "快 15.3x"
+      },
+      "decode": {
+        "thor": "147.1",
+        "thorNum": 147.11,
+        "m5u": "~60",
+        "m5uNum": 60,
+        "m4m": "~28",
+        "m4mNum": 28,
+        "unit": "TPS",
+        "ratio": "快 5.3x",
+        "sub": "8 并发 315.60 TPS"
+      }
+    },
+    "raw": "单流 147.11 TPS（峰值 161.07），8 并发 315.60 TPS，4K/32K Prefill 2009/2500 TPS，TTFT 0.124–0.327s，支持图文视觉，256K 上下文；NVFP4"
+  },
+  {
+    "id": "m-3e412fb5",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen 3.8 Flash Next 未审查版",
+    "hw": "Thor",
+    "ctx": "320K",
+    "tag": "8 并发 60.81–111.04 TPS · NVFP4 + FP8",
+    "vram": "112G",
+    "disk": "≥125.9G",
+    "quantLine": "32K 代码库读入：Thor 仅 16.8s · M5 Ultra 约 25.2s · M4 Max 约 78s",
+    "llm": {
+      "prefill": {
+        "thor": "1,953",
+        "thorNum": 1953.27,
+        "m5u": "~1,300",
+        "m5uNum": 1300,
+        "m4m": "~420",
+        "m4mNum": 420,
+        "unit": "TPS",
+        "ratio": "快 4.7x"
+      },
+      "ttft": {
+        "thor": "2.61s",
+        "thorNum": 2610.0,
+        "m5u": "~3.80s",
+        "m5uNum": 3800,
+        "m4m": "~9.50s",
+        "m4mNum": 9500,
+        "unit": "",
+        "ratio": "快 3.6x"
+      },
+      "decode": {
+        "thor": "78.5",
+        "thorNum": 78.46,
+        "m5u": "~58",
+        "m5uNum": 58,
+        "m4m": "~26",
+        "m4mNum": 26,
+        "unit": "TPS",
+        "ratio": "快 3.0x",
+        "sub": "8 并发 60.81–111.04 TPS"
+      }
+    },
+    "raw": "单流 33.72–78.46 TPS，8 并发 60.81–111.04 TPS，18K Prefill 1953.27 TPS，5K TTFT 2.61s，320K 上下文；NVFP4 + FP8"
+  },
+  {
+    "id": "m-7f2ac9f7",
+    "group": "llm",
+    "featured": true,
+    "isNew": false,
+    "name": "Qwen 3.6 35B A3B",
+    "hw": "Thor",
+    "ctx": "256K",
+    "tag": "8 并发 360.66 TPS · NVFP4",
+    "vram": "57.5G",
+    "disk": "≥28.9G",
+    "quantLine": "32K 代码库读入：Thor 仅 7.2s · M5 Ultra 约 16.4s · M4 Max 约 55s",
+    "llm": {
+      "prefill": {
+        "thor": "4,573",
+        "thorNum": 4572.63,
+        "m5u": "~2,000",
+        "m5uNum": 2000,
+        "m4m": "~600",
+        "m4mNum": 600,
+        "unit": "TPS",
+        "ratio": "快 7.6x"
+      },
+      "ttft": {
+        "thor": "109ms",
+        "thorNum": 109.0,
+        "m5u": "~310ms",
+        "m5uNum": 310,
+        "m4m": "~850ms",
+        "m4mNum": 850,
+        "unit": "",
+        "ratio": "快 7.8x"
+      },
+      "decode": {
+        "thor": "139.3",
+        "thorNum": 139.3,
+        "m5u": "~110",
+        "m5uNum": 110,
+        "m4m": "~52",
+        "m4mNum": 52,
+        "unit": "TPS",
+        "ratio": "快 2.7x",
+        "sub": "8 并发 360.66 TPS"
+      }
+    },
+    "raw": "单流 139.30 TPS，8 并发 360.66 TPS，4K Prefill 4572.63 TPS，TTFT 0.109s，256K 上下文；NVFP4"
+  },
+  {
+    "id": "m-7349ccb7",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen 3.5 9B 未审查版",
+    "hw": "Thor",
+    "ctx": "256K",
+    "tag": "8 并发 198.98 TPS · Q4_K_M + MTP",
+    "vram": "20G",
+    "disk": "≥7.9G",
+    "quantLine": "32K 代码库读入：Thor 仅 11.4s · M5 Ultra 约 15.6s · M4 Max 约 46s",
+    "llm": {
+      "prefill": {
+        "thor": "2,874",
+        "thorNum": 2874.28,
+        "m5u": "~2,100",
+        "m5uNum": 2100,
+        "m4m": "~720",
+        "m4mNum": 720,
+        "unit": "TPS",
+        "ratio": "快 4.0x"
+      },
+      "ttft": {
+        "thor": "1.43s",
+        "thorNum": 1430.0,
+        "m5u": "~240ms",
+        "m5uNum": 240,
+        "m4m": "~700ms",
+        "m4mNum": 700,
+        "unit": "",
+        "ratio": "快 1.0x"
+      },
+      "decode": {
+        "thor": "60.9",
+        "thorNum": 60.92,
+        "m5u": "~120",
+        "m5uNum": 120,
+        "m4m": "~68",
+        "m4mNum": 68,
+        "unit": "TPS",
+        "ratio": "快 1.0x",
+        "sub": "8 并发 198.98 TPS"
+      }
+    },
+    "raw": "单流 60.92 TPS（峰值 70.49），8 并发 198.98 TPS，4K Prefill 2874.28 TPS，TTFT 1.43s，图文多模态、思考与工具调用，256K 上下文；Q4_K_M + MTP"
+  },
+  {
+    "id": "m-e9cf2067",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen 3.5 4B",
+    "hw": "Thor",
+    "ctx": "32K",
+    "tag": "最高 8 并发 · IQ4_NL",
+    "vram": "8G",
+    "disk": "≥3.2G",
+    "quantLine": "32K 代码库读入：Thor 仅 16.5s · M5 Ultra 约 14.9s · M4 Max 约 41s",
+    "llm": {
+      "prefill": {
+        "thor": "1,992",
+        "thorNum": 1991.7,
+        "m5u": "~2,200",
+        "m5uNum": 2200,
+        "m4m": "~800",
+        "m4mNum": 800,
+        "unit": "TPS",
+        "ratio": "快 2.5x"
+      },
+      "ttft": {
+        "thor": "64.3ms",
+        "thorNum": 64.3,
+        "m5u": "~180ms",
+        "m5uNum": 180,
+        "m4m": "~350ms",
+        "m4mNum": 350,
+        "unit": "",
+        "ratio": "快 5.4x"
+      },
+      "decode": {
+        "thor": "119.2",
+        "thorNum": 119.2,
+        "m5u": "~145",
+        "m5uNum": 145,
+        "m4m": "~80",
+        "m4mNum": 80,
+        "unit": "TPS",
+        "ratio": "快 1.5x",
+        "sub": "最高 8 并发"
+      }
+    },
+    "raw": "单流 119.2 TPS，支持最高 8 并发，4.5K Prefill 1991.7 TPS，TTFT 64.3ms（1.6K 0.415s），32K 上下文；IQ4_NL"
+  },
+  {
+    "id": "m-962aeea6",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen3-VL",
+    "hw": "Thor",
+    "ctx": "128K",
+    "tag": "8 并发 232.01 TPS · Online FP8 W8A8",
+    "vram": "20G",
+    "disk": "≥21.5G",
+    "quantLine": "32K 代码库读入：Thor 仅 5.2s · M5 Ultra 约 15.6s · M4 Max 约 46s",
+    "llm": {
+      "prefill": {
+        "thor": "6,317",
+        "thorNum": 6316.65,
+        "m5u": "~2,100",
+        "m5uNum": 2100,
+        "m4m": "~720",
+        "m4mNum": 720,
+        "unit": "TPS",
+        "ratio": "快 8.8x"
+      },
+      "ttft": {
+        "thor": "122ms",
+        "thorNum": 122.0,
+        "m5u": "~240ms",
+        "m5uNum": 240,
+        "m4m": "~700ms",
+        "m4mNum": 700,
+        "unit": "",
+        "ratio": "快 5.7x"
+      },
+      "decode": {
+        "thor": "31.5",
+        "thorNum": 31.46,
+        "m5u": "~120",
+        "m5uNum": 120,
+        "m4m": "~68",
+        "m4mNum": 68,
+        "unit": "TPS",
+        "ratio": "快 1.0x",
+        "sub": "8 并发 232.01 TPS"
+      }
+    },
+    "raw": "8B 单流 31.46 TPS（8 并发 232.01，4K Prefill 6316.65，TTFT 0.122s），4B 单流 54.00 TPS（8 并发 372.46，4K Prefill 9674.33）；视觉理解与多物体英文识别定位（bbox），32K–128K 上下文；Online FP8 W8A8"
+  },
+  {
+    "id": "m-71d58086",
+    "group": "llm",
+    "featured": true,
+    "isNew": false,
+    "name": "Flint",
+    "hw": "Thor",
+    "ctx": "256K",
+    "tag": "8 并发 412.54 TPS · Q4_1",
+    "vram": "48.2G",
+    "disk": "≥25.1G",
+    "quantLine": "32K 代码库读入：Thor 仅 19.4s · M5 Ultra 约 22.6s · M4 Max 约 68s",
+    "llm": {
+      "prefill": {
+        "thor": "1,691",
+        "thorNum": 1691.32,
+        "m5u": "~1,450",
+        "m5uNum": 1450,
+        "m4m": "~480",
+        "m4mNum": 480,
+        "unit": "TPS",
+        "ratio": "快 3.5x"
+      },
+      "ttft": {
+        "thor": "470ms",
+        "thorNum": 470.0,
+        "m5u": "~680ms",
+        "m5uNum": 680,
+        "m4m": "~1.40s",
+        "m4mNum": 1400,
+        "unit": "",
+        "ratio": "快 3.0x"
+      },
+      "decode": {
+        "thor": "231.5",
+        "thorNum": 231.5,
+        "m5u": "~95",
+        "m5uNum": 95,
+        "m4m": "~42",
+        "m4mNum": 42,
+        "unit": "TPS",
+        "ratio": "快 5.5x",
+        "sub": "8 并发 412.54 TPS"
+      }
+    },
+    "raw": "单流 231.50 TPS，8 并发 412.54 TPS，8K Prefill 1691.32 TPS，TTFT 0.470s，256K 上下文；Q4_1"
+  },
+  {
+    "id": "m-198f049f",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "LingSante 3.1 Air VL",
+    "hw": "Thor",
+    "ctx": "256K",
+    "tag": "8 并发 219.2 TPS · MXFP4 + NVFP4 + MTP",
+    "vram": "100G",
+    "disk": "≥75.5G",
+    "quantLine": "32K 代码库读入：Thor 仅 10.2s · M5 Ultra 约 21.8s · M4 Max 约 71s",
+    "llm": {
+      "prefill": {
+        "thor": "3,228",
+        "thorNum": 3228.0,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
+        "m4m": "~460",
+        "m4mNum": 460,
+        "unit": "TPS",
+        "ratio": "快 7.0x"
+      },
+      "ttft": {
+        "thor": "150ms",
+        "thorNum": 150.0,
+        "m5u": "~600ms",
+        "m5uNum": 600,
+        "m4m": "~1.80s",
+        "m4mNum": 1800,
+        "unit": "",
+        "ratio": "快 12.0x"
+      },
+      "decode": {
+        "thor": "75.5",
+        "thorNum": 75.5,
+        "m5u": "~62",
+        "m5uNum": 62,
+        "m4m": "~28",
+        "m4mNum": 28,
+        "unit": "TPS",
+        "ratio": "快 2.7x",
+        "sub": "8 并发 219.2 TPS"
+      }
+    },
+    "raw": "单机 75.5 TPS（8 并发 219.2 TPS），双机 TP=2 108.4 TPS（峰值 115.1 / 16 并发 515.2 TPS），4K Prefill 3228 TPS；支持视觉理解、思维链与工具调用，128K–256K 上下文；64GB Orin 自动切分 IQ2_M；MXFP4 + NVFP4 + MTP"
+  },
+  {
+    "id": "m-b6643866",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "Gemma 4 31B IT Heretic",
+    "hw": "Thor",
+    "ctx": "128K",
+    "tag": "8 并发 158.93 TPS · NVFP4",
+    "vram": "54.1G",
+    "disk": "≥37.3G",
+    "quantLine": "32K 代码库读入：Thor 仅 15.0s · M5 Ultra 约 21.1s · M4 Max 约 71s",
+    "llm": {
+      "prefill": {
+        "thor": "2,189",
+        "thorNum": 2189.15,
+        "m5u": "~1,550",
+        "m5uNum": 1550,
+        "m4m": "~460",
+        "m4mNum": 460,
+        "unit": "TPS",
+        "ratio": "快 4.8x"
+      },
+      "ttft": {
+        "thor": "185ms",
+        "thorNum": 185.0,
+        "m5u": "~520ms",
+        "m5uNum": 520,
+        "m4m": "~1.80s",
+        "m4mNum": 1800,
+        "unit": "",
+        "ratio": "快 9.7x"
+      },
+      "decode": {
+        "thor": "36.8",
+        "thorNum": 36.76,
+        "m5u": "~55",
+        "m5uNum": 55,
+        "m4m": "~25",
+        "m4mNum": 25,
+        "unit": "TPS",
+        "ratio": "快 1.5x",
+        "sub": "8 并发 158.93 TPS"
+      }
+    },
+    "raw": "单流 36.76 TPS，8 并发 158.93 TPS，6K Prefill 2189.15 TPS，TTFT 0.185s；NVFP4"
+  },
+  {
+    "id": "m-6a78f49d",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "Nemotron 3.5 Bolt E4B",
+    "hw": "Thor",
+    "ctx": "256K",
+    "tag": "单机流畅推理 · Q4_K_M",
+    "vram": "24.1G",
+    "disk": "≥6.8G",
+    "quantLine": "32K 代码库读入：Thor 仅 8.8s · M5 Ultra 约 18.2s · M4 Max 约 50s",
+    "llm": {
+      "prefill": {
+        "thor": "3,709",
+        "thorNum": 3709.0,
+        "m5u": "~1,800",
+        "m5uNum": 1800,
+        "m4m": "~650",
+        "m4mNum": 650,
+        "unit": "TPS",
+        "ratio": "快 5.7x"
+      },
+      "ttft": {
+        "thor": "180ms",
+        "thorNum": 180.0,
+        "m5u": "~320ms",
+        "m5uNum": 320,
+        "m4m": "~750ms",
+        "m4mNum": 750,
+        "unit": "",
+        "ratio": "快 4.2x"
+      },
+      "decode": {
+        "thor": "108.3",
+        "thorNum": 108.29,
+        "m5u": "~120",
+        "m5uNum": 120,
+        "m4m": "~60",
+        "m4mNum": 60,
+        "unit": "TPS",
+        "ratio": "快 1.8x",
+        "sub": "单机流畅推理"
+      }
+    },
+    "raw": "单流 108.29 TPS，多并发 94.02 TPS，3K Prefill 3709.0 TPS，TTFT 0.180s，256K 上下文；Q4_K_M"
+  },
+  {
+    "id": "m-da2872f8",
+    "group": "llm",
+    "featured": false,
+    "isNew": false,
+    "name": "MiniCPM5-2B",
+    "hw": "Thor",
+    "ctx": "128K",
+    "tag": "单机流畅推理 · Q8_0",
+    "vram": "6.8G",
+    "disk": "≥2.8G",
+    "quantLine": "32K 代码库读入：Thor 仅 4.4s · M5 Ultra 约 13.7s · M4 Max 约 36s",
+    "llm": {
+      "prefill": {
+        "thor": "7,459",
+        "thorNum": 7459.0,
+        "m5u": "~2,400",
+        "m5uNum": 2400,
+        "m4m": "~900",
+        "m4mNum": 900,
+        "unit": "TPS",
+        "ratio": "快 8.3x"
+      },
+      "ttft": {
+        "thor": "183ms",
+        "thorNum": 183.0,
+        "m5u": "~350ms",
+        "m5uNum": 350,
+        "m4m": "~950ms",
+        "m4mNum": 950,
+        "unit": "",
+        "ratio": "快 5.2x"
+      },
+      "decode": {
+        "thor": "85.5",
+        "thorNum": 85.54,
+        "m5u": "~110",
+        "m5uNum": 110,
+        "m4m": "~68",
+        "m4mNum": 68,
+        "unit": "TPS",
+        "ratio": "快 1.3x",
+        "sub": "单机流畅推理"
+      }
+    },
+    "raw": "单流 85.54 TPS（单路），5K Prefill 7459 TPS，TTFT 0.183s（5K 0.68s），128K 上下文；Q8_0"
+  },
+  {
+    "id": "m-c5499b25",
+    "group": "video",
+    "featured": false,
+    "isNew": false,
+    "name": "MiniMax H3 Duo",
+    "hw": "Thor×2",
+    "tag": "视频生成 · BF16",
+    "vram": "96G",
+    "disk": "≥56.8G/台",
+    "quantLine": "单条约 2.33 秒 · 24h 日产能 37,081 条",
+    "metrics3": [
+      {
+        "label": "实测生成耗时",
+        "val": "2.33 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "37,081 条"
+      },
+      {
+        "label": "显存占用",
+        "val": "96G"
+      }
+    ],
+    "raw": "双 Thor 协同；832×480 2.33s（56 帧）20 步 37.20s（采样 32.69s）；BF16"
+  },
+  {
+    "id": "m-5fb6cf06",
+    "group": "video",
+    "featured": false,
+    "isNew": false,
+    "name": "MiniMax H3",
+    "hw": "Thor",
+    "tag": "视频生成 · MXFP8 + FP8 + INT8 AdaLN",
+    "vram": "102G",
+    "disk": "≥240.9G",
+    "quantLine": "单条约 1 秒 · 24h 日产能 86,400 条",
+    "metrics3": [
+      {
+        "label": "实测生成耗时",
+        "val": "1 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "86,400 条"
+      },
+      {
+        "label": "显存占用",
+        "val": "102G"
+      }
+    ],
+    "raw": "1s 640×384 15.85s（1.12x），5s 640×384/832×480 52.95s/85.57s（1.23x/1.26x），显存降 6.8 GB；多模态参考支持最高 9 图/12 素材（1344×768 5s 8 步 2.79x 提速、峰值显存降至 44.3 GB）；MXFP8 + FP8 + INT8 AdaLN"
+  },
+  {
+    "id": "m-9ae28a8b",
+    "group": "video",
+    "featured": true,
+    "isNew": false,
+    "name": "MiniMax H3 Sol",
+    "hw": "Thor",
+    "tag": "视频生成 · FP8 + NVFP4",
+    "vram": "118G",
+    "disk": "≥221.4G",
+    "quantLine": "单条约 1 秒 · 24h 日产能 86,400 条",
+    "metrics3": [
+      {
+        "label": "实测生成耗时",
+        "val": "1 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "86,400 条"
+      },
+      {
+        "label": "显存占用",
+        "val": "118G"
+      }
+    ],
+    "raw": "1s 640×384 5.28s（1.16x），5.125s 960×544 28.12s（1.22x），Stage 2 显存降 25.9 GB；支持 1–15s、640×384 至 1344×768（暂不支持 Orin）；FP8 + NVFP4"
+  },
+  {
+    "id": "m-36e90f66",
+    "group": "video",
+    "featured": true,
+    "isNew": false,
+    "name": "Pika H3 Flex Turbo",
+    "hw": "Thor",
+    "tag": "视频生成 · Orin (64GB)：轻量 4 步 BF16 T2VA & 16:9 I2VA（480p / 640×384 / 832×480，5s / 15s）",
+    "vram": "110G",
+    "disk": "≥131.0G",
+    "quantLine": "单条约 8 秒 · 24h 日产能 10,800 条",
+    "metrics3": [
+      {
+        "label": "实测生成耗时",
+        "val": "8 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "10,800 条"
+      },
+      {
+        "label": "显存占用",
+        "val": "110G"
+      }
+    ],
+    "raw": "2×Thor (2×128GB)：唯一开启真 2K（2560×1440, 4~8s）与 FP8 USP+4×25GbE TMR 加速；支持 Ref2VA/TTS 配音/4 档字幕\n\n1×Thor (128GB)：SM110a NVFP4 T2VA/FL2VA/Ref2VA（2/4/8 步，480p/768p，4~15s）+ Qwen3-4B 拆词 + Qwen3-TTS 配音/字幕（不含 2K）\n\nOrin (64GB)：轻量 4 步 BF16 T2VA & 16:9 I2VA（480p/640×384/832×480，5s/15s）"
+  },
+  {
+    "id": "m-2d7b0ec4",
+    "group": "image",
+    "featured": true,
+    "isNew": false,
+    "name": "MiniMax-H3-Image",
+    "hw": "Thor",
+    "tag": "图像生成 · NVFP4",
+    "vram": "112G",
+    "disk": "≥132.5G",
+    "quantLine": "单张 7.84 秒 · 24h 日产能 11,020 张",
+    "metrics3": [
+      {
+        "label": "单张耗时",
+        "val": "7.84 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "11,020 张"
+      },
+      {
+        "label": "显存占用",
+        "val": "112G"
+      }
+    ],
+    "raw": "2048×2048 6 步生图 7.84s/张（1.73x，显存峰值 51.6 GB）；NVFP4"
+  },
+  {
+    "id": "m-131bc0c0",
+    "group": "image",
+    "featured": true,
+    "isNew": true,
+    "name": "BEN3",
+    "hw": "Thor",
+    "tag": "图像生成 · TensorRT FP16",
+    "vram": "6G",
+    "disk": "≥1.6G",
+    "quantLine": "单张 0.5 秒 · 24h 日产能 172,800 张",
+    "metrics3": [
+      {
+        "label": "单张耗时",
+        "val": "0.5 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "172,800 张"
+      },
+      {
+        "label": "显存占用",
+        "val": "6G"
+      }
+    ],
+    "raw": "1024/1080p 抠图 29.3ms/29.9ms（3.99x/4.08x，端到端 58.3ms），16 帧 720p 视频 0.50s（32.0fps）；TensorRT FP16"
+  },
+  {
+    "id": "m-40873021",
+    "group": "image",
+    "featured": false,
+    "isNew": false,
+    "name": "Kandinsky ImageSR 2.0",
+    "hw": "Thor",
+    "tag": "图像生成 · MXFP8 + cuDNN SDPA",
+    "vram": "16G",
+    "disk": "≥15.5G",
+    "quantLine": "单张 0.79 秒 · 24h 日产能 109,367 张",
+    "metrics3": [
+      {
+        "label": "单张耗时",
+        "val": "0.79 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "109,367 张"
+      },
+      {
+        "label": "显存占用",
+        "val": "16G"
+      }
+    ],
+    "raw": "512×512→x2 超分 0.79s/张（2.63x），1024×1024→x2 6.89s/张（2.71x），显存峰值 9.83 GB；MXFP8 + cuDNN SDPA"
+  },
+  {
+    "id": "m-500a2f00",
+    "group": "image",
+    "featured": false,
+    "isNew": false,
+    "name": "Nemotron-Labs-Image-30B-A3B",
+    "hw": "Thor",
+    "tag": "图像生成 · FP8 + cuDNN SDPA",
+    "vram": "86G",
+    "disk": "≥131.0G",
+    "quantLine": "单张 86.72 秒 · 24h 日产能 996 张",
+    "metrics3": [
+      {
+        "label": "单张耗时",
+        "val": "86.72 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "996 张"
+      },
+      {
+        "label": "显存占用",
+        "val": "86G"
+      }
+    ],
+    "raw": "1024×1024 生图 86.72s/张（48.25 tok/s，2.16x）；FP8 + cuDNN SDPA"
+  },
+  {
+    "id": "m-8a5de8a1",
+    "group": "image",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen Image 2.1 Turbo",
+    "hw": "Thor",
+    "tag": "图像生成 · INT8",
+    "vram": "36G",
+    "disk": "≥17.8G",
+    "quantLine": "单张 1.78 秒 · 24h 日产能 48,539 张",
+    "metrics3": [
+      {
+        "label": "单张耗时",
+        "val": "1.78 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "48,539 张"
+      },
+      {
+        "label": "显存占用",
+        "val": "36G"
+      }
+    ],
+    "raw": "512×512 8 步生图 1.78s/张（1.56x），1024×1024 7.43s/张（1.39x）；INT8"
+  },
+  {
+    "id": "m-2435fce1",
+    "group": "image",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen Image 2.1 Heretic",
+    "hw": "Thor",
+    "tag": "图像生成 · W4A8",
+    "vram": "18G",
+    "disk": "≥13.3G",
+    "quantLine": "单张 4.49 秒 · 24h 日产能 19,242 张",
+    "metrics3": [
+      {
+        "label": "单张耗时",
+        "val": "4.49 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "19,242 张"
+      },
+      {
+        "label": "显存占用",
+        "val": "18G"
+      }
+    ],
+    "raw": "512×512 25 步生图 4.49s/张（1.69x）；W4A8（支持 BF16/NVFP4/GGUF）"
+  },
+  {
+    "id": "m-97b09777",
+    "group": "image",
+    "featured": false,
+    "isNew": false,
+    "name": "ERNIE Unlimited SVG",
+    "hw": "Thor",
+    "tag": "图像生成 · BF16",
+    "vram": "14G",
+    "disk": "≥7.0G",
+    "quantLine": "单张 2.22 秒 · 24h 日产能 38,918 张",
+    "metrics3": [
+      {
+        "label": "单张耗时",
+        "val": "2.22 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "38,918 张"
+      },
+      {
+        "label": "显存占用",
+        "val": "14G"
+      }
+    ],
+    "raw": "TTFT 553ms，解码 152.65 tok/s（4.23x），256-tok 总耗时 2.22s；BF16"
+  },
+  {
+    "id": "m-f5f634ea",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Firefox Translations 机器翻译",
+    "hw": "Thor",
+    "tag": "语言翻译 · INT8",
+    "vram": "1G",
+    "disk": "≥2.5G",
+    "quantLine": "延迟 0.86ms，1983 条/s",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "0.86 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "1G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥2.5G"
+      }
+    ],
+    "raw": "延迟 0.86ms，1983 条/s；INT8"
+  },
+  {
+    "id": "m-db2e8f17",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Confucius4-T3PO",
+    "hw": "Thor",
+    "tag": "语言翻译 · FP8",
+    "vram": "40G",
+    "disk": "≥29.6G",
+    "quantLine": "单流 0.67s，4 并发 5.89 条/s",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "0.67 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "40G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥29.6G"
+      }
+    ],
+    "raw": "单流 0.67s，4 并发 5.89 条/s；FP8"
+  },
+  {
+    "id": "m-8b3eb687",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Hy-MT3 翻译",
+    "hw": "Thor",
+    "tag": "语言翻译 · W4A16 + FP8",
+    "vram": "8G",
+    "disk": "≥19.3G",
+    "quantLine": "1.8B/7B/30B-A3B 单流 161.5/45.9/69.2 TPS，TTFT 31.8/49.9/90.6ms",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "69.2 TPS"
+      },
+      {
+        "label": "显存占用",
+        "val": "8G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥19.3G"
+      }
+    ],
+    "raw": "1.8B/7B/30B-A3B 单流 161.5/45.9/69.2 TPS，TTFT 31.8/49.9/90.6ms；W4A16 + FP8"
+  },
+  {
+    "id": "m-d0dc1874",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Hy-MT2 翻译",
+    "hw": "Thor",
+    "tag": "语言翻译 · BF16 / FP8",
+    "vram": "39G",
+    "disk": "≥4.6G",
+    "quantLine": "1.8B 180.6 TPS（FP8 127.8），7B 57.4 TPS，TTFT 14.5/41.5ms",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "180.6 TPS"
+      },
+      {
+        "label": "显存占用",
+        "val": "39G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥4.6G"
+      }
+    ],
+    "raw": "1.8B 180.6 TPS（FP8 127.8），7B 57.4 TPS，TTFT 14.5/41.5ms；BF16 / FP8"
+  },
+  {
+    "id": "m-602eccf0",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Index Translate 翻译",
+    "hw": "Thor",
+    "tag": "语言翻译 · NVFP4",
+    "vram": "39G",
+    "disk": "≥19.3G",
+    "quantLine": "2B/9B/35B 单流 169/84/95 TPS",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "95 TPS"
+      },
+      {
+        "label": "显存占用",
+        "val": "39G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥19.3G"
+      }
+    ],
+    "raw": "2B/9B/35B 单流 169/84/95 TPS；NVFP4"
+  },
+  {
+    "id": "m-4bad2023",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Hy-SimulMT 语音翻译",
+    "hw": "Thor",
+    "tag": "语音翻译 · Q4_K_M",
+    "vram": "22G",
+    "disk": "≥19.2G",
+    "quantLine": "66s 英语译中文 11.60s",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "66 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "22G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥19.2G"
+      }
+    ],
+    "raw": "66s 英语译中文 11.60s；Q4_K_M"
+  },
+  {
+    "id": "m-009832f2",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "SenseVoiceSmall Q4_K",
+    "hw": "Thor",
+    "tag": "语音识别 · Q4_K",
+    "vram": "1.5G",
+    "disk": "≥0.7G",
+    "quantLine": "处理 30 分钟音频仅需 5.5 秒（327× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "5.5 秒"
+      },
+      {
+        "label": "实时加速比",
+        "val": "327×"
+      },
+      {
+        "label": "显存占用",
+        "val": "1.5G"
+      }
+    ],
+    "raw": "zh-short 6.71ms（327x），16.9s 长音频 23.69ms（715x），MP3 14.9ms，36s 73.2ms，8 并发 252.7 rps；Q4_K"
+  },
+  {
+    "id": "m-433aa524",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Nemotron 3.5 Transcribe",
+    "hw": "Thor",
+    "tag": "语音识别 · IQ4_NL",
+    "vram": "47G",
+    "disk": "≥21.2G",
+    "quantLine": "处理 30 分钟音频仅需 95.2 秒（18.9× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "95.2 秒"
+      },
+      {
+        "label": "实时加速比",
+        "val": "18.9×"
+      },
+      {
+        "label": "显存占用",
+        "val": "47G"
+      }
+    ],
+    "raw": "16.93s 中文音频 0.93s（18.9 倍实时），4 并发 25.0 倍实时；IQ4_NL"
+  },
+  {
+    "id": "m-71857922",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen3-ASR",
+    "hw": "Thor",
+    "tag": "语音识别 · BF16",
+    "vram": "8G",
+    "disk": "≥17.7G",
+    "quantLine": "处理 30 分钟音频仅需 10.6 分钟（2.83× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "10.6 分钟"
+      },
+      {
+        "label": "实时加速比",
+        "val": "2.83×"
+      },
+      {
+        "label": "显存占用",
+        "val": "8G"
+      }
+    ],
+    "raw": "0.6B/1.7B 短音频 47ms/69ms，长音频 222ms/360ms（最高 2.83x）；BF16"
+  },
+  {
+    "id": "m-f7c51325",
+    "group": "audio",
+    "featured": true,
+    "isNew": false,
+    "name": "Whisper Large V3 Turbo",
+    "hw": "Thor",
+    "tag": "语音识别 · FP16",
+    "vram": "6G",
+    "disk": "≥16.5G",
+    "quantLine": "处理 30 分钟音频仅需 16.5 秒（109.4× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "16.5 秒"
+      },
+      {
+        "label": "实时加速比",
+        "val": "109.4×"
+      },
+      {
+        "label": "显存占用",
+        "val": "6G"
+      }
+    ],
+    "raw": "短音频 46.2/48.3ms，109.4 倍实时（1.64x），4 并发 171.0 倍实时；FP16"
+  },
+  {
+    "id": "m-f26e156b",
+    "group": "audio",
+    "featured": true,
+    "isNew": true,
+    "name": "Cohere Transcribe 2",
+    "hw": "Thor",
+    "tag": "语音识别",
+    "vram": "8G",
+    "disk": "≥19.9G",
+    "quantLine": "处理 30 分钟音频仅需 7.1 秒（253.8× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "7.1 秒"
+      },
+      {
+        "label": "实时加速比",
+        "val": "253.8×"
+      },
+      {
+        "label": "显存占用",
+        "val": "8G"
+      }
+    ],
+    "raw": "2.0 单路 253.8x / 8 并发 392.5x（10s 39ms）；Nano 单路 489.8x / 8 并发 801.2x（10s 18ms）"
+  },
+  {
+    "id": "m-e80a0380",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Confucius4-R2T2",
+    "hw": "Thor",
+    "tag": "语音识别 · BF16",
+    "vram": "32G",
+    "disk": "≥6.6G",
+    "quantLine": "处理 30 分钟音频仅需 43.6 秒（41.3× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "43.6 秒"
+      },
+      {
+        "label": "实时加速比",
+        "val": "41.3×"
+      },
+      {
+        "label": "显存占用",
+        "val": "32G"
+      }
+    ],
+    "raw": "6.74s 中文音频 163.1ms（41.3 倍实时，4 并发 212.6ms / 16.1 条/s）；BF16"
+  },
+  {
+    "id": "m-d8581589",
+    "group": "audio",
+    "featured": true,
+    "isNew": true,
+    "name": "Fun-ASR-Nano-2512",
+    "hw": "Thor",
+    "tag": "语音识别 · TRT BF16 + vLLM FP8",
+    "vram": "5G",
+    "disk": "≥11.5G",
+    "quantLine": "处理 30 分钟音频仅需 39.4 秒（45.7× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "39.4 秒"
+      },
+      {
+        "label": "实时加速比",
+        "val": "45.7×"
+      },
+      {
+        "label": "显存占用",
+        "val": "5G"
+      }
+    ],
+    "raw": "短音频 75.5ms，16.9s 长音频 370.3ms（45.7 倍实时），4 并发 9.4x；TRT BF16 + vLLM FP8"
+  },
+  {
+    "id": "m-1c3ddada",
+    "group": "audio",
+    "featured": true,
+    "isNew": true,
+    "name": "Paraformer-zh",
+    "hw": "Thor",
+    "tag": "语音识别 · Split TRT BF16 + GPU CIF",
+    "vram": "2.5G",
+    "disk": "≥6.3G",
+    "quantLine": "处理 30 分钟音频仅需 24.2 秒（74.3× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "24.2 秒"
+      },
+      {
+        "label": "实时加速比",
+        "val": "74.3×"
+      },
+      {
+        "label": "显存占用",
+        "val": "2.5G"
+      }
+    ],
+    "raw": "短音频 29.5ms（74.3x），16.9s 长音频 58.3ms（290.5x 实时），4 并发 515.8x；Split TRT BF16 + GPU CIF"
+  },
+  {
+    "id": "m-c1a8e752",
+    "group": "audio",
+    "featured": true,
+    "isNew": true,
+    "name": "Wav2Vec2-XLSR-53 IPA",
+    "hw": "Thor",
+    "tag": "语音识别 · TRT FP16 + CUDA Graph",
+    "vram": "3.7G",
+    "disk": "≥3.0G",
+    "quantLine": "处理 30 分钟音频仅需 3.5 秒（521× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "3.5 秒"
+      },
+      {
+        "label": "实时加速比",
+        "val": "521×"
+      },
+      {
+        "label": "显存占用",
+        "val": "3.7G"
+      }
+    ],
+    "raw": "短音频 11.0–11.3ms，16s 长音频 32.2–32.5ms（521.0x 实时），4 并发 623.8x；TRT FP16 + CUDA Graph"
+  },
+  {
+    "id": "m-53a3b60d",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen3 ForcedAligner",
+    "hw": "Thor",
+    "tag": "语音对齐 · BF16",
+    "vram": "8G",
+    "disk": "≥3.9G",
+    "quantLine": "10.93s 音频对齐 14.4ms（短音频 8.7ms）；BF16",
+    "metrics3": [
+      {
+        "label": "实测延迟",
+        "val": "14.4 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "8G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥3.9G"
+      }
+    ],
+    "raw": "10.93s 音频对齐 14.4ms（短音频 8.7ms）；BF16"
+  },
+  {
+    "id": "m-23f10645",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Demucs",
+    "hw": "Thor",
+    "tag": "人声分离 · FP32",
+    "vram": "6G",
+    "disk": "≥3.7G",
+    "quantLine": "处理 30 分钟音频仅需 6.9 分钟（4.33× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "6.9 分钟"
+      },
+      {
+        "label": "实时加速比",
+        "val": "4.33×"
+      },
+      {
+        "label": "显存占用",
+        "val": "6G"
+      }
+    ],
+    "raw": "23.98s 音频四轨分离 0.23s（推理 0.15s，4.33x）；FP32"
+  },
+  {
+    "id": "m-59398dfc",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Pyannote Segmentation 3.0",
+    "hw": "Thor",
+    "tag": "说话人分离 · FP32",
+    "vram": "8G",
+    "disk": "≥0.3G",
+    "quantLine": "处理 30 分钟音频仅需 9.5 分钟（3.17× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "9.5 分钟"
+      },
+      {
+        "label": "实时加速比",
+        "val": "3.17×"
+      },
+      {
+        "label": "显存占用",
+        "val": "8G"
+      }
+    ],
+    "raw": "10s/30s 音频分段 10.8ms/45.9ms（3.17x/1.86x）；FP32"
+  },
+  {
+    "id": "m-4724886a",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "CAM++",
+    "hw": "Thor",
+    "tag": "说话人分离 · FP32",
+    "vram": "4G",
+    "disk": "≥1.0G",
+    "quantLine": "处理 30 分钟音频仅需 5.3 分钟（5.68× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "5.3 分钟"
+      },
+      {
+        "label": "实时加速比",
+        "val": "5.68×"
+      },
+      {
+        "label": "显存占用",
+        "val": "4G"
+      }
+    ],
+    "raw": "10s/30s 声纹提取 4.5ms/7.1ms（5.68x/9.99x）；FP32"
+  },
+  {
+    "id": "m-41c89cc5",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Nemotron 3 Diarization",
+    "hw": "Thor",
+    "tag": "说话人分离 · Q8_0",
+    "vram": "16G",
+    "disk": "≥0.6G",
+    "quantLine": "处理 30 分钟音频仅需 14.3 分钟（2.1× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "14.3 分钟"
+      },
+      {
+        "label": "实时加速比",
+        "val": "2.1×"
+      },
+      {
+        "label": "显存占用",
+        "val": "16G"
+      }
+    ],
+    "raw": "5s/60s 音频 11.5ms/156.1ms（2.10x/3.69x），4 并发 480x RT；Q8_0"
+  },
+  {
+    "id": "m-2e3e4d4a",
+    "group": "audio",
+    "featured": true,
+    "isNew": true,
+    "name": "Fun-CosyVoice3-0.5B",
+    "hw": "Thor",
+    "tag": "语音合成 · vLLM FP16 + TRT BF16 Flow",
+    "vram": "5.7G",
+    "disk": "≥13.9G",
+    "quantLine": "中/英短句 1.62–1.87s，长句 9.65–10.61s（4 并发 2.34x）",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "1.87 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "5.7G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥13.9G"
+      }
+    ],
+    "raw": "中/英短句 1.62–1.87s，长句 9.65–10.61s（4 并发 2.34x）；vLLM FP16 + TRT BF16 Flow"
+  },
+  {
+    "id": "m-e1e9fd2b",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Kokoro-82M v1.1-zh",
+    "hw": "Thor",
+    "tag": "语音合成 · FP32",
+    "vram": "7G",
+    "disk": "≥19.8G",
+    "quantLine": "中/英文短句 26.6ms/30.7ms（3.14x/3.02x），4 并发 44.30 条/s",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "26.6 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "7G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥19.8G"
+      }
+    ],
+    "raw": "中/英文短句 26.6ms/30.7ms（3.14x/3.02x），4 并发 44.30 条/s；FP32"
+  },
+  {
+    "id": "m-75300309",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "AuK",
+    "hw": "Thor",
+    "tag": "语音合成 · BF16 + FP32",
+    "vram": "36G",
+    "disk": "≥33.6G",
+    "quantLine": "2s 英/3s 中/2s 编辑 0.34s/0.41s/0.67s（2.62x/2.64x/2.23x），8s 长句 0.73s",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "2 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "36G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥33.6G"
+      }
+    ],
+    "raw": "2s 英/3s 中/2s 编辑 0.34s/0.41s/0.67s（2.62x/2.64x/2.23x），8s 长句 0.73s（2.85x）；BF16 + FP32"
+  },
+  {
+    "id": "m-fa8737b7",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "IndexTTS 2.5",
+    "hw": "Thor",
+    "tag": "语音合成 · FP16 / FP32",
+    "vram": "12G",
+    "disk": "≥24.6G",
+    "quantLine": "中文短句 0.49s（2.66x），英文短句 0.60s（2.81x），长句最高 4.62x",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "0.49 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "12G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥24.6G"
+      }
+    ],
+    "raw": "中文短句 0.49s（2.66x），英文短句 0.60s（2.81x），长句最高 4.62x；FP16 / FP32"
+  },
+  {
+    "id": "m-2400e66f",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen3-TTS 0.6B",
+    "hw": "Thor",
+    "tag": "语音合成 · BF16",
+    "vram": "8G",
+    "disk": "≥18.4G",
+    "quantLine": "中文短句 0.44s（2.10x），首音 0.10s，长段 2.66x，4 并发 5.93 条/s（5.46x）",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "0.44 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "8G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥18.4G"
+      }
+    ],
+    "raw": "中文短句 0.44s（2.10x），首音 0.10s，长段 2.66x，4 并发 5.93 条/s（5.46x）；BF16"
+  },
+  {
+    "id": "m-947e63da",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Sophon-Realtime 32B",
+    "hw": "Thor",
+    "tag": "语音合成 · FP8 + BF16",
+    "vram": "86G",
+    "disk": "≥42.0G",
+    "quantLine": "首音 2.12s（1.71x），首字 0.18s（2.46x），RTF 0.533（2.34x），双路吞吐 2.91x（2.20",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "2.12 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "86G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥42.0G"
+      }
+    ],
+    "raw": "首音 2.12s（1.71x），首字 0.18s（2.46x），RTF 0.533（2.34x），双路吞吐 2.91x（2.20x）；FP8 + BF16"
+  },
+  {
+    "id": "m-bdfa83ac",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "Sophon-Realtime 4B Flash",
+    "hw": "Thor",
+    "tag": "语音合成 · BF16",
+    "vram": "24G",
+    "disk": "≥16.2G",
+    "quantLine": "首音 0.31s（p50 0.26s，2.20x），首字 0.07s（2.00x），RTF 0.285（2.19x），双路吞吐 ",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "0.31 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "24G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥16.2G"
+      }
+    ],
+    "raw": "首音 0.31s（p50 0.26s，2.20x），首字 0.07s（2.00x），RTF 0.285（2.19x），双路吞吐 5.56x（2.42x）；BF16"
+  },
+  {
+    "id": "m-337fa519",
+    "group": "audio",
+    "featured": false,
+    "isNew": false,
+    "name": "ACE-Step 1.5 XL-Turbo",
+    "hw": "Thor",
+    "tag": "音乐生成 · BF16",
+    "vram": "14G",
+    "disk": "≥35.3G",
+    "quantLine": "30s 音乐生成 1.66s（18.09×），60s 2.50s（24.01×）",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "30 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "14G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥35.3G"
+      }
+    ],
+    "raw": "30s 音乐生成 1.66s（18.09×），60s 2.50s（24.01×）；Triton Snake1d + cuDNN SDPA；BF16"
+  },
+  {
+    "id": "m-7ff856b7",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "PP-DocLayoutV3",
+    "hw": "Thor",
+    "tag": "版面分析 · FP16",
+    "vram": "11G",
+    "disk": "≥3.9G",
+    "quantLine": "单图版面分析 11.38ms（3.43x），双图 21.43ms（3.75x）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "11.38 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "11G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥3.9G"
+      }
+    ],
+    "raw": "单图版面分析 11.38ms（3.43x），双图 21.43ms（3.75x）；FP16"
+  },
+  {
+    "id": "m-08da84f7",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "MinerU2.5",
+    "hw": "Thor",
+    "tag": "文字识别 · AWQ W4A16 + FP8",
+    "vram": "8G",
+    "disk": "≥17.7G",
+    "quantLine": "单页 1.79s（1.75x），10 页 PDF 4.93s（2.26x），8 并发 2.25 页/s（+50%）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "1.79 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "8G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥17.7G"
+      }
+    ],
+    "raw": "单页 1.79s（1.75x），10 页 PDF 4.93s（2.26x），8 并发 2.25 页/s（+50%）；AWQ W4A16 + FP8"
+  },
+  {
+    "id": "m-da8061dc",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "Unlimited-OCR",
+    "hw": "Thor",
+    "tag": "文字识别 · BF16",
+    "vram": "20G",
+    "disk": "≥9.5G",
+    "quantLine": "短图 0.21s（1.69x），长页 2.61s（1.79x）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "0.21 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "20G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥9.5G"
+      }
+    ],
+    "raw": "短图 0.21s（1.69x），长页 2.61s（1.79x）；BF16"
+  },
+  {
+    "id": "m-95fe7e1f",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": false,
+    "name": "Unlimited-OCR-2",
+    "hw": "Thor",
+    "tag": "文字识别 · BF16",
+    "vram": "20G",
+    "disk": "≥8.6G",
+    "quantLine": "短图 0.32s（1.24x），长页 4.67s（1.27x）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "0.32 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "20G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥8.6G"
+      }
+    ],
+    "raw": "短图 0.32s（1.24x），长页 4.67s（1.27x）；BF16"
+  },
+  {
+    "id": "m-15b19fe3",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "PP-OCRv6",
+    "hw": "Thor",
+    "tag": "文字识别 · FP16",
+    "vram": "3G",
+    "disk": "≥30M",
+    "quantLine": "Small 短图 3.91ms（1.15x，C4 449.1 张/s），登机牌 18.72ms（1.11x，C4 76.8 张/",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "3.91 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "3G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥30M"
+      }
+    ],
+    "raw": "Small 短图 3.91ms（1.15x，C4 449.1 张/s），登机牌 18.72ms（1.11x，C4 76.8 张/s）；FP16"
+  },
+  {
+    "id": "m-76dcf06f",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "Decision 3.0",
+    "hw": "Thor",
+    "tag": "多模态决策 · BF16",
+    "vram": "8G",
+    "disk": "≥4.3G",
+    "quantLine": "0.6B 短文本/长文本/图片/视频 10.52/45.74/66.96/62.95ms（1.17x–1.86x）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "62.95 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "8G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥4.3G"
+      }
+    ],
+    "raw": "0.6B 短文本/长文本/图片/视频 10.52/45.74/66.96/62.95ms（1.17x–1.86x）；BF16"
+  },
+  {
+    "id": "m-46818159",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen3-Embedding",
+    "hw": "Thor",
+    "tag": "文本向量 · BF16",
+    "vram": "6G",
+    "disk": "≥3.2G",
+    "quantLine": "0.6B 128-token 单条 7.31ms（1.25x），8K 长文本 178.4ms（1.64x）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "7.31 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "6G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥3.2G"
+      }
+    ],
+    "raw": "0.6B 128-token 单条 7.31ms（1.25x），8K 长文本 178.4ms（1.64x）；BF16"
+  },
+  {
+    "id": "m-68d84338",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "BGE-M3 稠密向量",
+    "hw": "Thor",
+    "tag": "文本向量 · FP16",
+    "vram": "9G",
+    "disk": "≥2.1G",
+    "quantLine": "单条 3.68ms（1.89x），8 条批量 6.26ms（2.75x）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "3.68 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "9G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥2.1G"
+      }
+    ],
+    "raw": "单条 3.68ms（1.89x），8 条批量 6.26ms（2.75x）；FP16"
+  },
+  {
+    "id": "m-4a5f3b44",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "ZH-CLIP 中文图文向量",
+    "hw": "Thor",
+    "tag": "图文向量 · FP8",
+    "vram": "1.8G",
+    "disk": "≥3.0G",
+    "quantLine": "单文/单图/8 图 3.99/10.07/29.60ms，32 图 84.16ms（1.58x）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "29.60 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "1.8G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥3.0G"
+      }
+    ],
+    "raw": "单文/单图/8 图 3.99/10.07/29.60ms，32 图 84.16ms（1.58x）；FP8"
+  },
+  {
+    "id": "m-fe00a7b9",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "EmbeddingGemma 2",
+    "hw": "Thor",
+    "tag": "多模态向量 · BF16",
+    "vram": "6G",
+    "disk": "≥5.4G",
+    "quantLine": "文本/图片/音频/视频 3.26/22.50/10.43/38.18ms（最高 3.82x）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "38.18 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "6G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥5.4G"
+      }
+    ],
+    "raw": "文本/图片/音频/视频 3.26/22.50/10.43/38.18ms（最高 3.82x）；BF16"
+  },
+  {
+    "id": "m-54a5efab",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "Clipstral",
+    "hw": "Thor",
+    "tag": "多模态向量 · BF16",
+    "vram": "4G",
+    "disk": "≥4.5G",
+    "quantLine": "支持图像、16 帧视频与多语言文本统一 1024 维向量输出",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "高速就绪"
+      },
+      {
+        "label": "显存占用",
+        "val": "4G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥4.5G"
+      }
+    ],
+    "raw": "支持图像、16 帧视频与多语言文本统一 1024 维向量输出；cuDNN SDPA + CUDA Graph；BF16"
+  },
+  {
+    "id": "m-c52d76b0",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "BGE-Reranker-v2-M3 重排",
+    "hw": "Thor",
+    "tag": "检索重排 · FP16",
+    "vram": "7G",
+    "disk": "≥2.1G",
+    "quantLine": "单次重排 3.81ms（2.75x），8 文档 4.25ms（2.88x）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "3.81 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "7G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥2.1G"
+      }
+    ],
+    "raw": "单次重排 3.81ms（2.75x），8 文档 4.25ms（2.88x）；FP16"
+  },
+  {
+    "id": "m-ff1fd81e",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "buffalo_l 人脸识别",
+    "hw": "Thor",
+    "tag": "人脸识别 · FP16",
+    "vram": "3G",
+    "disk": "≥0.2G",
+    "quantLine": "单图 8.80ms（2.33x），8 并发 33.57ms（2.80x，223 req/s）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "8.80 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "3G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥0.2G"
+      }
+    ],
+    "raw": "单图 8.80ms（2.33x），8 并发 33.57ms（2.80x，223 req/s）；FP16"
+  },
+  {
+    "id": "m-6f85263f",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "BLIP 图片描述",
+    "hw": "Thor",
+    "tag": "图片描述 · FP16",
+    "vram": "12G",
+    "disk": "≥5.4G",
+    "quantLine": "单图 60.67ms（3.31x），4 并发 143.83ms（5.42x），4 图批量 107.81ms",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "60.67 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "12G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥5.4G"
+      }
+    ],
+    "raw": "单图 60.67ms（3.31x），4 并发 143.83ms（5.42x），4 图批量 107.81ms；FP16"
+  }
 ];
 
-// 硬件规格数据（页面 3）
+const QUANT_CODE_REPO = [
+  {
+    "name": "Thor×4 · DeepSeek V4.1 Flash 1017 TP4",
+    "prefill": "12,965 TPS",
+    "sec": 2.5,
+    "ctx": "1M 上下文",
+    "highlight": true
+  },
+  {
+    "name": "Thor×2 · Qwen 4 35B A3B TP2",
+    "prefill": "8,178 TPS",
+    "sec": 4.0,
+    "ctx": "3M 上下文",
+    "highlight": true
+  },
+  {
+    "name": "Thor · MiniCPM5-2B",
+    "prefill": "7,459 TPS",
+    "sec": 4.4,
+    "ctx": "128K 上下文",
+    "highlight": true
+  },
+  {
+    "name": "Mac Studio M5 Ultra（参考）",
+    "prefill": "~1,600 TPS",
+    "sec": 20.5,
+    "ctx": "80 核 GPU Neural Accelerator",
+    "isMac": true
+  },
+  {
+    "name": "Mac Studio M4 Max（参考）",
+    "prefill": "~500 TPS",
+    "sec": 65.5,
+    "ctx": "40 核 GPU · 无硬件 FP4",
+    "isMac": true
+  }
+];
+
 const HW_TIERS = [
   {
-    name: 'AGX Thor 单机版',
-    badge: '桌面旗舰',
-    vram: '128 GB',
-    tflops: '2,070 TFLOPS',
-    tdp: '40–130 W',
-    models: '支持 51 款模型',
-    bestFor: '个人写代码、2K 生图、15s 视频、全双工语音'
+    "name": "AGX Thor 单机版",
+    "badge": "桌面旗舰",
+    "vram": "128 GB",
+    "tflops": "2,070 TFLOPS",
+    "tdp": "40–130 W",
+    "models": "支持 66 款单机模型",
+    "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
-    name: 'AGX Thor×2 双机版',
-    badge: '百万上下文',
-    vram: '256 GB',
-    tflops: '4,140 TFLOPS',
-    tdp: '双机协同',
-    models: '解锁 1M 上下文 & 双机视频',
-    bestFor: 'DeepSeek V4.1 / GLM 5.3 Full / MiniMax H3 Duo'
+    "name": "AGX Thor×2 双机版",
+    "badge": "百万上下文",
+    "vram": "256 GB",
+    "tflops": "4,140 TFLOPS",
+    "tdp": "双机协同",
+    "models": "解锁 1M 上下文 & 双机视频",
+    "bestFor": "DeepSeek V4.1 / GLM 5.3 / Hy4 Flash / Qwen 4 TP2"
   },
   {
-    name: 'AGX Thor×4 集群版',
-    badge: '团队超算 TP4',
-    vram: '512 GB',
-    tflops: '8,280 TFLOPS',
-    tdp: '四机张量并行',
-    models: '全系 58 款满血运行',
-    bestFor: '16 路团队并发代码、12,463 TPS 极速预填充'
+    "name": "AGX Thor×4 集群版",
+    "badge": "团队超算 TP4",
+    "vram": "512 GB",
+    "tflops": "8,280 TFLOPS",
+    "tdp": "四机张量并行",
+    "models": "全系 76 款满血运行",
+    "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
 
 const HW_SPEC_ROWS = [
-  { k: '核心模组', thor: 'NVIDIA Jetson AGX Thor（T5000）', mac: 'Apple M4 Max / M3 Ultra' },
-  { k: 'AI 矩阵算力', thor: '2,070 TFLOPS (Sparse FP4) / 1,035 Dense FP4', mac: '无原生 FP4/FP8 Tensor Core' },
-  { k: 'GPU 架构', thor: 'NVIDIA Blackwell · 2,560 CUDA 核心 + Transformer Engine', mac: 'Apple 集成 GPU（Metal / MLX）' },
-  { k: 'Prefill 预填充实测', thor: '1,500 – 12,463 TPS（读代码库秒级响应）', mac: '通常 200 – 600 TPS（长上下文等待久）' },
-  { k: 'CPU', thor: '14 核 Arm Neoverse-V3AE', mac: '16 核 – 32 核 Apple CPU' },
-  { k: '统一显存容量', thor: '单机 128 GB LPDDR5X（双机 256G / 四机 512G）', mac: '64 GB – 512 GB 统一内存' },
-  { k: 'AI 软件生态', thor: '原生 CUDA · vLLM / TensorRT-LLM / ComfyUI 2 开箱即用', mac: 'MLX / llama.cpp（部分前沿视频/语音模型缺适配）' },
-  { k: '集群扩展能力', thor: '支持 Thor×2 / Thor×4 线性扩展（TP4 张量并行）', mac: '单机为主，跨机并行生态弱' },
-  { k: '整机功耗', thor: '单机 40W – 130W（静音桌面 / 机架友好）', mac: '约 100W – 270W' }
+  {
+    "k": "核心模组",
+    "thor": "NVIDIA Jetson AGX Thor（T5000）",
+    "mac": "Apple M4 Max / M5 Ultra"
+  },
+  {
+    "k": "AI 矩阵算力",
+    "thor": "2,070 TFLOPS (Sparse FP4) / 1,035 Dense FP4",
+    "mac": "M4 Max 无原生 FP4 / M5 Ultra GPU Neural Accelerator"
+  },
+  {
+    "k": "GPU 架构",
+    "thor": "NVIDIA Blackwell · 2,560 CUDA 核心 + Transformer Engine",
+    "mac": "Apple 集成 GPU（Metal / MLX）"
+  },
+  {
+    "k": "Prefill 预填充实测",
+    "thor": "1,500 – 12,965 TPS（读代码库秒级响应）",
+    "mac": "M4 Max ~500 / M5 Ultra ~1,600 TPS"
+  },
+  {
+    "k": "CPU",
+    "thor": "14 核 Arm Neoverse-V3AE",
+    "mac": "18 核 – 36 核 Apple CPU"
+  },
+  {
+    "k": "统一显存容量",
+    "thor": "单机 128 GB LPDDR5X（双机 256G / 四机 512G）",
+    "mac": "64 GB – 512 GB 统一内存"
+  },
+  {
+    "k": "AI 软件生态",
+    "thor": "原生 CUDA · vLLM / TensorRT-LLM / ComfyUI 2 开箱即用",
+    "mac": "MLX / llama.cpp（部分前沿视频/语音模型缺适配）"
+  },
+  {
+    "k": "集群扩展能力",
+    "thor": "支持 Thor×2 / Thor×4 线性扩展（TP4 张量并行）",
+    "mac": "单机为主，跨机并行生态弱"
+  },
+  {
+    "k": "整机功耗",
+    "thor": "单机 40W – 130W（静音桌面 / 机架友好）",
+    "mac": "M4 Max ~140W / M5 Ultra ~270W"
+  }
 ];

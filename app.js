@@ -105,6 +105,7 @@
             <div class="card-sub">${m.tag}</div>
           </div>
           <div class="badges">
+            ${m.isNew ? '<span class="badge thor" style="background:#ffb340;color:#000;border-color:#ffb340">NEW</span>' : ''}
             <span class="badge ${hwClass(m.hw)}">${m.hw}</span>
             <span class="badge ctx num">${m.ctx}</span>
           </div>
@@ -314,10 +315,10 @@
   const SPEC_BOARD_DATA = [
     {
       k: '32K 长文 Prefill',
-      thor: '单机 4,572 / 四机 12,463 TPS（2.6 秒读完代码库）',
+      thor: '单机 6,299 / 四机 12,965 TPS（2.5 秒读完代码库）',
       mac: 'M4 Max ~500 / M5 Ultra ~1,600 TPS',
-      bar: [100, 13],
-      verdict: 'Thor 领先 7.8×',
+      bar: [100, 12],
+      verdict: 'Thor 领先 8.1×',
       vClass: 'crush'
     },
     {
@@ -430,6 +431,13 @@
   document.getElementById('modalClose').addEventListener('click', () => document.getElementById('modalBg').classList.remove('open'));
   document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') e.target.classList.remove('open'); });
   document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderCards(); });
+
+  if (typeof SYNC_META !== 'undefined') {
+    const k = document.getElementById('syncKicker');
+    if (k) {
+      k.textContent = `BENCHMARK LAB · ${SYNC_META.totalThor} THOR MODELS · AI POD v${SYNC_META.appVersion} (${SYNC_META.appUpdatedAt.slice(0, 10)})`;
+    }
+  }
 
   renderFilterPills();
   renderCards();
