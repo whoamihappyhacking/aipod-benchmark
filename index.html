@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>懒猫微服 AI 算力舱 · AGX Thor T5000</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-21" />
+  <link rel="stylesheet" href="styles.css?v=20261210-22" />
 </head>
 <body>
   <header class="topbar">
@@ -23,6 +23,8 @@
         <a href="#pk-m5u">PK M5 Ultra</a>
         <a href="#qa-visual">Q&amp;A 图解</a>
         <a href="#pricing" class="nav-cta">套餐报价</a>
+        <button type="button" class="cam-toggle-btn" id="haloToggleBtn">鼠标光圈</button>
+        <button type="button" class="cam-toggle-btn" id="drawToggleBtn">画笔标注</button>
         <button type="button" class="cam-toggle-btn" id="camToggleBtn">开启主播镜头</button>
       </div>
     </div>
@@ -186,6 +188,26 @@
     </div>
   </div>
 
+  <!-- 鼠标光圈 + 屏幕临时画笔/画圈标注 -->
+  <div class="cursor-halo" id="cursorHalo"></div>
+  <canvas class="draw-canvas" id="drawCanvas"></canvas>
+  <div class="draw-bar" id="drawBar">
+    <button type="button" class="draw-tool" data-tool="pointer" title="指针 (1)">指针</button>
+    <button type="button" class="draw-tool active" data-tool="pen" title="自由画线 (2)">画笔</button>
+    <button type="button" class="draw-tool" data-tool="circle" title="画圈 (3)">画圈</button>
+    <button type="button" class="draw-tool" data-tool="arrow" title="箭头 (4)">箭头</button>
+    <button type="button" class="draw-tool" data-tool="line" title="直线 (5)">直线</button>
+    <span class="draw-sep"></span>
+    <button type="button" class="draw-color active" data-color="#ff3b30" style="background:#ff3b30" title="红色"></button>
+    <button type="button" class="draw-color" data-color="#0071e3" style="background:#0071e3" title="蓝色"></button>
+    <button type="button" class="draw-color" data-color="#ff9500" style="background:#ff9500" title="橙色"></button>
+    <button type="button" class="draw-color" data-color="#16a34a" style="background:#16a34a" title="绿色"></button>
+    <span class="draw-sep"></span>
+    <button type="button" class="draw-act" id="drawUndoBtn" title="撤销 (Ctrl/Cmd+Z)">撤销</button>
+    <button type="button" class="draw-act" id="drawClearBtn" title="清空 (C)">清空</button>
+    <button type="button" class="draw-act close" id="drawCloseBtn" title="退出标注 (Esc)">×</button>
+  </div>
+
   <div class="modal-bg" id="modalBg">
     <div class="modal-card">
       <button class="modal-x" id="modalClose">×</button>
@@ -193,7 +215,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261210-21"></script>
-  <script src="app.js?v=20261210-21"></script>
+  <script src="data.js?v=20261210-22"></script>
+  <script src="app.js?v=20261210-22"></script>
 </body>
 </html>

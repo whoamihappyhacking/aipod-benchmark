@@ -571,6 +571,114 @@ body {
 .modal-card { background: #fff; border-radius: var(--radius); max-width: 540px; width: 100%; padding: 24px; position: relative; }
 .modal-x { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; font-size: 16px; }
 
+/* 鼠标光圈 + 点击波纹 */
+.cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
+  border-radius: 50%;
+  border: 2.5px solid #ff3b30;
+  background: rgba(255, 59, 48, 0.08);
+  box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.14);
+  pointer-events: none;
+  z-index: 95;
+  display: none;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width 0.12s ease, height 0.12s ease, margin 0.12s ease, background 0.12s ease;
+}
+.cursor-halo.show { display: block; }
+.cursor-halo.down {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  background: rgba(255, 59, 48, 0.22);
+}
+
+/* 屏幕临时标注画布与工具条 */
+.draw-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 88;
+  pointer-events: none;
+}
+.draw-canvas.drawing {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.draw-bar {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 92;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(11, 18, 32, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(11, 18, 32, 0.3);
+}
+.draw-bar.show { display: flex; }
+
+.draw-tool,
+.draw-act {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.draw-tool:hover,
+.draw-act:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.draw-tool.active {
+  background: var(--blue);
+  color: #fff;
+}
+.draw-act.close {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+.draw-act.close:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.draw-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 2px;
+}
+
+.draw-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.draw-color.active {
+  border-color: #fff;
+  transform: scale(1.15);
+}
+
 @media (max-width: 960px) {
   .nav-links { display: none; }
   .hero-kpis, .cap-strip, .arch-2col, .arch-tags, .pk-nav-grid, .accel-grid, .bundle-grid, .col-charts-3, .dual-path, .qa-tabs { grid-template-columns: 1fr; }

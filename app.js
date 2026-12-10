@@ -61,76 +61,7 @@
       btn.addEventListener('click', () => {
         state.tab = btn.dataset.tab;
         state.limit = 4;
-        // ==================== 直播悬浮摄像头 ====================
-  let camStream = null;
-  const camDock = document.getElementById('camDock');
-  const camVideo = document.getElementById('camVideo');
-  const camToggleBtn = document.getElementById('camToggleBtn');
-
-  async function startCam() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      alert('当前浏览器不支持摄像头调用，请使用 HTTPS 打开的 Safari 或 Chrome。');
-      return;
-    }
-    try {
-      camStream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
-        audio: false
-      });
-      camVideo.srcObject = camStream;
-      camDock.classList.add('show');
-      camToggleBtn.classList.add('on');
-      camToggleBtn.textContent = '关闭镜头';
-    } catch (err) {
-      alert('未能开启摄像头，请检查浏览器摄像头权限：' + err.message);
-    }
-  }
-
-  function stopCam() {
-    if (camStream) {
-      camStream.getTracks().forEach(t => t.stop());
-      camStream = null;
-    }
-    camVideo.srcObject = null;
-    camDock.classList.remove('show');
-    camToggleBtn.classList.remove('on');
-    camToggleBtn.textContent = '开启主播镜头';
-  }
-
-  camToggleBtn.addEventListener('click', () => (camStream ? stopCam() : startCam()));
-  document.getElementById('camCloseBtn').addEventListener('click', stopCam);
-  document.getElementById('camMirrorBtn').addEventListener('click', () => camVideo.classList.toggle('mirror'));
-  document.getElementById('camSizeBtn').addEventListener('click', (e) => {
-    const big = camDock.classList.toggle('large');
-    e.target.textContent = big ? '标准' : '放大';
-  });
-
-  // 拖拽悬浮窗
-  (function enableDrag() {
-    const handle = document.getElementById('camDragHandle');
-    let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
-    handle.addEventListener('mousedown', (e) => {
-      if (e.target.closest('button')) return;
-      dragging = true;
-      const rect = camDock.getBoundingClientRect();
-      startX = e.clientX;
-      startY = e.clientY;
-      origLeft = rect.left;
-      origTop = rect.top;
-      camDock.style.right = 'auto';
-      camDock.style.bottom = 'auto';
-      camDock.style.left = origLeft + 'px';
-      camDock.style.top = origTop + 'px';
-    });
-    window.addEventListener('mousemove', (e) => {
-      if (!dragging) return;
-      camDock.style.left = Math.max(0, Math.min(window.innerWidth - camDock.offsetWidth, origLeft + e.clientX - startX)) + 'px';
-      camDock.style.top = Math.max(0, Math.min(window.innerHeight - camDock.offsetHeight, origTop + e.clientY - startY)) + 'px';
-    });
-    window.addEventListener('mouseup', () => { dragging = false; });
-  })();
-
-  renderFilterPills();
+        renderFilterPills();
         renderCards();
       });
     });
@@ -659,6 +590,192 @@
     });
     window.addEventListener('mouseup', () => { dragging = false; });
   })();
+
+  // ==================== 鼠标光圈 & 临时画笔/画圈标注 ====================
+  const haloToggleBtn = document.getElementById('haloToggleBtn');
+  const cursorHalo = document.getElementById('cursorHalo');
+  let haloOn = false;
+
+  haloToggleBtn.addEventListener('click', () => {
+    haloOn = !haloOn;
+    cursorHalo.classList.toggle('show', haloOn);
+    haloToggleBtn.classList.toggle('on', haloOn);
+    haloToggleBtn.textContent = haloOn ? '关闭光圈' : '鼠标光圈';
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!haloOn) return;
+    cursorHalo.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+  }, { passive: true });
+  window.addEventListener('mousedown', () => { if (haloOn) cursorHalo.classList.add('down'); });
+  window.addEventListener('mouseup', () => { if (haloOn) cursorHalo.classList.remove('down'); });
+
+  const drawToggleBtn = document.getElementById('drawToggleBtn');
+  const drawCanvas = document.getElementById('drawCanvas');
+  const drawBar = document.getElementById('drawBar');
+  const ctx = drawCanvas.getContext('2d');
+
+  let drawBarOpen = false;
+  let drawTool = 'pen';
+  let drawColor = '#ff3b30';
+  let strokes = [];
+  let activeStroke = null;
+
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    drawCanvas.width = window.innerWidth * dpr;
+    drawCanvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawStrokes();
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function drawOneStroke(s) {
+    ctx.save();
+    ctx.strokeStyle = s.color;
+    ctx.fillStyle = s.color;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (s.tool === 'pen') {
+      if (s.pts.length < 2) {
+        ctx.beginPath();
+        ctx.arc(s.pts[0].x, s.pts[0].y, 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length - 1; i++) {
+          const midX = (s.pts[i].x + s.pts[i + 1].x) / 2;
+          const midY = (s.pts[i].y + s.pts[i + 1].y) / 2;
+          ctx.quadraticCurveTo(s.pts[i].x, s.pts[i].y, midX, midY);
+        }
+        const last = s.pts[s.pts.length - 1];
+        ctx.lineTo(last.x, last.y);
+        ctx.stroke();
+      }
+    } else if (s.tool === 'circle') {
+      const cx = (s.x0 + s.x1) / 2;
+      const cy = (s.y0 + s.y1) / 2;
+      const rx = Math.max(4, Math.abs(s.x1 - s.x0) / 2);
+      const ry = Math.max(4, Math.abs(s.y1 - s.y0) / 2);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (s.tool === 'line' || s.tool === 'arrow') {
+      ctx.beginPath();
+      ctx.moveTo(s.x0, s.y0);
+      ctx.lineTo(s.x1, s.y1);
+      ctx.stroke();
+      if (s.tool === 'arrow') {
+        const angle = Math.atan2(s.y1 - s.y0, s.x1 - s.x0);
+        const headLen = 16;
+        ctx.beginPath();
+        ctx.moveTo(s.x1, s.y1);
+        ctx.lineTo(s.x1 - headLen * Math.cos(angle - Math.PI / 6), s.y1 - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(s.x1 - headLen * Math.cos(angle + Math.PI / 6), s.y1 - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function redrawStrokes() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    strokes.forEach(drawOneStroke);
+    if (activeStroke) drawOneStroke(activeStroke);
+  }
+
+  function setDrawTool(tool) {
+    drawTool = tool;
+    document.querySelectorAll('.draw-tool').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
+    drawCanvas.classList.toggle('drawing', drawBarOpen && tool !== 'pointer');
+  }
+
+  function toggleDrawBar(force) {
+    drawBarOpen = typeof force === 'boolean' ? force : !drawBarOpen;
+    drawBar.classList.toggle('show', drawBarOpen);
+    drawToggleBtn.classList.toggle('on', drawBarOpen);
+    drawToggleBtn.textContent = drawBarOpen ? '退出标注' : '画笔标注';
+    if (drawBarOpen && drawTool === 'pointer') setDrawTool('pen');
+    drawCanvas.classList.toggle('drawing', drawBarOpen && drawTool !== 'pointer');
+  }
+
+  drawToggleBtn.addEventListener('click', () => toggleDrawBar());
+  document.getElementById('drawCloseBtn').addEventListener('click', () => toggleDrawBar(false));
+
+  document.querySelectorAll('.draw-tool').forEach(btn => {
+    btn.addEventListener('click', () => setDrawTool(btn.dataset.tool));
+  });
+  document.querySelectorAll('.draw-color').forEach(btn => {
+    btn.addEventListener('click', () => {
+      drawColor = btn.dataset.color;
+      document.querySelectorAll('.draw-color').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.getElementById('drawUndoBtn').addEventListener('click', () => {
+    strokes.pop();
+    redrawStrokes();
+  });
+  document.getElementById('drawClearBtn').addEventListener('click', () => {
+    strokes = [];
+    redrawStrokes();
+  });
+
+  drawCanvas.addEventListener('pointerdown', (e) => {
+    if (!drawBarOpen || drawTool === 'pointer') return;
+    drawCanvas.setPointerCapture(e.pointerId);
+    if (drawTool === 'pen') {
+      activeStroke = { tool: 'pen', color: drawColor, pts: [{ x: e.clientX, y: e.clientY }] };
+    } else {
+      activeStroke = { tool: drawTool, color: drawColor, x0: e.clientX, y0: e.clientY, x1: e.clientX, y1: e.clientY };
+    }
+    redrawStrokes();
+  });
+
+  drawCanvas.addEventListener('pointermove', (e) => {
+    if (!activeStroke) return;
+    if (activeStroke.tool === 'pen') {
+      activeStroke.pts.push({ x: e.clientX, y: e.clientY });
+    } else {
+      activeStroke.x1 = e.clientX;
+      activeStroke.y1 = e.clientY;
+    }
+    redrawStrokes();
+  });
+
+  function finishStroke() {
+    if (!activeStroke) return;
+    strokes.push(activeStroke);
+    activeStroke = null;
+    redrawStrokes();
+  }
+  drawCanvas.addEventListener('pointerup', finishStroke);
+  drawCanvas.addEventListener('pointercancel', finishStroke);
+
+  window.addEventListener('keydown', (e) => {
+    if (!drawBarOpen) return;
+    if (e.key === '1') setDrawTool('pointer');
+    else if (e.key === '2') setDrawTool('pen');
+    else if (e.key === '3') setDrawTool('circle');
+    else if (e.key === '4') setDrawTool('arrow');
+    else if (e.key === '5') setDrawTool('line');
+    else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      strokes.pop();
+      redrawStrokes();
+    } else if (e.key.toLowerCase() === 'c' && !e.metaKey && !e.ctrlKey) {
+      strokes = [];
+      redrawStrokes();
+    } else if (e.key === 'Escape') {
+      if (drawTool !== 'pointer') setDrawTool('pointer');
+      else toggleDrawBar(false);
+    }
+  });
 
   renderFilterPills();
   renderCards();
