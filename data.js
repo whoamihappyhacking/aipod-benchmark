@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.492 (2026-12-12 03:00:21) · 同步时间: 2026-12-11 20:20:27
+// 版本: AI Pod v2.3.494 (2026-12-12 09:02:01) · 同步时间: 2026-12-12 19:09:00
 
 const SYNC_META = {
-  "appVersion": "2.3.492",
-  "appUpdatedAt": "2026-12-12 03:00:21",
-  "syncedAt": "2026-12-11 20:20:27",
-  "totalThor": 77,
+  "appVersion": "2.3.494",
+  "appUpdatedAt": "2026-12-12 09:02:01",
+  "syncedAt": "2026-12-12 19:09:00",
+  "totalThor": 78,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -14,12 +14,12 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 21
+    "count": 22
   },
   {
     "id": "llm",
     "label": "大语言模型",
-    "count": 23
+    "count": 24
   },
   {
     "id": "video",
@@ -44,7 +44,7 @@ const FILTER_TABS = [
   {
     "id": "all",
     "label": "全部模型",
-    "count": 77
+    "count": 78
   }
 ];
 
@@ -100,7 +100,7 @@ const MODELS = [
     "id": "m-de555b14",
     "group": "llm",
     "featured": true,
-    "isNew": true,
+    "isNew": false,
     "name": "Qwen 4 35B A3B",
     "hw": "Thor",
     "ctx": "1M",
@@ -1129,6 +1129,53 @@ const MODELS = [
       }
     },
     "raw": "单流 76.5 TPS（峰值 90.5，TPOT 11.1ms），8 并发 227.7 TPS，4K/16K Prefill 3013/2772 TPS，多模态视觉 2.15s（TTFT 269.8ms）；支持思维链、视觉理解与工具调用，1M 上下文；NVFP4 + DFly2"
+  },
+  {
+    "id": "m-54c2aa10",
+    "group": "llm",
+    "featured": true,
+    "isNew": true,
+    "name": "Kimi K3.1 Pro TP4",
+    "hw": "Thor×4",
+    "ctx": "1M",
+    "tag": "8 并发 107.7 TPS · 1.21bpw + NVFP4",
+    "vram": "112G",
+    "disk": "≥98.3G/台",
+    "quantLine": "32K 代码库读入：4× Thor 仅 54.5s · 4× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
+    "llm": {
+      "prefill": {
+        "thor": "601",
+        "thorNum": 601.0,
+        "spark": "~1,400",
+        "sparkNum": 1400,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
+        "unit": "TPS",
+        "ratio": "快 1.0x"
+      },
+      "ttft": {
+        "thor": "6.6ms",
+        "thorNum": 6.6,
+        "spark": "~350ms",
+        "sparkNum": 350,
+        "m5u": "~500ms",
+        "m5uNum": 500,
+        "unit": "",
+        "ratio": "快 75.8x"
+      },
+      "decode": {
+        "thor": "32.5",
+        "thorNum": 32.5,
+        "spark": "~60",
+        "sparkNum": 60,
+        "m5u": "~65",
+        "m5uNum": 65,
+        "unit": "TPS",
+        "ratio": "快 1.0x",
+        "sub": "8 并发 107.7 TPS"
+      }
+    },
+    "raw": "单流 21.3 ~ 32.5 TPS，8 并发 107.7 TPS，2K/12K/16K Prefill 601/470/526 TPS，缓存 TTFT 6.6ms；支持视觉理解、思维链与工具调用，1M 上下文；1.21bpw + NVFP4"
   },
   {
     "id": "m-5fb6cf06",
@@ -2659,7 +2706,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 77 款满血运行",
+    "models": "全系 78 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
