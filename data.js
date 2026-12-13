@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.494 (2026-12-12 09:02:01) · 同步时间: 2026-12-12 19:09:00
+// 版本: AI Pod v2.3.497 (2026-12-13 22:14:21) · 同步时间: 2026-12-13 18:42:50
 
 const SYNC_META = {
-  "appVersion": "2.3.494",
-  "appUpdatedAt": "2026-12-12 09:02:01",
-  "syncedAt": "2026-12-12 19:09:00",
-  "totalThor": 78,
+  "appVersion": "2.3.497",
+  "appUpdatedAt": "2026-12-13 22:14:21",
+  "syncedAt": "2026-12-13 18:42:50",
+  "totalThor": 77,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -14,12 +14,12 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 22
+    "count": 23
   },
   {
     "id": "llm",
     "label": "大语言模型",
-    "count": 24
+    "count": 23
   },
   {
     "id": "video",
@@ -44,7 +44,7 @@ const FILTER_TABS = [
   {
     "id": "all",
     "label": "全部模型",
-    "count": 78
+    "count": 77
   }
 ];
 
@@ -283,53 +283,6 @@ const MODELS = [
       }
     },
     "raw": "单流 202.64 TPS（峰值 205.08），8 并发 725.07 TPS，4K Prefill 3203.5 TPS，TTFT 85.6ms，900K 上下文；NVFP4"
-  },
-  {
-    "id": "m-7f2ac9f7",
-    "group": "llm",
-    "featured": true,
-    "isNew": false,
-    "name": "Qwen 3.6 35B A3B",
-    "hw": "Thor",
-    "ctx": "256K",
-    "tag": "8 并发 360.66 TPS · NVFP4",
-    "vram": "57.5G",
-    "disk": "≥28.9G",
-    "quantLine": "32K 代码库读入：1× Thor 仅 7.2s · 1× DGX Spark 约 15.2s · 1× M5 Ultra 约 16.4s",
-    "llm": {
-      "prefill": {
-        "thor": "4,573",
-        "thorNum": 4572.63,
-        "spark": "~2,150",
-        "sparkNum": 2150,
-        "m5u": "~2,000",
-        "m5uNum": 2000,
-        "unit": "TPS",
-        "ratio": "快 2.3x"
-      },
-      "ttft": {
-        "thor": "109ms",
-        "thorNum": 109.0,
-        "spark": "~210ms",
-        "sparkNum": 210,
-        "m5u": "~310ms",
-        "m5uNum": 310,
-        "unit": "",
-        "ratio": "快 2.8x"
-      },
-      "decode": {
-        "thor": "139.3",
-        "thorNum": 139.3,
-        "spark": "~92",
-        "sparkNum": 92,
-        "m5u": "~110",
-        "m5uNum": 110,
-        "unit": "TPS",
-        "ratio": "快 1.5x",
-        "sub": "8 并发 360.66 TPS"
-      }
-    },
-    "raw": "单流 139.30 TPS，8 并发 360.66 TPS，4K Prefill 4572.63 TPS，TTFT 0.109s，256K 上下文；NVFP4"
   },
   {
     "id": "m-962aeea6",
@@ -1535,25 +1488,25 @@ const MODELS = [
     "isNew": false,
     "name": "Qwen3-ASR",
     "hw": "Thor",
-    "tag": "语音识别 · BF16",
+    "tag": "语音识别 · 满精度 BF16",
     "vram": "8G",
     "disk": "≥17.7G",
-    "quantLine": "处理 30 分钟音频仅需 10.6 分钟（2.83× 实时）",
+    "quantLine": "处理 30 分钟音频仅需 6.6 分钟（4.54× 实时）",
     "metrics3": [
       {
         "label": "30分钟音频",
-        "val": "10.6 分钟"
+        "val": "6.6 分钟"
       },
       {
         "label": "实时加速比",
-        "val": "2.83×"
+        "val": "4.54×"
       },
       {
         "label": "显存占用",
         "val": "8G"
       }
     ],
-    "raw": "0.6B/1.7B 短音频 47ms/69ms，长音频 222ms/360ms（最高 2.83x）；BF16"
+    "raw": "0.6B/1.7B 短音频 81ms/134ms，长音频 417ms/962ms（最高 4.54x）；满精度 BF16"
   },
   {
     "id": "m-53a3b60d",
@@ -1745,33 +1698,6 @@ const MODELS = [
     "raw": "5s/60s 音频 11.5ms/156.1ms（2.10x/3.69x），4 并发 480x RT；Q8_0"
   },
   {
-    "id": "m-f7c51325",
-    "group": "audio",
-    "featured": true,
-    "isNew": false,
-    "name": "Whisper Large V3 Turbo",
-    "hw": "Thor",
-    "tag": "语音识别 · FP16",
-    "vram": "6G",
-    "disk": "≥16.5G",
-    "quantLine": "处理 30 分钟音频仅需 16.5 秒（109.4× 实时）",
-    "metrics3": [
-      {
-        "label": "30分钟音频",
-        "val": "16.5 秒"
-      },
-      {
-        "label": "实时加速比",
-        "val": "109.4×"
-      },
-      {
-        "label": "显存占用",
-        "val": "6G"
-      }
-    ],
-    "raw": "短音频 46.2/48.3ms，109.4 倍实时（1.64x），4 并发 171.0 倍实时；FP16"
-  },
-  {
     "id": "m-1c3ddada",
     "group": "audio",
     "featured": true,
@@ -1797,6 +1723,33 @@ const MODELS = [
       }
     ],
     "raw": "短音频 29.5ms（74.3x），16.9s 长音频 58.3ms（290.5x 实时），4 并发 515.8x；Split TRT BF16 + GPU CIF"
+  },
+  {
+    "id": "m-f7c51325",
+    "group": "audio",
+    "featured": true,
+    "isNew": false,
+    "name": "Whisper Large V3 Turbo",
+    "hw": "Thor",
+    "tag": "语音识别 · 满精度 FP16",
+    "vram": "6G",
+    "disk": "≥16.5G",
+    "quantLine": "处理 30 分钟音频仅需 25.0 秒（72× 实时）",
+    "metrics3": [
+      {
+        "label": "30分钟音频",
+        "val": "25.0 秒"
+      },
+      {
+        "label": "实时加速比",
+        "val": "72×"
+      },
+      {
+        "label": "显存占用",
+        "val": "6G"
+      }
+    ],
+    "raw": "短音频 57.3/61.0ms，长音频 147/265ms，72.0 倍实时（2.19x），4 并发 172.8 倍实时；满精度 FP16"
   },
   {
     "id": "m-e1e9fd2b",
@@ -2096,6 +2049,33 @@ const MODELS = [
     "raw": "30s 音乐生成 1.66s（18.09×），60s 2.50s（24.01×）；Triton Snake1d + cuDNN SDPA；BF16"
   },
   {
+    "id": "m-3e80f6e2",
+    "group": "audio",
+    "featured": true,
+    "isNew": true,
+    "name": "ACE Music V1 Flash",
+    "hw": "Thor",
+    "tag": "音乐生成 · W4A16 + MXFP8",
+    "vram": "16G",
+    "disk": "≥16.1G",
+    "quantLine": "30s 人声歌曲 8.28s（3.53× 实时），纯音乐 8.32s（3.60×），LM 144.4 tok/s",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "30 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "16G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥16.1G"
+      }
+    ],
+    "raw": "30s 人声歌曲 8.28s（3.53× 实时），纯音乐 8.32s（3.60×），LM 144.4 tok/s；W4A16 + MXFP8"
+  },
+  {
     "id": "m-d8581589",
     "group": "audio",
     "featured": true,
@@ -2148,33 +2128,6 @@ const MODELS = [
       }
     ],
     "raw": "6.74s 中文音频 163.1ms（41.3 倍实时，4 并发 212.6ms / 16.1 条/s）；BF16"
-  },
-  {
-    "id": "m-d0dc1874",
-    "group": "audio",
-    "featured": false,
-    "isNew": false,
-    "name": "Hy-MT2 翻译",
-    "hw": "Thor",
-    "tag": "语言翻译 · BF16 / FP8",
-    "vram": "39G",
-    "disk": "≥4.6G",
-    "quantLine": "1.8B 180.6 TPS（FP8 127.8），7B 57.4 TPS，TTFT 14.5/41.5ms",
-    "metrics3": [
-      {
-        "label": "核心速度",
-        "val": "180.6 TPS"
-      },
-      {
-        "label": "显存占用",
-        "val": "39G"
-      },
-      {
-        "label": "磁盘空间",
-        "val": "≥4.6G"
-      }
-    ],
-    "raw": "1.8B 180.6 TPS（FP8 127.8），7B 57.4 TPS，TTFT 14.5/41.5ms；BF16 / FP8"
   },
   {
     "id": "m-4bad2023",
@@ -2283,33 +2236,6 @@ const MODELS = [
       }
     ],
     "raw": "0.6B 128-token 单条 7.31ms（1.25x），8K 长文本 178.4ms（1.64x）；BF16"
-  },
-  {
-    "id": "m-da8061dc",
-    "group": "ocr_rag",
-    "featured": false,
-    "isNew": false,
-    "name": "Unlimited-OCR",
-    "hw": "Thor",
-    "tag": "文字识别 · BF16",
-    "vram": "20G",
-    "disk": "≥9.5G",
-    "quantLine": "短图 0.21s（1.69x），长页 2.61s（1.79x）",
-    "metrics3": [
-      {
-        "label": "单次耗时",
-        "val": "0.21 秒"
-      },
-      {
-        "label": "显存占用",
-        "val": "20G"
-      },
-      {
-        "label": "磁盘空间",
-        "val": "≥9.5G"
-      }
-    ],
-    "raw": "短图 0.21s（1.69x），长页 2.61s（1.79x）；BF16"
   },
   {
     "id": "m-95fe7e1f",
@@ -2609,6 +2535,33 @@ const MODELS = [
     "raw": "0.6B 短文本/长文本/图片/视频 10.52/45.74/66.96/62.95ms（1.17x–1.86x）；BF16"
   },
   {
+    "id": "m-c7648048",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "PaddleOCR-VL 1.8",
+    "hw": "Thor",
+    "tag": "文字识别 · 纯 BF16",
+    "vram": "12G",
+    "disk": "≥8.3G",
+    "quantLine": "平均首字 135.5ms（1.65×），整页解码 291.8 tok/s，8 并发 2.44 页/s（+18.7%）",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "135.5 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "12G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥8.3G"
+      }
+    ],
+    "raw": "平均首字 135.5ms（1.65×），整页解码 291.8 tok/s，8 并发 2.44 页/s（+18.7%）；纯 BF16"
+  },
+  {
     "id": "m-54a5efab",
     "group": "ocr_rag",
     "featured": false,
@@ -2684,7 +2637,7 @@ const HW_TIERS = [
     "tdp": "40–130 W",
     "price": "¥43,999",
     "priceSub": "含微服 ¥48,399",
-    "models": "支持 67 款单机模型",
+    "models": "支持 66 款单机模型",
     "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
@@ -2706,7 +2659,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 78 款满血运行",
+    "models": "全系 77 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
