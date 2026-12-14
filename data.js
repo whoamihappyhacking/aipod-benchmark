@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.497 (2026-12-13 22:14:21) · 同步时间: 2026-12-13 18:42:50
+// 版本: AI Pod v2.3.500 (2026-12-15 03:00:13) · 同步时间: 2026-12-14 20:16:09
 
 const SYNC_META = {
-  "appVersion": "2.3.497",
-  "appUpdatedAt": "2026-12-13 22:14:21",
-  "syncedAt": "2026-12-13 18:42:50",
-  "totalThor": 77,
+  "appVersion": "2.3.500",
+  "appUpdatedAt": "2026-12-15 03:00:13",
+  "syncedAt": "2026-12-14 20:16:09",
+  "totalThor": 79,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -14,12 +14,12 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 23
+    "count": 24
   },
   {
     "id": "llm",
     "label": "大语言模型",
-    "count": 23
+    "count": 25
   },
   {
     "id": "video",
@@ -44,7 +44,7 @@ const FILTER_TABS = [
   {
     "id": "all",
     "label": "全部模型",
-    "count": 77
+    "count": 79
   }
 ];
 
@@ -193,8 +193,8 @@ const MODELS = [
   {
     "id": "m-db58a9e1",
     "group": "llm",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Qwen 4 35B A3B TP2",
     "hw": "Thor×2",
     "ctx": "3M",
@@ -377,6 +377,53 @@ const MODELS = [
       }
     },
     "raw": "单流 147.11 TPS（峰值 161.07），8 并发 315.60 TPS，4K/32K Prefill 2009/2500 TPS，TTFT 0.124–0.327s，支持图文视觉，256K 上下文；NVFP4"
+  },
+  {
+    "id": "m-215120f9",
+    "group": "llm",
+    "featured": true,
+    "isNew": true,
+    "name": "Qwen3-30B-A3B-Instruct-2507-FP8",
+    "hw": "Thor",
+    "ctx": "32K",
+    "tag": "4 并发 126.0 TPS · 严格 FP8 + BF16 KV",
+    "vram": "52G",
+    "disk": "≥35.6G",
+    "quantLine": "32K 代码库读入：1× Thor 仅 9.0s · 1× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
+    "llm": {
+      "prefill": {
+        "thor": "3,644",
+        "thorNum": 3644.0,
+        "spark": "~1,400",
+        "sparkNum": 1400,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
+        "unit": "TPS",
+        "ratio": "快 2.6x"
+      },
+      "ttft": {
+        "thor": "96.1ms",
+        "thorNum": 96.1,
+        "spark": "~350ms",
+        "sparkNum": 350,
+        "m5u": "~500ms",
+        "m5uNum": 500,
+        "unit": "",
+        "ratio": "快 5.2x"
+      },
+      "decode": {
+        "thor": "66.5",
+        "thorNum": 66.5,
+        "spark": "~60",
+        "sparkNum": 60,
+        "m5u": "~65",
+        "m5uNum": 65,
+        "unit": "TPS",
+        "ratio": "快 1.1x",
+        "sub": "4 并发 126.0 TPS"
+      }
+    },
+    "raw": "单流 66.5 TPS（+21.2%），4 并发 126.0 TPS，8K Prefill 3644 TPS，4K 前缀缓存 10.96×，TTFT 96.1ms，32K 上下文；严格 FP8 + BF16 KV"
   },
   {
     "id": "m-e9cf2067",
@@ -1131,6 +1178,53 @@ const MODELS = [
     "raw": "单流 21.3 ~ 32.5 TPS，8 并发 107.7 TPS，2K/12K/16K Prefill 601/470/526 TPS，缓存 TTFT 6.6ms；支持视觉理解、思维链与工具调用，1M 上下文；1.21bpw + NVFP4"
   },
   {
+    "id": "m-91e4901c",
+    "group": "llm",
+    "featured": true,
+    "isNew": true,
+    "name": "Amazon Ergo TP4",
+    "hw": "Thor×4",
+    "ctx": "1M",
+    "tag": "4 并发 37.0 TPS · EXL3 + W8A16 INT8 + DSpark 4-bit",
+    "vram": "112G",
+    "disk": "≥93.5G/台",
+    "quantLine": "32K 代码库读入：4× Thor 仅 59.0s · 4× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
+    "llm": {
+      "prefill": {
+        "thor": "555",
+        "thorNum": 555.0,
+        "spark": "~1,400",
+        "sparkNum": 1400,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
+        "unit": "TPS",
+        "ratio": "快 1.0x"
+      },
+      "ttft": {
+        "thor": "135ms",
+        "thorNum": 135.0,
+        "spark": "~350ms",
+        "sparkNum": 350,
+        "m5u": "~500ms",
+        "m5uNum": 500,
+        "unit": "",
+        "ratio": "快 3.7x"
+      },
+      "decode": {
+        "thor": "33.1",
+        "thorNum": 33.1,
+        "spark": "~60",
+        "sparkNum": 60,
+        "m5u": "~65",
+        "m5uNum": 65,
+        "unit": "TPS",
+        "ratio": "快 1.0x",
+        "sub": "4 并发 37.0 TPS"
+      }
+    },
+    "raw": "单流 22.4 ~ 33.1 TPS（代码 30.6 / 推理 33.1），4 并发 37.0 TPS（峰值 37.8），4K/8K/16K/32K Prefill 481/555/571/569 TPS，缓存 TTFT 135ms；支持思维链与工具调用，1M 上下文（195K NIAH 100%）；EXL3 + W8A16 INT8 + DSpark 4-bit"
+  },
+  {
     "id": "m-5fb6cf06",
     "group": "video",
     "featured": true,
@@ -1299,25 +1393,25 @@ const MODELS = [
     "isNew": false,
     "name": "MiniMax-H3-Image",
     "hw": "Thor",
-    "tag": "图像生成 · NVFP4",
-    "vram": "112G",
+    "tag": "图像生成 · NVFP4 + MXFP8",
+    "vram": "52G",
     "disk": "≥132.5G",
-    "quantLine": "单张 7.84 秒 · 24h 日产能 11,020 张",
+    "quantLine": "单张 6.65 秒 · 24h 日产能 12,992 张",
     "metrics3": [
       {
         "label": "单张耗时",
-        "val": "7.84 秒"
+        "val": "6.65 秒"
       },
       {
         "label": "24h 日产能",
-        "val": "11,020 张"
+        "val": "12,992 张"
       },
       {
         "label": "显存占用",
-        "val": "112G"
+        "val": "52G"
       }
     ],
-    "raw": "2048×2048 6 步生图 7.84s/张（1.73x，显存峰值 51.6 GB）；NVFP4"
+    "raw": "2048×2048 6 步生图 6.65s/张（编辑 17.23s），T5000 实测占用 47.3–50.1 GiB / T4000 峰值 32.4 GB；NVFP4 + MXFP8"
   },
   {
     "id": "m-500a2f00",
@@ -2637,7 +2731,7 @@ const HW_TIERS = [
     "tdp": "40–130 W",
     "price": "¥43,999",
     "priceSub": "含微服 ¥48,399",
-    "models": "支持 66 款单机模型",
+    "models": "支持 67 款单机模型",
     "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
@@ -2659,7 +2753,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 77 款满血运行",
+    "models": "全系 79 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
