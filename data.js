@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.500 (2026-12-15 03:00:13) · 同步时间: 2026-12-14 20:16:09
+// 版本: AI Pod v2.3.511 (2026-12-16 03:00:11) · 同步时间: 2026-12-15 23:57:39
 
 const SYNC_META = {
-  "appVersion": "2.3.500",
-  "appUpdatedAt": "2026-12-15 03:00:13",
-  "syncedAt": "2026-12-14 20:16:09",
-  "totalThor": 79,
+  "appVersion": "2.3.511",
+  "appUpdatedAt": "2026-12-16 03:00:11",
+  "syncedAt": "2026-12-15 23:57:39",
+  "totalThor": 80,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -14,12 +14,12 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 24
+    "count": 21
   },
   {
     "id": "llm",
     "label": "大语言模型",
-    "count": 25
+    "count": 26
   },
   {
     "id": "video",
@@ -44,11 +44,58 @@ const FILTER_TABS = [
   {
     "id": "all",
     "label": "全部模型",
-    "count": 79
+    "count": 80
   }
 ];
 
 const MODELS = [
+  {
+    "id": "m-e8368686",
+    "group": "llm",
+    "featured": true,
+    "isNew": true,
+    "name": "DeepSeek V4.1 Flash 1214 未审查版 TP4",
+    "hw": "Thor×4",
+    "ctx": "1M",
+    "tag": "8 并发 534.5 TPS · FP8 + MXFP4",
+    "vram": "104G",
+    "disk": "≥123.2G/台",
+    "quantLine": "32K 代码库读入：4× Thor 仅 2.2s · 4× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
+    "llm": {
+      "prefill": {
+        "thor": "14,567",
+        "thorNum": 14567.0,
+        "spark": "~1,400",
+        "sparkNum": 1400,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
+        "unit": "TPS",
+        "ratio": "快 10.4x"
+      },
+      "ttft": {
+        "thor": "17.7ms",
+        "thorNum": 17.7,
+        "spark": "~350ms",
+        "sparkNum": 350,
+        "m5u": "~500ms",
+        "m5uNum": 500,
+        "unit": "",
+        "ratio": "快 28.2x"
+      },
+      "decode": {
+        "thor": "236.1",
+        "thorNum": 236.1,
+        "spark": "~60",
+        "sparkNum": 60,
+        "m5u": "~65",
+        "m5uNum": 65,
+        "unit": "TPS",
+        "ratio": "快 3.9x",
+        "sub": "8 并发 534.5 TPS"
+      }
+    },
+    "raw": "单流 236.1 TPS（代码 200.5 / Agentic 200.2），8 并发 534.5 TPS（代码 642.8 / JSON 849.9），8K/32K Prefill 12553/14567 TPS，TTFT 17.7ms；支持视觉与视频理解，1M 上下文；FP8 + MXFP4"
+  },
   {
     "id": "m-e37087be",
     "group": "llm",
@@ -614,51 +661,51 @@ const MODELS = [
     "raw": "单流 62.85 TPS（结构化峰值 80.22），8 并发 88.20 TPS（同代码 194.82），32K/128K Prefill 1508.04/1438.45 TPS，TTFT 0.244s；支持 1M 上下文；EXL3 2.52bpw"
   },
   {
-    "id": "m-b4233743",
+    "id": "m-32a52613",
     "group": "llm",
-    "featured": false,
-    "isNew": false,
-    "name": "DeepSeek V4 Flash Vision 未审查版",
+    "featured": true,
+    "isNew": true,
+    "name": "DeepSeek V4.1 Flash 1214 未审查版 TP2",
     "hw": "Thor×2",
     "ctx": "1M",
-    "tag": "8 并发 171.92 TPS · NVFP4",
+    "tag": "4 并发 84.44 TPS · EXL3 2.92bpw",
     "vram": "108G",
-    "disk": "≥164.4G/台",
-    "quantLine": "32K 代码库读入：2× Thor 仅 22.9s · 2× DGX Spark 约 31.2s · 1× M5 Ultra 约 24.3s",
+    "disk": "≥584.8G/台",
+    "quantLine": "32K 代码库读入：2× Thor 仅 23.5s · 2× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
     "llm": {
       "prefill": {
-        "thor": "1,428",
-        "thorNum": 1428.0,
-        "spark": "~1,050",
-        "sparkNum": 1050,
-        "m5u": "~1,350",
-        "m5uNum": 1350,
+        "thor": "1,397",
+        "thorNum": 1397.0,
+        "spark": "~1,400",
+        "sparkNum": 1400,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
         "unit": "TPS",
-        "ratio": "快 1.4x"
+        "ratio": "快 1.0x"
       },
       "ttft": {
-        "thor": "358ms",
-        "thorNum": 358.0,
-        "spark": "~460ms",
-        "sparkNum": 460,
-        "m5u": "~820ms",
-        "m5uNum": 820,
+        "thor": "300ms",
+        "thorNum": 300.0,
+        "spark": "~350ms",
+        "sparkNum": 350,
+        "m5u": "~500ms",
+        "m5uNum": 500,
         "unit": "",
-        "ratio": "快 2.3x"
+        "ratio": "快 1.7x"
       },
       "decode": {
-        "thor": "64.8",
-        "thorNum": 64.8,
-        "spark": "~45",
-        "sparkNum": 45,
-        "m5u": "~48",
-        "m5uNum": 48,
+        "thor": "66.8",
+        "thorNum": 66.79,
+        "spark": "~60",
+        "sparkNum": 60,
+        "m5u": "~65",
+        "m5uNum": 65,
         "unit": "TPS",
-        "ratio": "快 1.4x",
-        "sub": "8 并发 171.92 TPS"
+        "ratio": "快 1.1x",
+        "sub": "4 并发 84.44 TPS"
       }
     },
-    "raw": "单流 53.30–64.80 TPS，8 并发 171.92 TPS（峰值 178.87），4K/8K Prefill 1428/1404 TPS，TTFT 0.358s；支持视觉理解，1M 上下文；NVFP4"
+    "raw": "单流 JSON 66.79 TPS（代码 62.28 / 文本 47.07），4 并发 84.44 TPS（峰值 86.7），16K/32K Prefill 1397/1381 TPS（多轮复用 56.9K TPS / 0.33s），TTFT 0.30s；支持 1M 上下文；EXL3 2.92bpw"
   },
   {
     "id": "m-40102f25",
@@ -1686,8 +1733,8 @@ const MODELS = [
   {
     "id": "m-2e3e4d4a",
     "group": "audio",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Fun-CosyVoice3-0.5B",
     "hw": "Thor",
     "tag": "语音合成 · vLLM FP16 + TRT BF16 Flow",
@@ -1794,8 +1841,8 @@ const MODELS = [
   {
     "id": "m-1c3ddada",
     "group": "audio",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Paraformer-zh",
     "hw": "Thor",
     "tag": "语音识别 · Split TRT BF16 + GPU CIF",
@@ -1902,8 +1949,8 @@ const MODELS = [
   {
     "id": "m-f26e156b",
     "group": "audio",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Cohere Transcribe 2",
     "hw": "Thor",
     "tag": "语音识别",
@@ -2010,8 +2057,8 @@ const MODELS = [
   {
     "id": "m-c1a8e752",
     "group": "audio",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Wav2Vec2-XLSR-53 IPA",
     "hw": "Thor",
     "tag": "语音识别 · TRT FP16 + CUDA Graph",
@@ -2172,8 +2219,8 @@ const MODELS = [
   {
     "id": "m-d8581589",
     "group": "audio",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Fun-ASR-Nano-2512",
     "hw": "Thor",
     "tag": "语音识别 · TRT BF16 + vLLM FP8",
@@ -2686,6 +2733,13 @@ const MODELS = [
 
 const QUANT_CODE_REPO = [
   {
+    "name": "Thor×4 · DeepSeek V4.1 Flash 1214 TP4",
+    "prefill": "14,567 TPS",
+    "sec": 2.2,
+    "ctx": "1M 上下文",
+    "highlight": true
+  },
+  {
     "name": "Thor×4 · DeepSeek V4.1 Flash 1017 TP4",
     "prefill": "13,839 TPS",
     "sec": 2.4,
@@ -2697,13 +2751,6 @@ const QUANT_CODE_REPO = [
     "prefill": "7,459 TPS",
     "sec": 4.4,
     "ctx": "128K 上下文",
-    "highlight": true
-  },
-  {
-    "name": "Thor · Inkling 2 Mini",
-    "prefill": "6,710 TPS",
-    "sec": 4.9,
-    "ctx": "1M 上下文",
     "highlight": true
   },
   {
@@ -2753,7 +2800,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 79 款满血运行",
+    "models": "全系 80 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
