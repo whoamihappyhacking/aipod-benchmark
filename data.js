@@ -1,11 +1,11 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.522 (2026-12-19 15:09:28) · 同步时间: 2026-12-19 09:46:14
+// 版本: AI Pod v2.3.525 (2026-12-20 16:26:39) · 同步时间: 2026-12-20 09:50:39
 
 const SYNC_META = {
-  "appVersion": "2.3.522",
-  "appUpdatedAt": "2026-12-19 15:09:28",
-  "syncedAt": "2026-12-19 09:46:14",
+  "appVersion": "2.3.525",
+  "appUpdatedAt": "2026-12-20 16:26:39",
+  "syncedAt": "2026-12-20 09:50:39",
   "totalThor": 83,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
@@ -14,7 +14,7 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 21
+    "count": 20
   },
   {
     "id": "llm",
@@ -2266,8 +2266,8 @@ const MODELS = [
   {
     "id": "m-3e80f6e2",
     "group": "audio",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "ACE Music V1 Flash",
     "hw": "Thor",
     "tag": "音乐生成 · W4A16 + MXFP8",
