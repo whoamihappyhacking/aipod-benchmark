@@ -1,11 +1,11 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.556 (2026-12-24 18:06:09) · 同步时间: 2026-12-24 11:05:55
+// 版本: AI Pod v2.3.558 (2026-12-25 03:00:12) · 同步时间: 2026-12-25 11:15:47
 
 const SYNC_META = {
-  "appVersion": "2.3.556",
-  "appUpdatedAt": "2026-12-24 18:06:09",
-  "syncedAt": "2026-12-24 11:05:55",
+  "appVersion": "2.3.558",
+  "appUpdatedAt": "2026-12-25 03:00:12",
+  "syncedAt": "2026-12-25 11:15:47",
   "totalThor": 85,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
@@ -712,43 +712,43 @@ const MODELS = [
     "group": "llm",
     "featured": false,
     "isNew": false,
-    "name": "GLM 5.3 Full",
+    "name": "GLM 5.3 TP2",
     "hw": "Thor×2",
     "ctx": "40K",
     "tag": "4并发 33.9 TPS · EXLR8 · INT4 KV",
     "vram": "120G",
     "disk": "≥213.7G/台",
-    "quantLine": "32K 代码库读入：2× Thor 仅 207.8s · 2× DGX Spark 约 252.1s · 1× M5 Ultra 约 136.5s",
+    "quantLine": "32K 代码库读入：2× Thor 仅 207.8s · 2× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
     "llm": {
       "prefill": {
         "thor": "157.7",
         "thorNum": 157.7,
-        "spark": "~130",
-        "sparkNum": 130,
-        "m5u": "~240",
-        "m5uNum": 240,
+        "spark": "~1,400",
+        "sparkNum": 1400,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
         "unit": "TPS",
-        "ratio": "快 1.2x"
+        "ratio": "快 1.0x"
       },
       "ttft": {
         "thor": "118ms",
         "thorNum": 118.0,
-        "spark": "~2.80s",
-        "sparkNum": 2800,
-        "m5u": "~3.80s",
-        "m5uNum": 3800,
+        "spark": "~350ms",
+        "sparkNum": 350,
+        "m5u": "~500ms",
+        "m5uNum": 500,
         "unit": "",
-        "ratio": "快 32.2x"
+        "ratio": "快 4.2x"
       },
       "decode": {
         "thor": "33.2",
         "thorNum": 33.2,
-        "spark": "~18",
-        "sparkNum": 18,
-        "m5u": "~26",
-        "m5uNum": 26,
+        "spark": "~60",
+        "sparkNum": 60,
+        "m5u": "~65",
+        "m5uNum": 65,
         "unit": "TPS",
-        "ratio": "快 1.8x",
+        "ratio": "快 1.0x",
         "sub": "4并发 33.9 TPS"
       }
     },
