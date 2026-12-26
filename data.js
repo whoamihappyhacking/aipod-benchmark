@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.558 (2026-12-25 03:00:12) · 同步时间: 2026-12-25 11:15:47
+// 版本: AI Pod v2.3.560 (2026-12-26 03:00:14) · 同步时间: 2026-12-26 10:45:26
 
 const SYNC_META = {
-  "appVersion": "2.3.558",
-  "appUpdatedAt": "2026-12-25 03:00:12",
-  "syncedAt": "2026-12-25 11:15:47",
-  "totalThor": 85,
+  "appVersion": "2.3.560",
+  "appUpdatedAt": "2026-12-26 03:00:14",
+  "syncedAt": "2026-12-26 10:45:26",
+  "totalThor": 87,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -14,17 +14,17 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 15
+    "count": 18
   },
   {
     "id": "llm",
     "label": "大语言模型",
-    "count": 28
+    "count": 29
   },
   {
     "id": "video",
     "label": "视频生成",
-    "count": 4
+    "count": 5
   },
   {
     "id": "image",
@@ -44,7 +44,7 @@ const FILTER_TABS = [
   {
     "id": "all",
     "label": "全部模型",
-    "count": 85
+    "count": 87
   }
 ];
 
@@ -708,21 +708,21 @@ const MODELS = [
     "raw": "X5：单流 60.4 TPS · 8并发 78.0 TPS · Prefill 1142 TPS · TTFT 120 ms · 442K 上下文 · EXLR8 K4"
   },
   {
-    "id": "m-798e6e1d",
+    "id": "m-a56df703",
     "group": "llm",
-    "featured": false,
-    "isNew": false,
-    "name": "GLM 5.3 TP2",
-    "hw": "Thor×2",
-    "ctx": "40K",
-    "tag": "4并发 33.9 TPS · EXLR8 · INT4 KV",
+    "featured": true,
+    "isNew": true,
+    "name": "GLM 5.4 TP4",
+    "hw": "Thor×4",
+    "ctx": "1M",
+    "tag": "8并发 87.3 TPS · VQ3B + MXFP4 + INT4 KV",
     "vram": "120G",
-    "disk": "≥213.7G/台",
-    "quantLine": "32K 代码库读入：2× Thor 仅 207.8s · 2× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
+    "disk": "≥76.6G/台",
+    "quantLine": "32K 代码库读入：4× Thor 仅 27.1s · 4× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
     "llm": {
       "prefill": {
-        "thor": "157.7",
-        "thorNum": 157.7,
+        "thor": "1,209",
+        "thorNum": 1209.0,
         "spark": "~1,400",
         "sparkNum": 1400,
         "m5u": "~1,500",
@@ -731,28 +731,28 @@ const MODELS = [
         "ratio": "快 1.0x"
       },
       "ttft": {
-        "thor": "118ms",
-        "thorNum": 118.0,
+        "thor": "150ms",
+        "thorNum": 150.5,
         "spark": "~350ms",
         "sparkNum": 350,
         "m5u": "~500ms",
         "m5uNum": 500,
         "unit": "",
-        "ratio": "快 4.2x"
+        "ratio": "快 3.3x"
       },
       "decode": {
-        "thor": "33.2",
-        "thorNum": 33.2,
+        "thor": "43.7",
+        "thorNum": 43.7,
         "spark": "~60",
         "sparkNum": 60,
         "m5u": "~65",
         "m5uNum": 65,
         "unit": "TPS",
         "ratio": "快 1.0x",
-        "sub": "4并发 33.9 TPS"
+        "sub": "8并发 87.3 TPS"
       }
     },
-    "raw": "X5：单流 33.2 TPS · 4并发 33.9 TPS · Prefill 157.7 TPS · TTFT 118 ms · 40K 上下文 · EXLR8 · INT4 KV"
+    "raw": "X5：单流 43.7 TPS · 8并发 87.3 TPS · Prefill 1209 TPS · TTFT 150.5 ms · 1M 上下文 · VQ3B + MXFP4 + INT4 KV"
   },
   {
     "id": "m-6a78f49d",
@@ -1178,6 +1178,53 @@ const MODELS = [
     "raw": "X5：单流 53.5 TPS · 8并发 138.2 TPS · Prefill 3988 TPS · TTFT 470 ms · 1M 上下文 · MXFP4 + MXFP8 + DFlash2"
   },
   {
+    "id": "m-170abd5a",
+    "group": "llm",
+    "featured": true,
+    "isNew": true,
+    "name": "WeMM-Video",
+    "hw": "Thor",
+    "ctx": "8K",
+    "tag": "单机流畅推理 · NVFP4 (pico-wemm)",
+    "vram": "6G",
+    "disk": "≥11.2G",
+    "quantLine": "32K 代码库读入：1× Thor 仅 16.4s · 1× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
+    "llm": {
+      "prefill": {
+        "thor": "2,000",
+        "thorNum": 2000.0,
+        "spark": "~1,400",
+        "sparkNum": 1400,
+        "m5u": "~1,500",
+        "m5uNum": 1500,
+        "unit": "TPS",
+        "ratio": "快 1.4x"
+      },
+      "ttft": {
+        "thor": "150ms",
+        "thorNum": 150.0,
+        "spark": "~350ms",
+        "sparkNum": 350,
+        "m5u": "~500ms",
+        "m5uNum": 500,
+        "unit": "",
+        "ratio": "快 3.3x"
+      },
+      "decode": {
+        "thor": "103.1",
+        "thorNum": 103.1,
+        "spark": "~60",
+        "sparkNum": 60,
+        "m5u": "~65",
+        "m5uNum": 65,
+        "unit": "TPS",
+        "ratio": "快 1.7x",
+        "sub": "单机流畅推理"
+      }
+    },
+    "raw": "X5：单流 103.1 TPS · 音频延迟 0.55 s · 视频延迟 2.28 s · 支持模态 音视文全模态 · 8K 上下文 · NVFP4 (pico-wemm)\nX3：单流 57.1 TPS · 音频延迟 1.10 s · 视频延迟 3.89 s · 支持模态 音视文全模态 · 8K 上下文 · NVFP4 (pico-wemm)"
+  },
+  {
     "id": "m-663b5922",
     "group": "llm",
     "featured": false,
@@ -1472,6 +1519,33 @@ const MODELS = [
       }
     ],
     "raw": "X5：生成耗时 36.3 s · 标准生成 采样 31.6s · 最高规格 832×480 · 采样步数 56帧 · 20步 · BF16"
+  },
+  {
+    "id": "m-1e39be3c",
+    "group": "video",
+    "featured": true,
+    "isNew": true,
+    "name": "Vidu-S3 Avatar Mini",
+    "hw": "Thor",
+    "tag": "视频生成 · NVFP4 + TRT 10.16",
+    "vram": "26G",
+    "disk": "≥22.2G",
+    "quantLine": "单条约 5 秒 · 24h 日产能 17,280 条",
+    "metrics3": [
+      {
+        "label": "实测生成耗时",
+        "val": "5 秒"
+      },
+      {
+        "label": "24h 日产能",
+        "val": "17,280 条"
+      },
+      {
+        "label": "显存占用",
+        "val": "26G"
+      }
+    ],
+    "raw": "X5：短片生成 5s · 3.94s · 标准生成 5s · 7.06s · 最高规格 768×1280 · 端到端 30.5 / 17 fps · NVFP4 + TRT 10.16\nX3：短片生成 5s · 45.5s · 标准生成 5s · 69.5s · 最高规格 768×1280 · 支持模态 音图数字人 · NVFP4 + TRT 10.16"
   },
   {
     "id": "m-8a5de8a1",
@@ -2953,7 +3027,7 @@ const HW_TIERS = [
     "tdp": "40–130 W",
     "price": "¥43,999",
     "priceSub": "含微服 ¥48,399",
-    "models": "支持 74 款单机模型",
+    "models": "支持 76 款单机模型",
     "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
@@ -2975,7 +3049,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 85 款满血运行",
+    "models": "全系 87 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
