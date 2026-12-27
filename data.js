@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.560 (2026-12-26 03:00:14) · 同步时间: 2026-12-26 10:45:26
+// 版本: AI Pod v2.3.563 (2026-12-27 03:00:40) · 同步时间: 2026-12-27 10:52:05
 
 const SYNC_META = {
-  "appVersion": "2.3.560",
-  "appUpdatedAt": "2026-12-26 03:00:14",
-  "syncedAt": "2026-12-26 10:45:26",
-  "totalThor": 87,
+  "appVersion": "2.3.563",
+  "appUpdatedAt": "2026-12-27 03:00:40",
+  "syncedAt": "2026-12-27 10:52:05",
+  "totalThor": 88,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -14,7 +14,7 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 18
+    "count": 19
   },
   {
     "id": "llm",
@@ -34,7 +34,7 @@ const FILTER_TABS = [
   {
     "id": "audio",
     "label": "语音与翻译",
-    "count": 28
+    "count": 29
   },
   {
     "id": "ocr_rag",
@@ -44,7 +44,7 @@ const FILTER_TABS = [
   {
     "id": "all",
     "label": "全部模型",
-    "count": 87
+    "count": 88
   }
 ];
 
@@ -1878,25 +1878,25 @@ const MODELS = [
     "isNew": false,
     "name": "IndexTTS 2.5",
     "hw": "Thor",
-    "tag": "语音合成 · FP16 / FP32",
-    "vram": "12G",
-    "disk": "≥24.6G",
-    "quantLine": "X5：短句合成 中 0.49s / 英 0.60s · 加速比 长句 4.62× · 内置任务 多语种克隆 · 支持模态 ZH ",
+    "tag": "语音合成 · NVFP4 + FP8",
+    "vram": "3.5G",
+    "disk": "≥7.5G",
+    "quantLine": "X5：短句合成 0.32 / 0.37 s · 长句合成 1.39 / 1.54 s · 实时倍率 8.9× 实时 · 加速比 ",
     "metrics3": [
       {
         "label": "核心速度",
-        "val": "0.49 秒"
+        "val": "0.37 秒"
       },
       {
         "label": "显存占用",
-        "val": "12G"
+        "val": "3.5G"
       },
       {
         "label": "磁盘空间",
-        "val": "≥24.6G"
+        "val": "≥7.5G"
       }
     ],
-    "raw": "X5：短句合成 中 0.49s / 英 0.60s · 加速比 长句 4.62× · 内置任务 多语种克隆 · 支持模态 ZH / EN · FP16 / FP32\nX3：短句合成 1.40 s · 长句合成 2.42 s · 实时倍率 RTF 0.323 · 加速比 3.52× · BF16 + Triton"
+    "raw": "X5：短句合成 0.32 / 0.37 s · 长句合成 1.39 / 1.54 s · 实时倍率 8.9× 实时 · 加速比 6.27× · NVFP4 + FP8\nX3：短句合成 0.89 / 1.04 s · 长句合成 2.55 / 3.00 s · 实时倍率 4.6× 实时 · 加速比 6.54× · NVFP4 + BF16"
   },
   {
     "id": "m-2e3e4d4a",
@@ -2520,6 +2520,33 @@ const MODELS = [
     "raw": "X5：短音频 69.6 ms · 长音频 16.9s · 331ms · 实时倍率 51.2× 实时 · 4并发 152.7× 实时 · TRT BF16 + vLLM FP8\nX3：短音频 128.0 ms · 长音频 16.9s · 625ms · 实时倍率 27.1× 实时 · 4并发 78.9× 实时 · TRT BF16 + BF16 LLM"
   },
   {
+    "id": "m-be0d2e80",
+    "group": "audio",
+    "featured": true,
+    "isNew": true,
+    "name": "Breeze TTS 2",
+    "hw": "Thor",
+    "tag": "语音合成 · BF16 原权重（零量化）",
+    "vram": "10.5G",
+    "disk": "≥19.7G",
+    "quantLine": "X5：首音延迟 150.7 ms · 实时倍率 0.828 (15.1 fps) · 4并发 4用例 0.891 RT · 最高",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "150.7 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "10.5G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥19.7G"
+      }
+    ],
+    "raw": "X5：首音延迟 150.7 ms · 实时倍率 0.828 (15.1 fps) · 4并发 4用例 0.891 RT · 最高规格 24kHz · 12.5Hz · BF16 原权重（零量化）\nX3：首音延迟 286.6 ms · 实时倍率 1.432 (8.7 fps) · 短句合成 7.50 GiB · 最高规格 24kHz · 12.5Hz · BF16 + TF32 Codec"
+  },
+  {
     "id": "m-e80a0380",
     "group": "audio",
     "featured": false,
@@ -3027,7 +3054,7 @@ const HW_TIERS = [
     "tdp": "40–130 W",
     "price": "¥43,999",
     "priceSub": "含微服 ¥48,399",
-    "models": "支持 76 款单机模型",
+    "models": "支持 77 款单机模型",
     "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
@@ -3049,7 +3076,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 87 款满血运行",
+    "models": "全系 88 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
