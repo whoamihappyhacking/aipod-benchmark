@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.563 (2026-12-27 03:00:40) · 同步时间: 2026-12-27 10:52:05
+// 版本: AI Pod v2.3.570 (2026-12-28 19:59:51) · 同步时间: 2026-12-28 12:42:28
 
 const SYNC_META = {
-  "appVersion": "2.3.563",
-  "appUpdatedAt": "2026-12-27 03:00:40",
-  "syncedAt": "2026-12-27 10:52:05",
-  "totalThor": 88,
+  "appVersion": "2.3.570",
+  "appUpdatedAt": "2026-12-28 19:59:51",
+  "syncedAt": "2026-12-28 12:42:28",
+  "totalThor": 87,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -14,12 +14,12 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 19
+    "count": 18
   },
   {
     "id": "llm",
     "label": "大语言模型",
-    "count": 29
+    "count": 24
   },
   {
     "id": "video",
@@ -29,73 +29,26 @@ const FILTER_TABS = [
   {
     "id": "image",
     "label": "图像生成",
-    "count": 9
+    "count": 7
   },
   {
     "id": "audio",
     "label": "语音与翻译",
-    "count": 29
+    "count": 27
   },
   {
     "id": "ocr_rag",
     "label": "OCR 与检索",
-    "count": 16
+    "count": 24
   },
   {
     "id": "all",
     "label": "全部模型",
-    "count": 88
+    "count": 87
   }
 ];
 
 const MODELS = [
-  {
-    "id": "m-962aeea6",
-    "group": "llm",
-    "featured": false,
-    "isNew": false,
-    "name": "Qwen3-VL",
-    "hw": "Thor",
-    "ctx": "128K",
-    "tag": "8并发 372 TPS · Online FP8 W8A8",
-    "vram": "20G",
-    "disk": "≥21.5G",
-    "quantLine": "32K 代码库读入：1× Thor 仅 3.4s · 1× DGX Spark 约 11.3s · 1× M5 Ultra 约 15.6s",
-    "llm": {
-      "prefill": {
-        "thor": "9,674",
-        "thorNum": 9674.0,
-        "spark": "~2,900",
-        "sparkNum": 2900,
-        "m5u": "~2,100",
-        "m5uNum": 2100,
-        "unit": "TPS",
-        "ratio": "快 4.6x"
-      },
-      "ttft": {
-        "thor": "122ms",
-        "thorNum": 122.0,
-        "spark": "~220ms",
-        "sparkNum": 220,
-        "m5u": "~240ms",
-        "m5uNum": 240,
-        "unit": "",
-        "ratio": "快 2.0x"
-      },
-      "decode": {
-        "thor": "9,674",
-        "thorNum": 9674.0,
-        "spark": "~42",
-        "sparkNum": 42,
-        "m5u": "~120",
-        "m5uNum": 120,
-        "unit": "TPS",
-        "ratio": "快 230.3x",
-        "sub": "8并发 372 TPS"
-      }
-    },
-    "raw": "X5：单流 54.0 / 31.5 · 8并发 372 / 232 · Prefill 9674 TPS · TTFT 122 ms · 32K–128K 上下文 · Online FP8 W8A8\nX3：单流 34.4 / 19.8 · 8并发 245 / 147 · 模型档位 4B / 8B · 最高规格 JP6 / JP7 · 32K–128K 上下文 · FP8 Marlin W8A16"
-  },
   {
     "id": "m-2d1201e5",
     "group": "llm",
@@ -191,53 +144,6 @@ const MODELS = [
     "raw": "X5：单流 113.0 TPS · 8并发 341.2 TPS · Prefill 6400 TPS · TTFT 113 ms · 3M 上下文 · 满血 BF16 零量化"
   },
   {
-    "id": "m-f15b5a79",
-    "group": "llm",
-    "featured": true,
-    "isNew": false,
-    "name": "Qwen 3.8 27B 未审查版 DSpine",
-    "hw": "Thor",
-    "ctx": "900K",
-    "tag": "8并发 725.1 TPS · NVFP4",
-    "vram": "108.8G",
-    "disk": "≥23.0G",
-    "quantLine": "32K 代码库读入：1× Thor 仅 10.2s · 1× DGX Spark 约 21.1s · 1× M5 Ultra 约 18.2s",
-    "llm": {
-      "prefill": {
-        "thor": "3,204",
-        "thorNum": 3204.0,
-        "spark": "~1,550",
-        "sparkNum": 1550,
-        "m5u": "~1,800",
-        "m5uNum": 1800,
-        "unit": "TPS",
-        "ratio": "快 2.1x"
-      },
-      "ttft": {
-        "thor": "85.6ms",
-        "thorNum": 85.6,
-        "spark": "~190ms",
-        "sparkNum": 190,
-        "m5u": "~320ms",
-        "m5uNum": 320,
-        "unit": "",
-        "ratio": "快 3.7x"
-      },
-      "decode": {
-        "thor": "202.6",
-        "thorNum": 202.6,
-        "spark": "~120",
-        "sparkNum": 120,
-        "m5u": "~85",
-        "m5uNum": 85,
-        "unit": "TPS",
-        "ratio": "快 2.4x",
-        "sub": "8并发 725.1 TPS"
-      }
-    },
-    "raw": "X5：单流 202.6 TPS · 8并发 725.1 TPS · Prefill 3204 TPS · TTFT 85.6 ms · 900K 上下文 · NVFP4\nX3：单流 27.9 TPS · 8并发 156.0 TPS · Prefill 783.3 TPS · TTFT 462 ms · 256K 上下文 · AWQ INT4"
-  },
-  {
     "id": "m-32a52613",
     "group": "llm",
     "featured": false,
@@ -292,44 +198,91 @@ const MODELS = [
     "name": "Qwen 3.8 Flash Next",
     "hw": "Thor",
     "ctx": "256K",
-    "tag": "8并发 315.6 TPS · NVFP4",
-    "vram": "108G",
-    "disk": "≥118.0G",
-    "quantLine": "32K 代码库读入：1× Thor 仅 13.1s · 1× DGX Spark 约 27.3s · 1× M5 Ultra 约 21.8s",
+    "tag": "8并发 184.4 TPS · NVFP4",
+    "vram": "103G",
+    "disk": "≥128.4G",
+    "quantLine": "32K 代码库读入：1× Thor 仅 6.2s · 1× DGX Spark 约 27.3s · 1× M5 Ultra 约 21.8s",
     "llm": {
       "prefill": {
-        "thor": "2,500",
-        "thorNum": 2500.0,
+        "thor": "5,285",
+        "thorNum": 5285.0,
         "spark": "~1,200",
         "sparkNum": 1200,
         "m5u": "~1,500",
         "m5uNum": 1500,
         "unit": "TPS",
-        "ratio": "快 2.1x"
+        "ratio": "快 4.4x"
       },
       "ttft": {
-        "thor": "124ms",
-        "thorNum": 124.0,
+        "thor": "133ms",
+        "thorNum": 133.0,
         "spark": "~280ms",
         "sparkNum": 280,
         "m5u": "~620ms",
         "m5uNum": 620,
         "unit": "",
-        "ratio": "快 5.0x"
+        "ratio": "快 4.7x"
       },
       "decode": {
-        "thor": "147.1",
-        "thorNum": 147.1,
+        "thor": "64.7",
+        "thorNum": 64.7,
         "spark": "~98",
         "sparkNum": 98,
         "m5u": "~60",
         "m5uNum": 60,
         "unit": "TPS",
-        "ratio": "快 2.5x",
-        "sub": "8并发 315.6 TPS"
+        "ratio": "快 1.1x",
+        "sub": "8并发 184.4 TPS"
       }
     },
-    "raw": "X5：单流 147.1 TPS · 8并发 315.6 TPS · Prefill 2500 TPS · TTFT 124 ms · 256K 上下文 · NVFP4\nX3：单流 48.6 TPS · 8并发 110.8 TPS · Prefill 1310 TPS · TTFT 148 ms · 256K 上下文 · E8P-HQ v3"
+    "raw": "X5：单流 64.7 TPS · 8并发 184.4 TPS · Prefill 5285 TPS · TTFT 133 ms · 256K 上下文 · NVFP4\nX3：单流 44.6 TPS · 8并发 165.9 TPS · Prefill 952 TPS · TTFT 156 ms · 256K 上下文 · E8P-Q2A8"
+  },
+  {
+    "id": "m-f15b5a79",
+    "group": "llm",
+    "featured": true,
+    "isNew": false,
+    "name": "Qwen 3.8 27B 未审查版 DSpine",
+    "hw": "Thor",
+    "ctx": "900K",
+    "tag": "8并发 169.9 TPS · NVFP4",
+    "vram": "62G",
+    "disk": "≥21.2G",
+    "quantLine": "32K 代码库读入：1× Thor 仅 7.4s · 1× DGX Spark 约 21.1s · 1× M5 Ultra 约 18.2s",
+    "llm": {
+      "prefill": {
+        "thor": "4,428",
+        "thorNum": 4428.0,
+        "spark": "~1,550",
+        "sparkNum": 1550,
+        "m5u": "~1,800",
+        "m5uNum": 1800,
+        "unit": "TPS",
+        "ratio": "快 2.9x"
+      },
+      "ttft": {
+        "thor": "84.8ms",
+        "thorNum": 84.8,
+        "spark": "~190ms",
+        "sparkNum": 190,
+        "m5u": "~320ms",
+        "m5uNum": 320,
+        "unit": "",
+        "ratio": "快 3.8x"
+      },
+      "decode": {
+        "thor": "83.5",
+        "thorNum": 83.5,
+        "spark": "~120",
+        "sparkNum": 120,
+        "m5u": "~85",
+        "m5uNum": 85,
+        "unit": "TPS",
+        "ratio": "快 1.0x",
+        "sub": "8并发 169.9 TPS"
+      }
+    },
+    "raw": "X5：单流 83.5 TPS · 8并发 169.9 TPS · Prefill 4428 TPS · TTFT 84.8 ms · 900K 上下文 · NVFP4\nX3：单流 28.4 TPS · 8并发 48.2 TPS · Prefill 323 TPS · TTFT 313 ms · 256K 上下文 · NVFP4"
   },
   {
     "id": "m-215120f9",
@@ -565,53 +518,6 @@ const MODELS = [
       }
     },
     "raw": "X5：单流 60.9 TPS · 8并发 199.0 TPS · Prefill 2874 TPS · TTFT 1.43 s · 256K 上下文 · Q4_K_M + MTP\nX3：单流 43.2 TPS · 8并发 123.9 TPS · Prefill 1020 TPS · TTFT 4.03 s · 256K 上下文 · Q4_K_M + MTP"
-  },
-  {
-    "id": "m-3e412fb5",
-    "group": "llm",
-    "featured": false,
-    "isNew": false,
-    "name": "Qwen 3.8 Flash Next 未审查版",
-    "hw": "Thor",
-    "ctx": "320K",
-    "tag": "8并发 111.0 TPS · NVFP4 + FP8",
-    "vram": "112G",
-    "disk": "≥125.9G",
-    "quantLine": "32K 代码库读入：1× Thor 仅 16.8s · 1× DGX Spark 约 34.5s · 1× M5 Ultra 约 25.2s",
-    "llm": {
-      "prefill": {
-        "thor": "1,953",
-        "thorNum": 1953.0,
-        "spark": "~950",
-        "sparkNum": 950,
-        "m5u": "~1,300",
-        "m5uNum": 1300,
-        "unit": "TPS",
-        "ratio": "快 2.1x"
-      },
-      "ttft": {
-        "thor": "2.61s",
-        "thorNum": 2610.0,
-        "spark": "~2.90s",
-        "sparkNum": 2900,
-        "m5u": "~3.80s",
-        "m5uNum": 3800,
-        "unit": "",
-        "ratio": "快 1.5x"
-      },
-      "decode": {
-        "thor": "78.5",
-        "thorNum": 78.5,
-        "spark": "~56",
-        "sparkNum": 56,
-        "m5u": "~58",
-        "m5uNum": 58,
-        "unit": "TPS",
-        "ratio": "快 1.4x",
-        "sub": "8并发 111.0 TPS"
-      }
-    },
-    "raw": "X5：单流 78.5 TPS · 8并发 111.0 TPS · Prefill 1953 TPS · TTFT 2.61 s · 320K 上下文 · NVFP4 + FP8"
   },
   {
     "id": "m-40102f25",
@@ -1133,8 +1039,8 @@ const MODELS = [
   {
     "id": "m-bb9fce92",
     "group": "llm",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Mistral 5 Nano 未审查版",
     "hw": "Thor",
     "ctx": "1M",
@@ -1176,147 +1082,6 @@ const MODELS = [
       }
     },
     "raw": "X5：单流 53.5 TPS · 8并发 138.2 TPS · Prefill 3988 TPS · TTFT 470 ms · 1M 上下文 · MXFP4 + MXFP8 + DFlash2"
-  },
-  {
-    "id": "m-170abd5a",
-    "group": "llm",
-    "featured": true,
-    "isNew": true,
-    "name": "WeMM-Video",
-    "hw": "Thor",
-    "ctx": "8K",
-    "tag": "单机流畅推理 · NVFP4 (pico-wemm)",
-    "vram": "6G",
-    "disk": "≥11.2G",
-    "quantLine": "32K 代码库读入：1× Thor 仅 16.4s · 1× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
-    "llm": {
-      "prefill": {
-        "thor": "2,000",
-        "thorNum": 2000.0,
-        "spark": "~1,400",
-        "sparkNum": 1400,
-        "m5u": "~1,500",
-        "m5uNum": 1500,
-        "unit": "TPS",
-        "ratio": "快 1.4x"
-      },
-      "ttft": {
-        "thor": "150ms",
-        "thorNum": 150.0,
-        "spark": "~350ms",
-        "sparkNum": 350,
-        "m5u": "~500ms",
-        "m5uNum": 500,
-        "unit": "",
-        "ratio": "快 3.3x"
-      },
-      "decode": {
-        "thor": "103.1",
-        "thorNum": 103.1,
-        "spark": "~60",
-        "sparkNum": 60,
-        "m5u": "~65",
-        "m5uNum": 65,
-        "unit": "TPS",
-        "ratio": "快 1.7x",
-        "sub": "单机流畅推理"
-      }
-    },
-    "raw": "X5：单流 103.1 TPS · 音频延迟 0.55 s · 视频延迟 2.28 s · 支持模态 音视文全模态 · 8K 上下文 · NVFP4 (pico-wemm)\nX3：单流 57.1 TPS · 音频延迟 1.10 s · 视频延迟 3.89 s · 支持模态 音视文全模态 · 8K 上下文 · NVFP4 (pico-wemm)"
-  },
-  {
-    "id": "m-663b5922",
-    "group": "llm",
-    "featured": false,
-    "isNew": false,
-    "name": "Dust Research v1 9B",
-    "hw": "Thor",
-    "ctx": "256K",
-    "tag": "8并发 246.1 TPS · Q4_K_M",
-    "vram": "18G",
-    "disk": "≥6.7G",
-    "quantLine": "32K 代码库读入：1× Thor 仅 10.1s · 1× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
-    "llm": {
-      "prefill": {
-        "thor": "3,231",
-        "thorNum": 3231.0,
-        "spark": "~1,400",
-        "sparkNum": 1400,
-        "m5u": "~1,500",
-        "m5uNum": 1500,
-        "unit": "TPS",
-        "ratio": "快 2.3x"
-      },
-      "ttft": {
-        "thor": "1.26s",
-        "thorNum": 1260.0,
-        "spark": "~350ms",
-        "sparkNum": 350,
-        "m5u": "~500ms",
-        "m5uNum": 500,
-        "unit": "",
-        "ratio": "快 1.0x"
-      },
-      "decode": {
-        "thor": "42.8",
-        "thorNum": 42.8,
-        "spark": "~60",
-        "sparkNum": 60,
-        "m5u": "~65",
-        "m5uNum": 65,
-        "unit": "TPS",
-        "ratio": "快 1.0x",
-        "sub": "8并发 246.1 TPS"
-      }
-    },
-    "raw": "X5：单流 42.8 TPS · 8并发 246.1 TPS · Prefill 3231 TPS · TTFT 1.26 s · 256K 上下文 · Q4_K_M\nX3：单流 25.9 TPS · 8并发 158.0 TPS · Prefill 759.6 TPS · TTFT — · 256K 上下文 · Q4_K_M"
-  },
-  {
-    "id": "m-604adfc9",
-    "group": "llm",
-    "featured": true,
-    "isNew": true,
-    "name": "Fish Audio Realtime1 Mini Thinker",
-    "hw": "Thor",
-    "ctx": "256K",
-    "tag": "单机流畅推理 · NVFP4 + MTP",
-    "vram": "25.9G",
-    "disk": "≥24.3G",
-    "quantLine": "32K 代码库读入：1× Thor 仅 73.8s · 1× DGX Spark 约 23.4s · 1× M5 Ultra 约 21.8s",
-    "llm": {
-      "prefill": {
-        "thor": "444",
-        "thorNum": 444.0,
-        "spark": "~1,400",
-        "sparkNum": 1400,
-        "m5u": "~1,500",
-        "m5uNum": 1500,
-        "unit": "TPS",
-        "ratio": "快 1.0x"
-      },
-      "ttft": {
-        "thor": "81ms",
-        "thorNum": 81.0,
-        "spark": "~350ms",
-        "sparkNum": 350,
-        "m5u": "~500ms",
-        "m5uNum": 500,
-        "unit": "",
-        "ratio": "快 6.2x"
-      },
-      "decode": {
-        "thor": "123.7",
-        "thorNum": 123.7,
-        "spark": "~60",
-        "sparkNum": 60,
-        "m5u": "~65",
-        "m5uNum": 65,
-        "unit": "TPS",
-        "ratio": "快 2.1x",
-        "sub": "单机流畅推理"
-      }
-    },
-    "raw": "X5：单流 123.7 TPS · 并发 153.5 TPS · Prefill 444 TPS · TTFT 81 ms · 256K 上下文 · NVFP4 + MTP\nX3：单流 51.7 TPS · 并发 67.7 TPS · Prefill 366 TPS · TTFT 139 ms · 64K 上下文 · NVFP4 + MTP"
   },
   {
     "id": "m-54c2aa10",
@@ -1683,60 +1448,6 @@ const MODELS = [
     "raw": "X5：生成耗时 0.74 s · 单流 306.6 tok/s · 8并发 825 tok/s · TTFT 320 ms · 32K 上下文 · SGLang FP8\nX3：生成耗时 1.19 s · 单流 213.7 tok/s · 8并发 634+ tok/s · TTFT 749 ms · 32K 上下文 · SGLang INT8"
   },
   {
-    "id": "m-40873021",
-    "group": "image",
-    "featured": false,
-    "isNew": false,
-    "name": "Kandinsky ImageSR 2.0",
-    "hw": "Thor",
-    "tag": "图像生成 · MXFP8 + SDPA",
-    "vram": "16G",
-    "disk": "≥15.5G",
-    "quantLine": "单张 0.79 秒 · 24h 日产能 109,367 张",
-    "metrics3": [
-      {
-        "label": "单张耗时",
-        "val": "0.79 秒"
-      },
-      {
-        "label": "24h 日产能",
-        "val": "109,367 张"
-      },
-      {
-        "label": "显存占用",
-        "val": "16G"
-      }
-    ],
-    "raw": "X5：512 超分 0.79 s · 1024 超分 6.89 s · 加速比 2.71× · 最高规格 2× 无损超分 · MXFP8 + SDPA\nX3：512 超分 2.17 s · 1024 超分 19.30 s · 加速比 2.13× · 最高规格 2× 无损超分 · INT8 + FP16"
-  },
-  {
-    "id": "m-131bc0c0",
-    "group": "image",
-    "featured": false,
-    "isNew": false,
-    "name": "BEN3",
-    "hw": "Thor",
-    "tag": "图像生成 · TensorRT FP16",
-    "vram": "6G",
-    "disk": "≥1.6G",
-    "quantLine": "单张 1.53 秒 · 24h 日产能 56,470 张",
-    "metrics3": [
-      {
-        "label": "单张耗时",
-        "val": "1.53 秒"
-      },
-      {
-        "label": "24h 日产能",
-        "val": "56,470 张"
-      },
-      {
-        "label": "显存占用",
-        "val": "6G"
-      }
-    ],
-    "raw": "X5：1080p 抠图 29.9 ms · 端到端 58.3 ms · 720p 视频 32.0 FPS · 加速比 4.08× · TensorRT FP16\nX3：1080p 抠图 96.4 ms · 端到端 139.2 ms · 720p 视频 16帧 1.53s · 加速比 2.54× · Outlier-BF16 + FP16"
-  },
-  {
     "id": "m-0836fc97",
     "group": "image",
     "featured": false,
@@ -2086,60 +1797,6 @@ const MODELS = [
       }
     ],
     "raw": "X5：短音频 57.3 ms · 长音频 147 / 265 ms · 实时倍率 72.0× 实时 · 4并发 172.8× 实时 · 满精度 FP16\nX3：短音频 140 ms · 长音频 218 / 323 ms · 实时倍率 46.0× 实时 · 4并发 76.2× 实时 · FP16 + INT4"
-  },
-  {
-    "id": "m-bdfa83ac",
-    "group": "audio",
-    "featured": false,
-    "isNew": false,
-    "name": "Sophon-Realtime 4B Flash",
-    "hw": "Thor",
-    "tag": "语音合成 · BF16",
-    "vram": "24G",
-    "disk": "≥16.2G",
-    "quantLine": "X5：首音延迟 0.26 s · TTFT 70 ms · 实时倍率 RTF 0.285 · 双路 5.56× 吞吐 · BF1",
-    "metrics3": [
-      {
-        "label": "核心速度",
-        "val": "70 ms"
-      },
-      {
-        "label": "显存占用",
-        "val": "24G"
-      },
-      {
-        "label": "磁盘空间",
-        "val": "≥16.2G"
-      }
-    ],
-    "raw": "X5：首音延迟 0.26 s · TTFT 70 ms · 实时倍率 RTF 0.285 · 双路 5.56× 吞吐 · BF16\nX3：首音延迟 0.37 s · TTFT 60 ms · 实时倍率 RTF 0.301 · 双路 3.41× 吞吐 · Marlin INT4 + BF16"
-  },
-  {
-    "id": "m-947e63da",
-    "group": "audio",
-    "featured": false,
-    "isNew": false,
-    "name": "Sophon-Realtime 32B",
-    "hw": "Thor",
-    "tag": "语音合成 · FP8 + BF16",
-    "vram": "86G",
-    "disk": "≥42.0G",
-    "quantLine": "X5：首音延迟 2.12 s · TTFT 180 ms · 实时倍率 RTF 0.533 · 双路 2.91× 吞吐 · FP",
-    "metrics3": [
-      {
-        "label": "核心速度",
-        "val": "180 ms"
-      },
-      {
-        "label": "显存占用",
-        "val": "86G"
-      },
-      {
-        "label": "磁盘空间",
-        "val": "≥42.0G"
-      }
-    ],
-    "raw": "X5：首音延迟 2.12 s · TTFT 180 ms · 实时倍率 RTF 0.533 · 双路 2.91× 吞吐 · FP8 + BF16\nX3：首音延迟 3.38 s · TTFT 460 ms · 实时倍率 RTF 1.044 · 双路 首音 4.05s · FP8 + W8"
   },
   {
     "id": "m-f26e156b",
@@ -2601,6 +2258,33 @@ const MODELS = [
     "raw": "X5：单次延迟 7.31 ms · 8K 长文 178.4 ms · 模型档位 0.6B / 4B / 8B · 加速比 1.64× · 8K 上下文 · BF16\nX3：单次延迟 17.3 ms · 8K 长文 651 ms · 4并发 78.6 req/s · 模型档位 0.6B / 4B / 8B · 8K 上下文 · BF16"
   },
   {
+    "id": "m-962aeea6",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "Qwen3-VL",
+    "hw": "Thor",
+    "tag": "视觉语言模型 · Online FP8 W8A8",
+    "vram": "20G",
+    "disk": "≥21.5G",
+    "quantLine": "X5：单流 54.0 / 31.5 · 8并发 372 / 232 · Prefill 9674 TPS · TTFT 122 ",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "122 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "20G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥21.5G"
+      }
+    ],
+    "raw": "X5：单流 54.0 / 31.5 · 8并发 372 / 232 · Prefill 9674 TPS · TTFT 122 ms · 32K–128K 上下文 · Online FP8 W8A8\nX3：单流 34.4 / 19.8 · 8并发 245 / 147 · 模型档位 4B / 8B · 最高规格 JP6 / JP7 · 32K–128K 上下文 · FP8 Marlin W8A16"
+  },
+  {
     "id": "m-95fe7e1f",
     "group": "ocr_rag",
     "featured": true,
@@ -2709,6 +2393,60 @@ const MODELS = [
     "raw": "X5：单次延迟 3.81 ms · 批量耗时 8文档 4.25ms · 加速比 2.88× · 支持模态 多语种精排 · FP16\nX3：单次延迟 7.01 ms · 批量耗时 8文档 10.3ms · 4并发 250.0 req/s · 加速比 4.61× · FP16"
   },
   {
+    "id": "m-bdfa83ac",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "Sophon-Realtime 4B Flash",
+    "hw": "Thor",
+    "tag": "实时语音 · BF16",
+    "vram": "24G",
+    "disk": "≥16.2G",
+    "quantLine": "X5：首音延迟 0.26 s · TTFT 70 ms · 实时倍率 RTF 0.285 · 双路 5.56× 吞吐 · BF1",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "70 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "24G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥16.2G"
+      }
+    ],
+    "raw": "X5：首音延迟 0.26 s · TTFT 70 ms · 实时倍率 RTF 0.285 · 双路 5.56× 吞吐 · BF16\nX3：首音延迟 0.37 s · TTFT 60 ms · 实时倍率 RTF 0.301 · 双路 3.41× 吞吐 · Marlin INT4 + BF16"
+  },
+  {
+    "id": "m-947e63da",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "Sophon-Realtime 32B",
+    "hw": "Thor",
+    "tag": "实时语音 · FP8 + BF16",
+    "vram": "86G",
+    "disk": "≥42.0G",
+    "quantLine": "X5：首音延迟 2.12 s · TTFT 180 ms · 实时倍率 RTF 0.533 · 双路 2.91× 吞吐 · FP",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "180 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "86G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥42.0G"
+      }
+    ],
+    "raw": "X5：首音延迟 2.12 s · TTFT 180 ms · 实时倍率 RTF 0.533 · 双路 2.91× 吞吐 · FP8 + BF16\nX3：首音延迟 3.38 s · TTFT 460 ms · 实时倍率 RTF 1.044 · 双路 首音 4.05s · FP8 + W8"
+  },
+  {
     "id": "m-08da84f7",
     "group": "ocr_rag",
     "featured": false,
@@ -2788,6 +2526,87 @@ const MODELS = [
       }
     ],
     "raw": "X5：单页解析 11.38 ms · 批量耗时 双图 21.4ms · 加速比 3.75× · 内置任务 文/表/图检测 · FP16\nX3：单页解析 61.64 ms · 批量耗时 4图 170.7ms · 加速比 1.82× · 内置任务 文/表/图检测 · FP16"
+  },
+  {
+    "id": "m-170abd5a",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "WeMM-Video",
+    "hw": "Thor",
+    "tag": "全模态理解 · NVFP4 (pico-wemm)",
+    "vram": "6G",
+    "disk": "≥11.2G",
+    "quantLine": "X5：单流 103.1 TPS · 音频延迟 0.55 s · 视频延迟 2.28 s · 支持模态 音视文全模态 · 8K 上",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "0.55 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "6G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥11.2G"
+      }
+    ],
+    "raw": "X5：单流 103.1 TPS · 音频延迟 0.55 s · 视频延迟 2.28 s · 支持模态 音视文全模态 · 8K 上下文 · NVFP4 (pico-wemm)\nX3：单流 57.1 TPS · 音频延迟 1.10 s · 视频延迟 3.89 s · 支持模态 音视文全模态 · 8K 上下文 · NVFP4 (pico-wemm)"
+  },
+  {
+    "id": "m-40873021",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "Kandinsky ImageSR 2.0",
+    "hw": "Thor",
+    "tag": "图像处理 · MXFP8 + SDPA",
+    "vram": "16G",
+    "disk": "≥15.5G",
+    "quantLine": "X5：512 超分 0.79 s · 1024 超分 6.89 s · 加速比 2.71× · 最高规格 2× 无损超分 · M",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "0.79 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "16G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥15.5G"
+      }
+    ],
+    "raw": "X5：512 超分 0.79 s · 1024 超分 6.89 s · 加速比 2.71× · 最高规格 2× 无损超分 · MXFP8 + SDPA\nX3：512 超分 2.17 s · 1024 超分 19.30 s · 加速比 2.13× · 最高规格 2× 无损超分 · INT8 + FP16"
+  },
+  {
+    "id": "m-663b5922",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "Dust Research v1 9B",
+    "hw": "Thor",
+    "tag": "3D 生成 · Q4_K_M",
+    "vram": "18G",
+    "disk": "≥6.7G",
+    "quantLine": "X5：单流 42.8 TPS · 8并发 246.1 TPS · Prefill 3231 TPS · TTFT 1.26 s ",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "1.26 秒"
+      },
+      {
+        "label": "显存占用",
+        "val": "18G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥6.7G"
+      }
+    ],
+    "raw": "X5：单流 42.8 TPS · 8并发 246.1 TPS · Prefill 3231 TPS · TTFT 1.26 s · 256K 上下文 · Q4_K_M\nX3：单流 25.9 TPS · 8并发 158.0 TPS · Prefill 759.6 TPS · TTFT — · 256K 上下文 · Q4_K_M"
   },
   {
     "id": "m-4a5f3b44",
@@ -2898,6 +2717,33 @@ const MODELS = [
     "raw": "X5：4路帧率 242.3 FPS · P50 延迟 15.9 ms · 内置任务 全 5 类任务 · 模型档位 n / s / m / l / x · TensorRT FP16\nX3：4路帧率 139.5 FPS · P50 延迟 28.9 ms · 内置任务 全 5 类任务 · 最高规格 JP6 & JP7 · TensorRT FP16"
   },
   {
+    "id": "m-131bc0c0",
+    "group": "ocr_rag",
+    "featured": false,
+    "isNew": false,
+    "name": "BEN3",
+    "hw": "Thor",
+    "tag": "图像处理 · TensorRT FP16",
+    "vram": "6G",
+    "disk": "≥1.6G",
+    "quantLine": "X5：1080p 抠图 29.9 ms · 端到端 58.3 ms · 720p 视频 32.0 FPS · 加速比 4.08×",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "29.9 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "6G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥1.6G"
+      }
+    ],
+    "raw": "X5：1080p 抠图 29.9 ms · 端到端 58.3 ms · 720p 视频 32.0 FPS · 加速比 4.08× · TensorRT FP16\nX3：1080p 抠图 96.4 ms · 端到端 139.2 ms · 720p 视频 16帧 1.53s · 加速比 2.54× · Outlier-BF16 + FP16"
+  },
+  {
     "id": "m-6f85263f",
     "group": "ocr_rag",
     "featured": false,
@@ -2923,6 +2769,33 @@ const MODELS = [
       }
     ],
     "raw": "X5：单次延迟 60.67 ms · 批量耗时 4图 107.8ms · 4并发 143.8 ms · 加速比 5.42× · FP16\nX3：单次延迟 86.89 ms · 批量耗时 3图 242.0ms · 4并发 305.8 ms · 加速比 3.38× · INT8 W8A16 / BF16"
+  },
+  {
+    "id": "m-604adfc9",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "Fish Audio Realtime1 Mini Thinker",
+    "hw": "Thor",
+    "tag": "实时语音 · NVFP4 + MTP",
+    "vram": "25.9G",
+    "disk": "≥24.3G",
+    "quantLine": "X5：单流 123.7 TPS · 并发 153.5 TPS · Prefill 444 TPS · TTFT 81 ms · ",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "81 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "25.9G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥24.3G"
+      }
+    ],
+    "raw": "X5：单流 123.7 TPS · 并发 153.5 TPS · Prefill 444 TPS · TTFT 81 ms · 256K 上下文 · NVFP4 + MTP\nX3：单流 51.7 TPS · 并发 67.7 TPS · Prefill 366 TPS · TTFT 139 ms · 64K 上下文 · NVFP4 + MTP"
   },
   {
     "id": "m-c7648048",
@@ -3009,13 +2882,6 @@ const MODELS = [
 
 const QUANT_CODE_REPO = [
   {
-    "name": "Thor · Qwen3-VL",
-    "prefill": "9,674 TPS",
-    "sec": 3.4,
-    "ctx": "128K 上下文",
-    "highlight": true
-  },
-  {
     "name": "Thor · MiniCPM5-2B",
     "prefill": "7,459 TPS",
     "sec": 4.4,
@@ -3027,6 +2893,13 @@ const QUANT_CODE_REPO = [
     "prefill": "6,710 TPS",
     "sec": 4.9,
     "ctx": "1M 上下文",
+    "highlight": true
+  },
+  {
+    "name": "Thor×2 · Qwen 4 35B A3B TP2",
+    "prefill": "6,400 TPS",
+    "sec": 5.1,
+    "ctx": "3M 上下文",
     "highlight": true
   },
   {
@@ -3054,7 +2927,7 @@ const HW_TIERS = [
     "tdp": "40–130 W",
     "price": "¥43,999",
     "priceSub": "含微服 ¥48,399",
-    "models": "支持 77 款单机模型",
+    "models": "支持 76 款单机模型",
     "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
@@ -3076,7 +2949,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 88 款满血运行",
+    "models": "全系 87 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
