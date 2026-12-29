@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.570 (2026-12-28 19:59:51) · 同步时间: 2026-12-28 12:42:28
+// 版本: AI Pod v2.3.575 (2026-12-29 16:24:56) · 同步时间: 2026-12-29 11:53:07
 
 const SYNC_META = {
-  "appVersion": "2.3.570",
-  "appUpdatedAt": "2026-12-28 19:59:51",
-  "syncedAt": "2026-12-28 12:42:28",
-  "totalThor": 87,
+  "appVersion": "2.3.575",
+  "appUpdatedAt": "2026-12-29 16:24:56",
+  "syncedAt": "2026-12-29 11:53:07",
+  "totalThor": 88,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -39,12 +39,12 @@ const FILTER_TABS = [
   {
     "id": "ocr_rag",
     "label": "OCR 与检索",
-    "count": 24
+    "count": 25
   },
   {
     "id": "all",
     "label": "全部模型",
-    "count": 87
+    "count": 88
   }
 ];
 
@@ -2069,6 +2069,33 @@ const MODELS = [
     "raw": "X5：30s 人声 8.28 s · 30s 纯乐 8.32 s · 实时倍率 3.60× 实时 · LM 解码 144.4 tok/s · W4A16 + MXFP8\nX3：30s 人声 14.95 s · 30s 纯乐 14.60 s · 实时倍率 2.05× 实时 · LM 解码 99.5 tok/s · W4A16 + BF16"
   },
   {
+    "id": "m-be0d2e80",
+    "group": "audio",
+    "featured": true,
+    "isNew": true,
+    "name": "Breeze TTS 2",
+    "hw": "Thor",
+    "tag": "语音合成 · NVFP4 + FP8",
+    "vram": "5.7G",
+    "disk": "≥7.8G",
+    "quantLine": "X5：首音延迟 57.0 ms · 实时倍率 0.306 (3.27× 实时) · 4并发 10.13× 实时 · 最高规格 2",
+    "metrics3": [
+      {
+        "label": "核心速度",
+        "val": "57.0 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "5.7G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥7.8G"
+      }
+    ],
+    "raw": "X5：首音延迟 57.0 ms · 实时倍率 0.306 (3.27× 实时) · 4并发 10.13× 实时 · 最高规格 24kHz · 12.5Hz · NVFP4 + FP8\nX3：首音延迟 101.0 ms · 实时倍率 0.546 (1.83× 实时) · 加速比 2.6× · 最高规格 24kHz · 12.5Hz · NVFP4 + FP8"
+  },
+  {
     "id": "m-602eccf0",
     "group": "audio",
     "featured": false,
@@ -2175,33 +2202,6 @@ const MODELS = [
       }
     ],
     "raw": "X5：短音频 69.6 ms · 长音频 16.9s · 331ms · 实时倍率 51.2× 实时 · 4并发 152.7× 实时 · TRT BF16 + vLLM FP8\nX3：短音频 128.0 ms · 长音频 16.9s · 625ms · 实时倍率 27.1× 实时 · 4并发 78.9× 实时 · TRT BF16 + BF16 LLM"
-  },
-  {
-    "id": "m-be0d2e80",
-    "group": "audio",
-    "featured": true,
-    "isNew": true,
-    "name": "Breeze TTS 2",
-    "hw": "Thor",
-    "tag": "语音合成 · BF16 原权重（零量化）",
-    "vram": "10.5G",
-    "disk": "≥19.7G",
-    "quantLine": "X5：首音延迟 150.7 ms · 实时倍率 0.828 (15.1 fps) · 4并发 4用例 0.891 RT · 最高",
-    "metrics3": [
-      {
-        "label": "核心速度",
-        "val": "150.7 ms"
-      },
-      {
-        "label": "显存占用",
-        "val": "10.5G"
-      },
-      {
-        "label": "磁盘空间",
-        "val": "≥19.7G"
-      }
-    ],
-    "raw": "X5：首音延迟 150.7 ms · 实时倍率 0.828 (15.1 fps) · 4并发 4用例 0.891 RT · 最高规格 24kHz · 12.5Hz · BF16 原权重（零量化）\nX3：首音延迟 286.6 ms · 实时倍率 1.432 (8.7 fps) · 短句合成 7.50 GiB · 最高规格 24kHz · 12.5Hz · BF16 + TF32 Codec"
   },
   {
     "id": "m-e80a0380",
@@ -2773,8 +2773,8 @@ const MODELS = [
   {
     "id": "m-604adfc9",
     "group": "ocr_rag",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Fish Audio Realtime1 Mini Thinker",
     "hw": "Thor",
     "tag": "实时语音 · NVFP4 + MTP",
@@ -2852,6 +2852,33 @@ const MODELS = [
     "raw": "X5：端到端 2.06 s · 生成耗时 SDF 1.39 s · 大图/长片 PBR 43.7 s · 1080p 抠图 229 ms · BF16\nX3：端到端 3.70 s · 生成耗时 SDF 2.89 s · 大图/长片 PBR 75.8 s · 1080p 抠图 290 ms · BF16"
   },
   {
+    "id": "m-82fd1ada",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "H2O-Lightning-4B",
+    "hw": "Thor",
+    "tag": "多模态决策 · BF16",
+    "vram": "16G",
+    "disk": "≥9.8G",
+    "quantLine": "X5：Prefill 10,674 tok/s · 8并发 11,719 tok/s · 图像延迟 79 / 246 ms · ",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "246 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "16G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥9.8G"
+      }
+    ],
+    "raw": "X5：Prefill 10,674 tok/s · 8并发 11,719 tok/s · 图像延迟 79 / 246 ms · 视频延迟 87 / 129 ms · 16K–128K 上下文 · BF16\nX3：Prefill 3,580 tok/s · 8并发 3,760 tok/s · 图像延迟 129 / 774 ms · 视频延迟 213 / 401 ms · 16K–128K 上下文 · BF16"
+  },
+  {
     "id": "m-54a5efab",
     "group": "ocr_rag",
     "featured": false,
@@ -2927,7 +2954,7 @@ const HW_TIERS = [
     "tdp": "40–130 W",
     "price": "¥43,999",
     "priceSub": "含微服 ¥48,399",
-    "models": "支持 76 款单机模型",
+    "models": "支持 77 款单机模型",
     "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
@@ -2949,7 +2976,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 87 款满血运行",
+    "models": "全系 88 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
