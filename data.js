@@ -1,11 +1,11 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.575 (2026-12-29 16:24:56) · 同步时间: 2026-12-29 11:53:07
+// 版本: AI Pod v2.3.575 (2026-12-29 16:24:56) · 同步时间: 2026-12-30 11:27:52
 
 const SYNC_META = {
   "appVersion": "2.3.575",
   "appUpdatedAt": "2026-12-29 16:24:56",
-  "syncedAt": "2026-12-29 11:53:07",
+  "syncedAt": "2026-12-30 11:27:52",
   "totalThor": 88,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
