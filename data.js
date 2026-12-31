@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.575 (2026-12-29 16:24:56) · 同步时间: 2026-12-30 11:27:52
+// 版本: AI Pod v2.3.577 (2026-12-31 16:43:17) · 同步时间: 2026-12-31 11:47:36
 
 const SYNC_META = {
-  "appVersion": "2.3.575",
-  "appUpdatedAt": "2026-12-29 16:24:56",
-  "syncedAt": "2026-12-30 11:27:52",
-  "totalThor": 88,
+  "appVersion": "2.3.577",
+  "appUpdatedAt": "2026-12-31 16:43:17",
+  "syncedAt": "2026-12-31 11:47:36",
+  "totalThor": 95,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -14,7 +14,7 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 18
+    "count": 23
   },
   {
     "id": "llm",
@@ -34,17 +34,17 @@ const FILTER_TABS = [
   {
     "id": "audio",
     "label": "语音与翻译",
-    "count": 27
+    "count": 28
   },
   {
     "id": "ocr_rag",
     "label": "OCR 与检索",
-    "count": 25
+    "count": 31
   },
   {
     "id": "all",
     "label": "全部模型",
-    "count": 88
+    "count": 95
   }
 ];
 
@@ -992,8 +992,8 @@ const MODELS = [
   {
     "id": "m-5c5d24dc",
     "group": "llm",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Muse Glimmer 1.5",
     "hw": "Thor",
     "ctx": "1M",
@@ -2015,6 +2015,33 @@ const MODELS = [
     "raw": "X5：端到端 24s → 0.23s · 单次延迟 推理 0.15s · 加速比 4.33× · 最高规格 44.1kHz · 180s · FP32\nX3：端到端 30s → 0.44s · 单次延迟 推理 0.35s · 加速比 4.07× · 最高规格 44.1kHz · 180s · FP16"
   },
   {
+    "id": "m-3b20c319",
+    "group": "audio",
+    "featured": true,
+    "isNew": true,
+    "name": "TinyASR",
+    "hw": "Thor",
+    "tag": "语音识别 · 无损 BF16 / 0 显存 CPU",
+    "vram": "2.1G",
+    "disk": "≥0.7G",
+    "quantLine": "X5：短音频 25.9 ms · 长音频 16.9s · 160ms · 实时倍率 142× 实时 · 8并发 ",
+    "metrics3": [
+      {
+        "label": "实测延迟",
+        "val": "25.9 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "2.1G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥0.7G"
+      }
+    ],
+    "raw": "X5：短音频 25.9 ms · 长音频 16.9s · 160ms · 实时倍率 142× 实时 · 8并发 586× 实时 · 无损 BF16 / 0 显存 CPU\nX3：短音频 37.1 ms · 长音频 16.0s · 154ms · 实时倍率 104× 实时 · 4并发 220× 实时 · 无损 FP16 / 0 显存 CPU"
+  },
+  {
     "id": "m-337fa519",
     "group": "audio",
     "featured": false,
@@ -2258,6 +2285,33 @@ const MODELS = [
     "raw": "X5：单次延迟 7.31 ms · 8K 长文 178.4 ms · 模型档位 0.6B / 4B / 8B · 加速比 1.64× · 8K 上下文 · BF16\nX3：单次延迟 17.3 ms · 8K 长文 651 ms · 4并发 78.6 req/s · 模型档位 0.6B / 4B / 8B · 8K 上下文 · BF16"
   },
   {
+    "id": "m-c58e52f9",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "Qwen3 Reranker 8B",
+    "hw": "Thor",
+    "tag": "检索重排 · FP8 Safe (无损)",
+    "vram": "14.2G",
+    "disk": "≥15.9G",
+    "quantLine": "X5：单次延迟 62.4 ms · 批量耗时 32文档 1.54s · 并发吞吐 30,359 tok/s · 加速比 9.07",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "62.4 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "14.2G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥15.9G"
+      }
+    ],
+    "raw": "X5：单次延迟 62.4 ms · 批量耗时 32文档 1.54s · 并发吞吐 30,359 tok/s · 加速比 9.07× · 32K 上下文 · FP8 Safe (无损)\nX3：单次延迟 496.9 ms · 批量耗时 32文档 6.38s · 并发吞吐 4,312 tok/s · 加速比 2.71× · 32K 上下文 · W8A16 INT8 (无损)"
+  },
+  {
     "id": "m-962aeea6",
     "group": "ocr_rag",
     "featured": false,
@@ -2393,6 +2447,60 @@ const MODELS = [
     "raw": "X5：单次延迟 3.81 ms · 批量耗时 8文档 4.25ms · 加速比 2.88× · 支持模态 多语种精排 · FP16\nX3：单次延迟 7.01 ms · 批量耗时 8文档 10.3ms · 4并发 250.0 req/s · 加速比 4.61× · FP16"
   },
   {
+    "id": "m-098b788a",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "Nemotron-3.5 Embed 8B",
+    "hw": "Thor",
+    "tag": "文本向量 · NVFP4",
+    "vram": "8.3G",
+    "disk": "≥6.2G",
+    "quantLine": "X5：单次延迟 20.7 ms · 并发吞吐 19,302 tok/s · 8K 长文 867 ms · 向量维度 384–40",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "20.7 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "8.3G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥6.2G"
+      }
+    ],
+    "raw": "X5：单次延迟 20.7 ms · 并发吞吐 19,302 tok/s · 8K 长文 867 ms · 向量维度 384–4096 维 · 32K 上下文 · NVFP4\nX3：单次延迟 58.2 ms · 并发吞吐 1,957 tok/s · 8K 长文 5.87 s · 向量维度 384–4096 维 · 32K 上下文 · NVFP4 (W4A16)"
+  },
+  {
+    "id": "m-d1f249a1",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "Nemotron-3.5 Rerank 8B",
+    "hw": "Thor",
+    "tag": "检索重排 · NVFP4",
+    "vram": "8.3G",
+    "disk": "≥6.1G",
+    "quantLine": "X5：单次延迟 22.3 ms · 批量耗时 50文档 0.88s · 并发吞吐 19,436 tok/s · 8K 长文 83",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "22.3 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "8.3G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥6.1G"
+      }
+    ],
+    "raw": "X5：单次延迟 22.3 ms · 批量耗时 50文档 0.88s · 并发吞吐 19,436 tok/s · 8K 长文 839 ms · 32K 上下文 · NVFP4\nX3：单次延迟 593 ms · 批量耗时 50文档 7.85s · 并发吞吐 2,038 tok/s · 8K 长文 5.71 s · 32K 上下文 · NVFP4 (W4A16)"
+  },
+  {
     "id": "m-bdfa83ac",
     "group": "ocr_rag",
     "featured": false,
@@ -2526,6 +2634,33 @@ const MODELS = [
       }
     ],
     "raw": "X5：单页解析 11.38 ms · 批量耗时 双图 21.4ms · 加速比 3.75× · 内置任务 文/表/图检测 · FP16\nX3：单页解析 61.64 ms · 批量耗时 4图 170.7ms · 加速比 1.82× · 内置任务 文/表/图检测 · FP16"
+  },
+  {
+    "id": "m-bdbcf56a",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "MiniCPM-o 5.5",
+    "hw": "Thor",
+    "tag": "全模态理解 · NVFP4 (pico-minicpmo55)",
+    "vram": "28G",
+    "disk": "≥25.2G",
+    "quantLine": "X5：单流 88.4 TPS · Prefill 8269 TPS · TTFT 97.8 ms · 实时倍率 0.168x ·",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "97.8 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "28G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥25.2G"
+      }
+    ],
+    "raw": "X5：单流 88.4 TPS · Prefill 8269 TPS · TTFT 97.8 ms · 实时倍率 0.168x · 256K 上下文 · NVFP4 (pico-minicpmo55)\nX3：单流 37.9 TPS · Prefill 640 TPS · 最高规格 128K · 支持模态 视听语全双工 · 128K 上下文 · GGUF Q4_K_M + F16 Omni"
   },
   {
     "id": "m-170abd5a",
@@ -2690,6 +2825,33 @@ const MODELS = [
     "raw": "X5：文本延迟 10.52 ms · 图像延迟 66.96 ms · 视频延迟 62.95 ms · 模型档位 0.6B – 26B · 8K 上下文 · BF16\nX3：文本延迟 32.52 ms · 图像延迟 158.2 ms · 视频延迟 150.0 ms · 模型档位 0.6B – 26B · 8K 上下文 · BF16"
   },
   {
+    "id": "m-95ab2309",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "Liquid AI d1 2B",
+    "hw": "Thor",
+    "tag": "多模态决策 · BF16",
+    "vram": "6.7G",
+    "disk": "≥4.8G",
+    "quantLine": "X5：文本延迟 15.1 ms · 图像延迟 86–97 ms · 音频延迟 25.6 ms · 8K 长文 356 ms · ",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "15.1 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "6.7G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥4.8G"
+      }
+    ],
+    "raw": "X5：文本延迟 15.1 ms · 图像延迟 86–97 ms · 音频延迟 25.6 ms · 8K 长文 356 ms · 8K–64K 上下文 · BF16\nX3：文本延迟 37.5 ms · 端到端 505 ms (4K) · 加速比 1.79× (4K) · 模型档位 2.17B / 1.92B · 8K–64K 上下文 · BF16"
+  },
+  {
     "id": "m-dcf6148f",
     "group": "ocr_rag",
     "featured": false,
@@ -2742,6 +2904,33 @@ const MODELS = [
       }
     ],
     "raw": "X5：1080p 抠图 29.9 ms · 端到端 58.3 ms · 720p 视频 32.0 FPS · 加速比 4.08× · TensorRT FP16\nX3：1080p 抠图 96.4 ms · 端到端 139.2 ms · 720p 视频 16帧 1.53s · 加速比 2.54× · Outlier-BF16 + FP16"
+  },
+  {
+    "id": "m-f93c3e41",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "LLaDA 3.0 Live",
+    "hw": "Thor",
+    "tag": "实时语音 · NVFP4 + FP8 (pico)",
+    "vram": "18G",
+    "disk": "≥9.9G",
+    "quantLine": "X5：单流 138.1 TPS · 单次延迟 43.9 ms · 实时倍率 RTF 0.131 · 8并发 308 ms · 6",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "43.9 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "18G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥9.9G"
+      }
+    ],
+    "raw": "X5：单流 138.1 TPS · 单次延迟 43.9 ms · 实时倍率 RTF 0.131 · 8并发 308 ms · 64K 上下文 · NVFP4 + FP8 (pico)\nX3：单流 82.0 TPS · 单次延迟 74.8 ms · 实时倍率 RTF 0.205 · 4并发 260 ms · 32K 上下文 · NVFP4 + FP8 (pico)"
   },
   {
     "id": "m-6f85263f",
@@ -2827,8 +3016,8 @@ const MODELS = [
   {
     "id": "m-49c81f81",
     "group": "ocr_rag",
-    "featured": true,
-    "isNew": true,
+    "featured": false,
+    "isNew": false,
     "name": "Apple FLiTo 3D",
     "hw": "Thor",
     "tag": "3D 生成 · BF16",
@@ -2954,7 +3143,7 @@ const HW_TIERS = [
     "tdp": "40–130 W",
     "price": "¥43,999",
     "priceSub": "含微服 ¥48,399",
-    "models": "支持 77 款单机模型",
+    "models": "支持 84 款单机模型",
     "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
@@ -2976,7 +3165,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 88 款满血运行",
+    "models": "全系 95 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
