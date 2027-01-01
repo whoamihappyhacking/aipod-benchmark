@@ -1,12 +1,12 @@
 // 懒猫微服 AI 算力舱（AGX Thor）自动同步数据集
 // 自动同步自: https://lcmdcloud.github.io/model-store/data.json
-// 版本: AI Pod v2.3.577 (2026-12-31 16:43:17) · 同步时间: 2026-12-31 11:47:36
+// 版本: AI Pod v2.3.579 (2026-12-31 21:20:05) · 同步时间: 2027-01-01 12:00:11
 
 const SYNC_META = {
-  "appVersion": "2.3.577",
-  "appUpdatedAt": "2026-12-31 16:43:17",
-  "syncedAt": "2026-12-31 11:47:36",
-  "totalThor": 95,
+  "appVersion": "2.3.579",
+  "appUpdatedAt": "2026-12-31 21:20:05",
+  "syncedAt": "2027-01-01 12:00:11",
+  "totalThor": 96,
   "sourceUrl": "https://lcmdcloud.github.io/model-store/data.json"
 };
 
@@ -14,7 +14,7 @@ const FILTER_TABS = [
   {
     "id": "featured",
     "label": "主流推荐",
-    "count": 23
+    "count": 24
   },
   {
     "id": "llm",
@@ -39,12 +39,12 @@ const FILTER_TABS = [
   {
     "id": "ocr_rag",
     "label": "OCR 与检索",
-    "count": 31
+    "count": 32
   },
   {
     "id": "all",
     "label": "全部模型",
-    "count": 95
+    "count": 96
   }
 ];
 
@@ -2636,6 +2636,33 @@ const MODELS = [
     "raw": "X5：单页解析 11.38 ms · 批量耗时 双图 21.4ms · 加速比 3.75× · 内置任务 文/表/图检测 · FP16\nX3：单页解析 61.64 ms · 批量耗时 4图 170.7ms · 加速比 1.82× · 内置任务 文/表/图检测 · FP16"
   },
   {
+    "id": "m-fb741239",
+    "group": "ocr_rag",
+    "featured": true,
+    "isNew": true,
+    "name": "MinerU 4.5",
+    "hw": "Thor",
+    "tag": "文字识别 · FP32 / FP16 / BF16",
+    "vram": "6G",
+    "disk": "≥0.9G",
+    "quantLine": "X5：单页解析 71.47 ms · 并发吞吐 13.99 页/s · LM 解码 238.2 tok/s · 加速比 1.97",
+    "metrics3": [
+      {
+        "label": "单次耗时",
+        "val": "71.47 ms"
+      },
+      {
+        "label": "显存占用",
+        "val": "6G"
+      },
+      {
+        "label": "磁盘空间",
+        "val": "≥0.9G"
+      }
+    ],
+    "raw": "X5：单页解析 71.47 ms · 并发吞吐 13.99 页/s · LM 解码 238.2 tok/s · 加速比 1.97× · FP32 / FP16 / BF16\nX3：单页解析 97.92 ms · 并发吞吐 10.21 页/s · LM 解码 151.0 tok/s · 加速比 2.00× · FP32 / FP16 / BF16"
+  },
+  {
     "id": "m-bdbcf56a",
     "group": "ocr_rag",
     "featured": true,
@@ -3143,7 +3170,7 @@ const HW_TIERS = [
     "tdp": "40–130 W",
     "price": "¥43,999",
     "priceSub": "含微服 ¥48,399",
-    "models": "支持 84 款单机模型",
+    "models": "支持 85 款单机模型",
     "bestFor": "个人写代码、2K 生图、15s 视频、全双工语音"
   },
   {
@@ -3165,7 +3192,7 @@ const HW_TIERS = [
     "tdp": "四机张量并行",
     "price": "¥180,396",
     "priceSub": "4台集群 + 1台微服",
-    "models": "全系 95 款满血运行",
+    "models": "全系 96 款满血运行",
     "bestFor": "16 路团队并发代码、12,965 TPS 极速预填充"
   }
 ];
